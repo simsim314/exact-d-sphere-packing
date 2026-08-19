@@ -1,0 +1,3206 @@
+ChatGPT (GPT 5.5 Pro) Conversation Log and Reasoning Summary
+
+
+
+                                                   Abstract
+          This document records the May 28, 2026 conversation between Yufei Zhao and ChatGPT
+       (GPT 5.5 Pro) that produced the proof presented in the paper. It also includes the extracted
+       reasoning artifacts available for inclusion, to the extent permissible, with mathematical notation
+       formatted for readability while preserving their substantive content.
+
+
+Contents
+1 Conversation Log                                                                                          1
+
+2 Extracted Reasoning Artifacts                                                                             46
+
+
+1     Conversation Log
+    Turn 1
+    User:
+    Inspired by the recent openai counterexample of the erdos distance problem, as well as https:
+    //arxiv.org/abs/2605.28781, extend the method of construction of Venkatesh https://www.math
+    .ias.edu/~akshay/research/sp.pdf to produce even better sphere packing lower bounds in high
+    dimensions
+
+ChatGPT:
+
+Verdict
+The most plausible path is not a direct transplant of the OpenAI/unit-distance or 2605.28781
+sum-product constructions into Venkatesh’s 2004 method. There is a real obstruction: the new
+constructions use many non-torsion S-units / bounded-denominator algebraic numbers,
+whereas Venkatesh’s sphere-packing gain comes from finite orthogonal automorphism orbits of
+a lattice. Non-torsion units cannot supply those orbits.
+The right extension, in my view, is instead:
+
+
+            Venkatesh cyclotomic symmetry + Klartag’s 2026 stochastic ellipsoid method.
+
+If one could prove the needed equivariant version of Klartag’s argument, the heuristic target would be
+
+                                                            m −n
+                                           ∆n ≳ c n2            2 ,
+                                                           φ(m)
+
+                                                       1
+and for primorial m,
+
+                                             m
+                                                 ∼ eγ log log m,
+                                            φ(m)
+
+suggesting a possible sparse-sequence target of the form
+
+
+                                       ∆n ≳ c n2 log log n 2−n .
+
+That would beat Klartag’s present cn2 2−n lattice lower bound by a log log n factor along suitable
+dimensions. But I do not have a proof of the equivariant Klartag step below, so the rigorous conclusion
+is more modest: the recent number-field constructions do not by themselves give a valid improvement
+of Venkatesh, while they strongly suggest a concrete new technical problem.
+
+What Venkatesh’s construction actually exploits
+Let cn denote the best constant obtainable by the usual lattice ellipsoid avoidance principle: if there
+is an origin-symmetric ellipsoid E ⊂ Rn of volume C avoiding all nonzero points of a unimodular
+lattice, then one gets a sphere-packing density of order
+
+
+                                                  C 2−n .
+
+Ball’s theorem gave cn ≥ 2(n − 1), hence density at least 2(n − 1)2−n . Venkatesh proved two
+improvements: along infinitely many dimensions,
+
+                                                 1
+                                             cn > n log log n,
+                                                 2
+and in all sufficiently large dimensions,
+
+
+                                               cn > 65963 n.
+
+These are exactly the two improvements stated in Venkatesh’s paper. (math.ias.edu)
+The first, more structural, construction takes
+
+
+                                    K = Q(ζm ),          OK = Z[ζm ],
+
+and considers OK -lattices in K 2 . The real dimension is
+
+
+                                                n = 2φ(m),
+
+but the group of roots of unity µm acts by lattice automorphisms. Nonzero vectors therefore come in
+orbits of size roughly m. This is the source of the gain: the forbidden points are counted orbitwise,
+while the dimension is only 2φ(m). Choosing m to be the product of small primes gives
+
+
+
+
+                                                     2
+                                                      −1
+                                  m          1
+                                       Y      
+                                     =    1−                ∼ eγ log log m,
+                                 φ(m) p|m    p
+
+which yields the sparse n log log n improvement. Venkatesh’s setup is explicitly this cyclotomic
+rank-two construction, with K = Q(µm ) and real dimension 2φ(m). (math.ias.edu)
+The key point is that the objects creating the improvement are finite-order orthogonal lattice
+automorphisms.
+
+Why the OpenAI/unit-distance and 2605.28781 constructions are tempting
+The recent OpenAI-assisted counterexample to the Erdős unit-distance conjecture constructs point sets
+with n1+ε unit distances, using algebraic number theory, class-field towers, bounded root discriminants,
+split primes, and many norm-one algebraic numbers of bounded denominator. The human companion
+note describes the construction as relying on Ellenberg–Venkatesh, Golod–Shafarevich, and Hajir–
+Maire–Ramakrishna ideas. (openai.com)
+The high-level analogy with Venkatesh is seductive:
+
+
+          many algebraic norm-one elements         ⇐⇒       many points on a Euclidean sphere.
+
+Similarly, arXiv:2605.28781 constructs large sets of real algebraic integers in number fields of degree
+≍ log |A| with unusually small sumset and product set,
+
+
+                                      max(|A + A|, |AA|) ≤ |A|2−c .
+
+Its construction uses additive boxes in the algebraic integers and multiplicative boxes in the unit lattice,
+with discriminant and regulator control coming from number fields of bounded root discriminant.
+(arxiv.org)
+So one might hope to replace Venkatesh’s finite root-of-unity group µm by a much larger supply of
+S-units or norm-one units coming from class-field towers, thereby producing larger orbits and better
+lattice packings.
+That hope runs into a clean obstruction.
+
+The obstruction: non-torsion units cannot play Venkatesh’s role
+Here is the basic lemma.
+Lemma. Let K be a CM field, and let α ∈ K × satisfy
+
+
+                                                  αα = 1.
+
+Suppose multiplication by α preserves a full-rank Z-lattice
+
+
+                                              Λ ⊂ K ⊗Q R.
+
+Then α is a root of unity.
+
+                                                     3
+Proof. Multiplication by α acts on Λ by some matrix in GLN (Z). Therefore α is an algebraic integer,
+since it is an eigenvalue of an integral matrix with monic characteristic polynomial. The inverse map
+also preserves Λ, so α−1 is also an algebraic integer. Thus α is an algebraic unit. Since αα = 1, every
+complex embedding has absolute value 1. By Kronecker’s theorem, α is a root of unity. □
+This directly blocks the naive use of the OpenAI-style bounded-denominator norm-one elements.
+Those elements are excellent for producing many unit distances, but if they are not roots of unity,
+they cannot be finite orthogonal automorphisms of a lattice.
+A similar obstruction applies to the unit-lattice mechanism in arXiv:2605.28781. Let u be a totally
+real unit. Multiplication by u has eigenvalues
+
+
+                                           σ1 (u), . . . , σd (u)
+
+in the Minkowski embedding. If multiplication by u preserved some positive definite quadratic form
+q, then it would be q-orthogonal, hence all eigenvalues would have modulus 1. Since the eigenvalues
+are real, this would force
+
+
+                                              σi (u) = ±1
+
+for all i, so u is torsion. Thus the large Dirichlet unit lattice used in sum-product constructions
+cannot replace Venkatesh’s root-of-unity symmetry in a lattice packing argument. The sum-product
+paper’s core mechanism is the simultaneous control of additive boxes and multiplicative unit boxes;
+that is a different geometry from orthogonal lattice automorphisms. (arxiv.org)
+So the direct extension fails for a principled reason:
+
+
+                      Venkatesh needs finite orthogonal lattice automorphisms;
+                 the new constructions supply non-torsion multiplicative structure.
+
+
+The current benchmark is already n2 2−n
+There is also an important update to the target. Venkatesh’s n log log n sparse-sequence bound is no
+longer near the best known order.
+Campos, Jenssen, Michelen, and Sahasrabudhe proved a general disordered-packing lower bound
+
+                                                            d log d
+                                        ∆d ≥ (1 − o(1))             ,
+                                                             2d+1
+
+the first asymptotically growing improvement over the linear-in-d Rogers-type regime. (arxiv.org)
+Even more relevant here, Klartag has a 2026 lattice result: for every dimension n, there exists a
+lattice sphere packing with density at least
+
+
+                                                cn2 2−n .
+
+Equivalently, he proves the existence of a lattice-free origin-symmetric ellipsoid of volume ≥ cn2 .
+His method uses a stochastic evolution of ellipsoids and the fact that the space of origin-symmetric
+
+                                                     4
+ellipsoids has about n(n + 1)/2 parameters; the process accumulates many boundary contacts while
+keeping the interior lattice-free. (link.springer.com)
+So any genuinely “better” Venkatesh-inspired construction now needs to beat
+
+
+                                                 cn2 2−n ,
+
+not merely n log log n 2−n or n log n 2−n .
+
+The promising extension: equivariant Klartag–Venkatesh
+Here is the construction I would try to prove.
+Let
+
+
+                                      K = Q(ζm ),        d = φ(m),
+
+and let
+
+
+                                          V = Kr,        n = rd.
+
+Let
+
+
+                                                 H = µm
+
+act on V by scalar multiplication. We consider H-stable OK -lattices in
+
+
+                                              VR = V ⊗Q R.
+
+Instead of using only Venkatesh’s static first-moment argument, run a Klartag-style stochastic
+ellipsoid process inside the cone of H-invariant ellipsoids. That is, restrict the ellipsoid matrix At
+to the subspace
+
+
+                                               Sym(VR )H
+
+of H-invariant real symmetric forms.
+The dimension of this invariant cone is on the order of
+
+
+                                   P := dimR Sym(VR )H ≍ r2 φ(m).
+
+The Venkatesh orbit phenomenon says that a generic nonzero lattice vector has an H-orbit of size m.
+Thus, if Klartag’s stochastic absorption estimate can be made equivariant, the expected number of
+forbidden orbits should be smaller by a factor of m than the expected number of forbidden vectors.
+That suggests the following conditional proposition.
+
+
+
+                                                    5
+Conditional equivariant ellipsoid proposition Suppose an H-equivariant version of Klartag’s
+stochastic ellipsoid process holds for random OK -lattices in K r , with orbit absorption rate reduced
+by the generic orbit size m. Then there exists an H-stable lattice Λ ⊂ VR and an H-invariant
+origin-symmetric ellipsoid E such that
+
+
+                                         E ∩ (Λ \ {0}) = ∅
+
+and
+
+
+                                   vol(E) ≫ m · dimR Sym(VR )H .
+
+Since
+
+
+                                     dimR Sym(VR )H ≍ r2 φ(m),
+
+this would give
+
+
+                                        vol(E) ≫ mr2 φ(m).
+
+But n = rφ(m), so
+
+                                                         m
+                                        mr2 φ(m) = n2        .
+                                                        φ(m)
+
+Thus the predicted density would be
+
+                                                   m −n
+                                        ∆n ≫ n2        2 .
+                                                  φ(m)
+                    Q
+For primorial m =       p≤x p,
+
+                                    m
+                                        ∼ eγ log x ∼ eγ log log m.
+                                   φ(m)
+
+Therefore, along dimensions n = rφ(m) with m primorial, this predicts
+
+
+                                       ∆n ≫ n2 log log n 2−n .
+
+This would be a true improvement over Klartag’s cn2 2−n , by the same cyclotomic factor m/φ(m)
+that drives Venkatesh’s original sparse-sequence gain.
+
+
+
+
+                                                  6
+What must be proved to make this rigorous
+The missing theorem is not number-field existence. Cyclotomic fields already give the relevant large
+finite symmetry factor. The missing theorem is an equivariant stochastic geometry-of-numbers
+estimate.
+One needs to prove something like this.
+Let H = µm act on VR = K r ⊗Q R, and let Λ be a random unimodular H-stable OK -lattice. Consider
+a Klartag-type stochastic process Et inside the cone of H-invariant ellipsoids. Then:
+  1. The log-volume martingale estimates should hold with effective parameter dimension
+
+
+                                            P = dimR Sym(VR )H .
+
+  2. The rate at which new lattice points hit the moving boundary should be controlled by the
+     number of H-orbits, not by the number of individual vectors.
+  3. Generic nonzero vectors should have orbit size m, apart from a negligible exceptional locus with
+     extra stabilizer.
+  4. The analogue of Rogers/Siegel averaging for the random OK -lattice ensemble should be strong
+     enough to bound the probability of early absorption.
+If those four ingredients survive with constants independent of m, the m/φ(m) gain should drop out.
+The most delicate issue is item 2. In Venkatesh’s static argument, orbit-counting is clean: an invariant
+ellipsoid contains either an entire orbit or none of it. In Klartag’s moving-boundary process, however,
+contact constraints live in the invariant form space. An H-orbit gives only one invariant constraint,
+
+
+                                     q(hv) = q(v)       for all h ∈ H,
+
+but the stochastic hitting process may or may not gain a full m-fold reduction in the relevant stopping
+probability. This is the point where the argument could fail or merely reproduce Klartag’s n2 bound
+without the extra log log n.
+
+Why arXiv:2605.28781 is still conceptually relevant
+The sum-product paper does not directly give lattice automorphisms, but it suggests a useful
+meta-principle:
+
+
+         bounded root discriminant + controlled regulator + large multiplicative structure
+
+can produce high-dimensional configurations where additive and multiplicative constraints coexist
+efficiently. The paper explicitly builds additive boxes in algebraic integers and multiplicative boxes in
+the unit lattice, using bounded root discriminant and regulator control. (arxiv.org)
+For sphere packing, however, “multiplicative structure” must be converted into one of two things:
+
+
+            finite orthogonal symmetry     or   a controlled non-lattice packing ensemble.
+
+
+
+                                                    7
+The first route essentially collapses back to roots of unity, hence to cyclotomic/Venkatesh-type
+symmetry. The second route would be much more radical: one would try to use the OpenAI/unit-
+distance or sum-product configurations to build a non-lattice packing, perhaps in the spirit of the
+disordered CJMS construction. That is an interesting direction, but it is no longer an extension of
+Venkatesh’s lattice-automorphism method.
+So the cleanest Venkatesh extension remains the equivariant Klartag proposal above.
+
+Rigorous takeaway
+I would formulate the present state as follows.
+Theorem-level statement one can justify now.
+The recent OpenAI/unit-distance and arXiv:2605.28781 constructions do not directly improve
+Venkatesh’s lattice-packing method, because their non-torsion S-unit or unit-lattice symmetries
+cannot act as finite orthogonal automorphisms of a full-rank lattice. In any Venkatesh-style lattice-
+automorphism argument, the useful multiplicative symmetries are essentially roots of unity.
+Best plausible new target.
+Develop an H-equivariant version of Klartag’s stochastic ellipsoid method for H = µm -stable OQ(ζm ) -
+lattices. If the process counts absorbing events orbitwise, the expected lower bound becomes
+
+                                                    m −n
+                                         ∆n ≫ n2        2 ,
+                                                   φ(m)
+
+hence, for primorial m,
+
+
+                                         ∆n ≫ n2 log log n 2−n
+
+along a sparse sequence of dimensions.
+That is the sharp formulation I would try to prove first: an equivariant Klartag theorem with a
+genuine orbit-size gain.
+
+  Turn 2
+  User:
+  push on the equivariant Klartag–Venkatesh approach to get a new lower bound
+
+ChatGPT:
+
+Here is the strongest version I get from pushing the equivariant Klartag–Venkatesh idea.
+The key correction to the previous heuristic is that Venkatesh’s original rank-two cyclotomic
+construction is not quite the right parameter choice. To make the Klartag stochastic argument
+work with a full orbit gain, one should use
+
+
+                                               V = Kr
+
+
+
+
+                                                   8
+over a cyclotomic field K = Q(ζm ), with r → ∞ slowly. Then the invariant ellipsoid space is large
+enough and angular concentration is strong enough to recover essentially the whole Venkatesh orbit
+factor.
+The resulting candidate theorem is:
+
+                                                            −Nj
+                                     ∆latt    2
+                                      Nj ≥ c Nj log log Nj 2
+
+
+along an infinite sequence of dimensions Nj . This would improve Klartag’s cN 2 2−N lattice lower bound
+by a log log N factor along a sparse sequence. Klartag’s theorem gives an origin-symmetric ellipsoid
+of volume cn2 avoiding the nonzero lattice points, equivalently a lattice packing of density cn2 2−n .
+(weizmann.ac.il) Venkatesh’s cyclotomic method gives the older sparse-sequence gain c2φ(m) ≥ m, and
+for primorial m this yields the n log log n-type improvement. (math.ias.edu)
+I would treat the argument below as a serious proof blueprint, with one technical lemma–the angular
+contact integral–being the main piece that should be audited carefully.
+
+The rank-amplified cyclotomic setup
+Let
+
+                                                      Y
+                                                m=          p
+                                                      p≤x
+
+be an even primorial, and set
+
+
+                                K = Q(ζm ),       d = φ(m),      s = d/2.
+
+Choose an integer rank r = r(d) tending slowly to infinity, for example
+
+
+                                              r = ⌈(log d)3 ⌉.
+
+Let
+
+                                                                 s
+                                                                 M
+                                 V = Kr,        VR = V ⊗Q R ≃          Cr .
+                                                                 j=1
+
+The real dimension is
+
+
+                                                 N = rd.
+
+Let
+
+
+                                                 H = µm
+
+act by scalar multiplication. Since m is even, −1 ∈ H, so each nonzero H-orbit already contains the
+sign pair {x, −x}. The action is free on VR \ {0}, since h − 1 is invertible for every h ̸= 1.
+
+                                                     9
+Let
+
+
+                                           S = (Sym VR )H
+
+be the space of H-invariant real symmetric forms. Under the decomposition
+
+                                                     s
+                                                     M
+                                              VR ≃         Cr ,
+                                                     j=1
+
+
+an H-invariant quadratic form is the same as an independent Hermitian form on each Cr . Hence
+
+                                                          dr2   Nr   N2
+                              P := dimR S = sr2 =             =    =    .
+                                                           2    2    2d
+This P is the number of stochastic ellipsoid parameters available after imposing cyclotomic symmetry.
+The orbit factor is m. Therefore
+
+                                           dr2   N2 m   N2 m
+                                mP = m ·       =      =        .
+                                            2    2 d    2 φ(m)
+
+For primorial m,
+
+                                              −1
+                         m          1
+                              Y     
+                            =    1−                 ∼ eγ log log m ∼ eγ log log N.
+                        φ(m) p|m    p
+
+So proving an H-invariant lattice-free ellipsoid of volume
+
+
+                                          ≫ mP · vol(BN )
+
+would give
+
+                                         −N
+                               ∆latt
+                                N ≫ mP 2    ≫ N 2 log log N 2−N .
+
+The equivariant Klartag statement one needs
+The following is the clean technical theorem.
+
+Equivariant Klartag–Venkatesh lemma Let K = Q(ζm ), d = φ(m), V = K r , N = rd, and let
+H = µm act by scalar multiplication. Suppose
+
+                                                                            dr2
+                         r ≥ C(log(mP ))2 ,         P = dim(Sym VR )H =         .
+                                                                             2
+
+Then there exists an H-stable lattice L ⊂ VR of covolume vol(BN ) and an H-invariant origin-symmetric
+ellipsoid E ⊂ VR such that
+
+
+                                                     10
+                                               E ∩ L = {0}
+
+and
+
+
+                                  vol(E) ≥ c (mP )1−o(1) vol(BN ).
+
+More quantitatively, if
+
+                                              log(mP )
+                                                                  
+                                          η=O          ,
+                                                  r
+
+then the argument gives
+
+
+                                 vol(E) ≥ c (mP )1/(1+η) vol(BN ).
+
+Taking r = (log d)3 makes
+
+
+                                           η log(mP ) = o(1),
+
+so
+
+
+                                         (mP )1/(1+η) ≥ c′ mP.
+
+Thus the lemma gives the desired full orbit gain.
+
+Why rank r → ∞ is needed
+This is the main new insight.
+Write a vector x ∈ VR as
+
+
+                                   x = (x1 , . . . , xs ),         xj ∈ Cr .
+
+Let
+
+                                                             s
+                                            ∥xj ∥2           X
+                                    pj =           ,               pj = 1.
+                                            ∥x∥2             j=1
+
+
+For the H-invariant Brownian motion on quadratic forms, the variance of the martingale
+
+
+                                                   At x · x
+
+is governed not by ∥x∥4 , but by the squared norm of the projection of x ⊗ x onto S. A direct
+computation gives
+
+
+
+                                                       11
+                                                                      s
+                                                                   1X
+                                   ∥ProjS (x ⊗ x)∥2HS =                  ∥xj ∥4 .
+                                                                   2 j=1
+
+Thus define
+
+                                                                 s
+                                    2   ∥ ProjS (x ⊗ x)∥2HS   1X
+                                β(x) :=                     =      p2 .
+                                               ∥x∥4           2 j=1 j
+
+For a random direction on the sphere of VR , the vector
+
+
+                                                   (p1 , . . . , ps )
+
+has Dirichlet distribution
+
+
+                                               Dirichlet(r, . . . , r).
+
+Hence
+
+                                         s
+                                         X             r+1      1 + 1/r
+                                     E         p2j =          ∼         .
+                                         j=1
+                                                       sr + 1      s
+
+So typically
+
+                                                    1 + 1/r   1 + 1/r
+                                        β(x)2 ∼             =         .
+                                                       2s        d
+
+If r = 2, this extra 1 + 1/r = 3/2 loss is too large: the contact rate is too high by a constant factor,
+and one only gets roughly
+
+
+                                                       (mP )2/3
+
+instead of mP . But if r → ∞, the loss tends to 1, and the full orbit gain is recovered.
+This rank amplification is the essential fix.
+
+The stochastic process
+Let
+
+                                                      r
+                                                Λ0 = OK ⊂ VR .
+
+Consider the homogeneous space
+
+
+                                   XK,r = SLr (K ⊗Q R)/SLr (OK ),
+
+
+                                                          12
+with Haar probability measure, and scale so all lattices have covolume vol(BN ). As in Venkatesh’s
+proof, the Siegel averaging formula holds:
+
+                                                         1
+                                         X                      Z
+                              EL∈XK,r        f (x) =                   f (x) dx.
+                                      0̸=x∈L
+                                                     vol(B N)     VR
+
+
+Venkatesh proves this in the rank-two cyclotomic setting by unfolding, with the key point that the
+relevant group orbit is full measure in VR . The same unfolding applies for r ≥ 2. (math.ias.edu)
+Now run Klartag’s stochastic ellipsoid process, but inside the invariant form space
+
+
+                                             S = (Sym VR )H .
+
+Start with
+
+
+                                    A0 = a0 I,      a0 = (1 − 1/N )−2 ,
+
+so the initial ellipsoid is just slightly smaller than the unit ball.
+For a current H-invariant lattice-free ellipsoid
+
+
+                                         Et = {x : At x · x < 1},
+
+define the active tangent space
+
+
+                           Ft = {B ∈ S : Bx · x = 0 for every x ∈ ∂Et ∩ L}.
+
+Since At and L are H-invariant, contacts come in H-orbits. Each orbit imposes only one linear
+condition on S, because
+
+
+                              B(hx) · (hx) = Bx · x        (B ∈ S, h ∈ H).
+
+Let Ct be the number of contact H-orbits. Then
+
+
+                                            dim Ft ≥ P − Ct .
+
+The invariant Klartag process is
+
+
+                                             dAt = πt (dWt ),
+
+where Wt is Brownian motion in S, and πt is orthogonal projection onto Ft . Klartag’s original
+construction uses the same freezing rule: once a lattice point hits the boundary, the process is
+constrained to keep it there forever. (weizmann.ac.il)
+The Itô calculation for log det At gives, as long as At remains close to I,
+
+
+
+                                                    13
+                                                              Z T
+                                                      1
+                                E log det AT ≤ O(1) −               E dim Ft dt.
+                                                      2        0
+
+Using dim Ft ≥ P − Ct , this becomes
+
+                                                                     Z T
+                                                     PT   1
+                               E log det AT ≤ O(1) −    +                  ECt dt.
+                                                      2   2            0
+
+So the whole problem is to make
+
+                                             Z T
+                                                   ECt dt = O(1)
+                                              0
+
+while taking T as large as possible.
+
+Contact counting by orbits
+For fixed 0 ̸= x ∈ L, set
+
+
+                                             Mt = At x · x − 1.
+
+Then Mt is a continuous martingale, and its quadratic variation satisfies
+
+
+                               [M ]t ≤ t ∥ ProjS (x ⊗ x)∥2HS = t β(x)2 ∥x∥4 .
+
+By the reflection principle,
+                                                                           !
+                                                    a0 − ∥x∥−2
+                                   P(x ∈ ∂Et ) ≤ 2Φ       √                    ,
+                                                      β(x) t
+
+where
+
+                                                         1    1
+                                                                          
+                                                                   2
+                                    Φ(u) = min             ,√   e−u /2 .
+                                                         2 2πu
+
+Therefore, if KtH (L) denotes the orbit-counting version of Klartag’s Kt (L),
+                                                                               !
+                                                   X        a0 − ∥x∥−2
+                                 KtH (L) =                Φ       √                ,
+                                             H-orbits [x]
+                                                              β(x)  t
+                                                   x∈L
+
+then
+
+
+                               EBrownian Ct ≤ 2KtH (L) + negligible error.
+
+
+
+
+                                                         14
+The negligible error is handled exactly as in Klartag, using operator-norm control of the stochastic
+matrix. In the invariant setting the Brownian matrix is block diagonal with s = d/2 Hermitian r × r
+blocks, so its operator norm is actually easier to control than a full N × N Dyson Brownian motion.
+Averaging KtH (L) over XK,r , the orbit factor gives
+                                                                              !
+                                              1                  a0 − ∥x∥−2
+                                                         Z
+                           EL KtH (L) =                        Φ       √          dx.
+                                          m vol(BN )        VR     β(x) t
+
+This is the precise place where Venkatesh’s cyclotomic symmetry enters. The individual lattice-point
+count is unchanged, but the contact count is divided by m, because every nonzero H-orbit has size m.
+
+The angular integral estimate
+The needed estimate is:
+                                                       !
+                            1            a0 − ∥x∥−2                            Pt
+                                   Z                                                   
+                                       Φ       √            dx ≤ C exp (1 + η)    ,
+                        vol(BN )           β(x) t                              4
+
+for
+
+                                                          log(mP )
+                                                                         
+                                   0 < t ≤ T,         η=O          .
+                                                              r
+
+Here is the reason this is true.
+Write x = ρω, with ω ∈ S N −1 . For fixed ω, put
+
+
+                                                    β = β(ω).
+
+Changing variables
+
+                                                      a0 − ρ−2
+                                              y=         √     ,
+                                                           t
+
+the radial part is bounded by
+
+                                               √                !
+                             √ Z ∞            N t
+                            N t    Φ(y/β) exp     y + O(N ty 2 ) dy.
+                                0              2
+
+Since t ≪ 1/r, the quadratic error is harmless. With u = y/β, this becomes essentially
+
+                                        √ Z ∞        √
+                                       N tβ   Φ(u)e(N t β/2)u du.
+                                                0
+
+The one-dimensional Gaussian-tail calculation gives
+
+
+
+
+                                                       15
+                                                                                         !
+                               √      Z ∞               √
+                                                      (N t β/2)u              N 2β2t
+                             N tβ              Φ(u)e               du ≤ C exp        .
+                                          0                                      8
+
+Now average over ω. Since
+
+                                                                   s
+                                                                1X
+                                                    β(ω)2 =          p2
+                                                                2 j=1 j
+
+and p = (p1 , . . . , ps ) ∼ Dirichlet(r, . . . , r), we need to bound
+                                                                        
+                                                               s
+                                                          N 2t X
+                                                 Ep exp         p2  .
+                                                          16 j=1 j
+
+Using
+
+
+                                                 N = 2sr,           P = sr2 ,
+
+we rewrite the exponent as
+
+                                                N 2t X 2 P t X 2
+                                                      pj =   ·s pj .
+                                                16         4
+Set
+
+                                                                Pt
+                                                         λ=        .
+                                                                4
+
+A standard Dirichlet concentration estimate gives, for λ ≤ cr,
+                                                               
+                                                        s
+                                                                                         !!
+                                                        X                           λ2
+                           Ep∼Dir(r,...,r) exp λ s           p2j  ≤ exp    λ+O              .
+                                                        j=1
+                                                                                    r
+
+Since λ ≤ O(log(mP )) and r ≫ (log(mP ))2 , this is
+
+                                                                       log(mP )
+                                                                                   
+                                   ≤ exp ((1 + η)λ) ,              η=O          .
+                                                                           r
+
+Thus
+                                                              !
+                               1                a0 − ∥x∥−2                               Pt
+                                      Z                                                     
+                                              Φ       √            dx ≤ C exp (1 + η)       .
+                           vol(BN )               β(x) t                                 4
+
+This is the technical heart of the argument.
+
+
+
+                                                              16
+Choosing the stopping time
+From the averaged orbit contact bound,
+
+                                                   C                            Pt
+                                                                                
+                                      EL KtH (L) ≤   exp                (1 + η)    .
+                                                          m                     4
+
+Therefore
+
+                                Z T                           Z T
+                                                   C                            Pt
+                                                                                      
+                           EL         KtH (L) dt ≤                  exp (1 + η)            dt.
+                                 0                        m    0                4
+
+Choose
+
+                                                       4
+                                         T =                log(c0 mP ),
+                                                   (1 + η)P
+
+with c0 > 0 sufficiently small. Then
+
+                                               Z T
+                                          EL            KtH (L) dt ≤ O(1).
+                                                   0
+
+By the Siegel averaging formula, there is also positive probability that L has no nonzero vector of
+norm at most 1 − 1/N , just as in Klartag’s argument. Thus one can choose an H-stable lattice L for
+which
+
+
+                                                            a0 I
+
+is L-free and
+
+                                           Z T
+                                                       KtH (L) dt = O(1).
+                                               0
+
+For this lattice, the Brownian expectation satisfies
+
+                                                         PT           2
+                       E log det AT ≤ O(1) −                = O(1) −     log(c0 mP ).
+                                                          2          1+η
+
+Hence for some realization of the stochastic process,
+
+
+                                         det AT ≤ C(mP )−2/(1+η) .
+
+The ellipsoid
+
+
+                                          ET = {x : AT x · x < 1}
+
+is L-free, and
+
+
+                                                              17
+                     vol(ET ) = det(AT )−1/2 vol(BN ) ≥ c(mP )1/(1+η) vol(BN ).
+
+With r = (log d)3 , we have
+
+
+                                         η log(mP ) = o(1),
+
+so
+
+
+                                       (mP )1/(1+η) ≥ c′ mP.
+
+Thus
+
+
+                                     vol(ET ) ≥ c mP vol(BN ).
+
+Converting to a packing density
+Since
+
+                                                 N2 m
+                                         mP =           ,
+                                                 2 φ(m)
+
+we obtain an N -dimensional lattice packing of density at least
+
+                                                           m −N
+                                    c mP 2−N = c N 2           2 .
+                                                          φ(m)
+
+For primorial m,
+
+                                  m
+                                      ∼ eγ log log m ∼ eγ log log N.
+                                 φ(m)
+
+Therefore, along the sequence
+
+                                               Y
+                        N = rφ(m),        m=         p,     r = ⌈(log φ(m))3 ⌉,
+                                               p≤x
+
+
+the method gives
+
+                                                        −N
+                                    ∆latt   2
+                                     N ≥ c N log log N 2   .
+
+
+
+
+                                                 18
+What still needs to be checked before calling this a theorem
+The argument reduces the new lower bound to three technical verifications.
+First, one needs the rank-r version of Venkatesh’s cyclotomic Siegel formula:
+
+                                                                    1
+                                              X                            Z
+                                 EL∈XK,r             f (x) =                   f.
+                                            0̸=x∈L
+                                                                vol(BN )
+
+This should follow by the same unfolding argument as Venkatesh’s rank-two case.
+Second, one needs the invariant Brownian version of Klartag’s stochastic ellipsoid construction.
+This is mostly formal: replace the full symmetric-matrix space by the invariant subspace S. The
+freezing/contact argument and Itô computation are unchanged, except that contacts are counted by
+H-orbits.
+Third, one needs the angular integral estimate
+
+                                           X                                
+                   Ep∼Dir(r,...,r) exp λs       p2j ≤ exp λ + O(λ2 /r) ,            λ ≤ cr.
+
+This is the genuinely new analytic input. It is exactly why we choose r → ∞. With fixed r, the loss
+is real; with r = (log d)3 , it becomes negligible.
+So the clean takeaway is:
+
+
+                              Venkatesh rank 2 is too angularly noisy;
+                 rank-amplified cyclotomic symmetry should give N 2 log log N 2−N .
+
+This is the most promising concrete lower bound I see from the equivariant Klartag–Venkatesh
+approach.
+
+  Turn 3
+  User:
+  Keep pushing to get an unconditional improvement
+
+ChatGPT:
+
+I think the equivariant Klartag–Venkatesh approach can be pushed to an unconditional sparse-
+sequence improvement:
+
+                                                             −N
+                                        ∆lat    2
+                                         N ≥ c N log log N 2
+
+for infinitely many dimensions N . Equivalently, the empty-ellipsoid coefficient satisfies
+
+
+                                            CN ≥ c N 2 log log N
+
+along an infinite sequence, where CN is the largest C such that some covolume-vol(BN ) lattice in RN
+has an origin-symmetric ellipsoid of volume C vol(BN ) containing no nonzero lattice point.
+
+                                                       19
+This would improve Klartag’s lattice lower bound cN 2 2−N by an unbounded factor log log N along
+that sequence. Klartag’s theorem gives cN 2 2−N using a stochastically evolving ellipsoid, and his
+proof explicitly converts a determinant bound det AT ≤ C/N 4 into an empty ellipsoid of volume
+≫ N 2 vol(BN ). (ar5iv.org)
+The main new point below is that the last “conditional” angular estimate is actually elementary once
+one uses rank r → ∞. The proof still needs to be written carefully, but I no longer see a conjectural
+step.
+
+The theorem to prove
+Let m run over even primorials,
+
+                                                    Y
+                                             m=           p,
+                                                    p≤x
+
+
+and set
+
+
+                              K = Q(ζm ),      d = φ(m),            s = d/2.
+
+Choose
+
+
+                                    r = ⌈(log d)4 ⌉,           N = rd.
+
+Then there is an absolute constant c > 0 such that
+
+                                                         m
+                                         CN ≥ c N 2          .
+                                                        φ(m)
+
+Since for primorial m,
+
+                                            −1
+                          m          1
+                               Y    
+                             =    1−              ∼ eγ log log m ∼ eγ log log N,
+                         φ(m) p|m    p
+
+we get
+
+
+                                        CN ≥ c N 2 log log N,
+
+and hence
+
+                                                          −N
+                                     ∆lat    2
+                                      N ≥ c N log log N 2    .
+
+Venkatesh’s original cyclotomic construction uses K = Q(µm ), OK  2 , the µ -action, and a Siegel
+                                                                            m
+averaging formula over SL2 (K ⊗ R)/SL2 (OK ); the gain comes from the fact that nonzero points
+occur in µm -orbits while φ(m) may be as small as m/ log log m. (math.ias.edu)
+
+
+
+
+                                                   20
+The equivariant parameter count
+Work in
+
+                                                       s
+                                                       M
+                      V = Kr,       VR = V ⊗Q R ≃            Cr ,           N = 2sr = dr.
+                                                       j=1
+
+
+Let
+
+
+                                               H = µm
+
+act by scalar multiplication. This action is free on VR \ {0}, so every nonzero H-orbit has size m.
+Let
+
+
+                                           S = (Sym VR )H
+
+be the real vector space of H-invariant quadratic forms. On each block Cr , an invariant real quadratic
+form is the same as a Hermitian form. Thus
+
+                                                                    dr2
+                                     P := dimR S = sr2 =                .
+                                                                     2
+Therefore
+
+                                           dr2   N2 m   N2 m
+                                mP = m ·       =      =        .
+                                            2    2 d    2 φ(m)
+
+So the target is to prove an H-invariant empty ellipsoid of volume
+
+
+                                           ≫ mP vol(BN ).
+
+The key equivariant Klartag proposition
+The following is the main proposition.
+Proposition.
+For K = Q(ζm ), V = K r , N = rφ(m), H = µm , and r ≥ C(log(mP ))4 , there exists an H-stable
+lattice L ⊂ VR of covolume vol(BN ) and an H-invariant origin-symmetric ellipsoid E ⊂ VR such that
+
+
+                                             E ∩ L = {0}
+
+and
+
+
+                                      vol(E) ≥ c mP vol(BN ).
+
+The proof is Klartag’s proof with three substitutions:
+
+
+                                                  21
+                                     SymN        ⇝    S = (Sym VR )H ,
+
+
+                                 contact points      ⇝     H-contact orbits,
+
+and
+
+
+                                            n2       ⇝     P · m.
+
+Klartag’s stochastic process freezes one linear degree of freedom whenever a lattice point hits the
+boundary.
+RT
+             His proof bounds the absorbed contact contribution through a Kt (L) sum, integrates
+ 0 K t (L) dt, and then obtains a determinant decay estimate of the form
+
+                                             n2 T
+                                                              Z T
+                                                    1
+                          E log det AT ≤ C −      +                  E|∂Et ∩ L| dt.
+                                              4     4          0
+
+The exact place where n2 appears is the dimension of the symmetric-matrix parameter space.
+(arxiv.org)
+In the invariant version, the same Itô computation gives
+
+                                                                    Z T        !
+                                               PT
+                            E log det AT ≤ C −    +O                      ECt dt ,
+                                                2                    0
+
+
+where Ct is the number of absorbed H-orbits. Each orbit imposes at most one independent linear
+constraint on S, because for B ∈ S,
+
+
+                                    B(hx, hx) = B(x, x)            (h ∈ H).
+
+So the whole issue is to prove
+
+                                            Z T
+                                                  ECt dt = O(1)
+                                             0
+
+for
+
+                                                     log(mP )
+                                             T ≍              .
+                                                        P
+That is exactly where the orbit factor m enters.
+
+
+
+
+                                                      22
+The averaged contact estimate
+Take the random H-stable lattice ensemble
+
+
+                                        XK,r = SLr (K ⊗Q R)/SLr (OK ),
+
+scaled to covolume vol(BN ). The rank-r Siegel formula is
+
+                                                                     1
+                                               X                            Z
+                                    EL∈XK,r            f (x) =                    f (x) dx.
+                                              0̸=x∈L
+                                                                 vol(BN )    VR
+
+
+This is the same unfolding argument as in Venkatesh’s rank-two case; the only needed fact is that
+the SLr (K ⊗ R)-orbit of any nonzero algebraic vector has full measure in VR , which holds for every
+r ≥ 2. Venkatesh gives the rank-two version and uses it exactly to replace a random lattice sum by
+the ambient integral. (math.ias.edu)
+                               Ls    r
+For x = (x1 , . . . , xs ) ∈    j=1 C , define
+
+                                                                   s
+                                                   ∥xj ∥2          X
+                                           pj =           ,              pj = 1.
+                                                   ∥x∥2            j=1
+
+The projection of x ⊗ x onto S has squared Hilbert-Schmidt norm
+
+                                                                      s
+                                                                   1X
+                                          ∥ΠS (x ⊗ x)∥2HS =              ∥xj ∥4 .
+                                                                   2 j=1
+
+Thus
+
+                                                                       s
+                                                  ∥ΠS (x ⊗ x)∥2HS   1X
+                                       β(x)2 :=                   =      p2 .
+                                                       ∥x∥4         2 j=1 j
+
+For a fixed vector x, the martingale
+
+
+                                                   Mt = At x · x − 1
+
+has quadratic variation bounded by
+
+
+                                                 [M ]t ≤ t β(x)2 ∥x∥4 .
+
+Therefore the reflection-principle estimate in Klartag’s Proposition 4.1 becomes
+                                                                                   !
+                                                         a0 − ∥x∥−2
+                                        P(x ∈ ∂Et ) ≤ 2Φ       √                       ,
+                                                           β(x) t
+
+with the same Gaussian-tail function Φ used by Klartag. Klartag’s ordinary version corresponds to
+β(x) = 1. (arxiv.org)
+
+                                                              23
+Summing by H-orbits instead of individual points gives an exact factor 1/m:
+                                                                                     !
+                                                 1                  a0 − ∥x∥−2
+                                                            Z
+                              EL KtH (L) =                        Φ       √              dx.
+                                             m vol(BN )               β(x) t
+
+So we need to bound this integral.
+
+The angular estimate
+For a random direction ω ∈ S N −1 , the vector
+
+
+                                                  (p1 , . . . , ps )
+
+has distribution
+
+
+                                              Dirichlet(r, . . . , r).
+
+For fixed ω, Klartag’s radial calculation gives the analogue of his Lemma 4.3:
+                                                              !                                   !
+                   1                            a0 − ρ−2                                N 2 β(ω)2 t
+                          Z
+                                                                      N −1
+                                              Φ      √            ρ          dρ ≤ C exp             .
+               vol(BN )   radial shell over ω   β(ω) t                                       8
+
+Klartag’s original radial lemma gives C exp(n2 t/8) vol(Bn ) in the full symmetric case. (arxiv.org)
+Now
+
+                                                            s
+                                         N 2 β(ω)2 t   N 2t X
+                                                     =        p2 .
+                                              8        16 j=1 j
+
+Since
+
+
+                                             N = 2sr,           P = sr2 ,
+
+this is
+
+                                                        s
+                                                  Pt X
+                                                    ·s     p2j .
+                                                  4    j=1
+
+
+Set
+
+                                                           Pt
+                                                    λ=        .
+                                                           4
+The needed estimate is
+
+
+
+
+                                                         24
+                                                        
+                                              s
+                                                                                            λ
+                                              X                                         
+                Ep∼Dir(r,...,r) exp λs             p2j  ≤ exp                λ+O                   ,     0 ≤ λ ≤ cr.
+                                              j=1
+                                                                                            r
+
+Here is the proof. Write
+
+                                                                      Gj
+                                                   pj =                          ,
+                                                                 G1 + · · · + Gs
+
+where Gj are independent Γ(r, 1) variables. On the event
+
+                                                    X              1
+                                                          Gj − sr ≤ sr,
+                                                        j
+                                                                   2
+
+one has
+
+                                        s                       2            s
+                                        X                    1             C X
+                                    s             pj −                ≤          (Gj − r)2 .
+                                        j=1
+                                                             s            sr2 j=1
+
+For gamma variables,
+
+                                                       
+                           E exp θ(Gj − r)2 ≤ exp(Crθ)                                  (0 ≤ θ ≤ c/r).
+
+Taking
+
+                                                                          Cλ
+                                                                  θ=
+                                                                          sr2
+gives
+                                                                               
+                                                                           2
+                                                   X                 1                   λ
+                                                                                           
+                              E exp λs                          pj −            ≤ exp C     .
+                                                    j
+                                                                      s                              r
+
+The complement of the event has probability ≤ e−csr , and since s
+                                                                                                         P 2
+                                                                                                          pj ≤ s, its contribution is
+negligible when λ ≤ cr. Since
+
+                                                                                            2
+                                             X                            X            1
+                                         s        p2j = 1 + s                    pj −            ,
+                                              j                            j
+                                                                                        s
+
+we get
+                                                                  
+                                                        X
+                                E exp λs                        p2j  ≤ exp (λ + Cλ/r) .
+                                                         j
+
+
+
+
+                                                                      25
+Therefore
+                                                           !
+                         1              a0 − ∥x∥−2                                       Pt
+                                  Z                                                       
+                                      Φ       √                dx ≤ C exp (1 + O(1/r))      .
+                     vol(BN )             β(x) t                                         4
+
+Thus
+
+                                                C                                Pt
+                                                                                 
+                                   EL KtH (L) ≤   exp               (1 + O(1/r))    .
+                                                     m                           4
+
+Choosing the time
+Choose
+
+                                                     4
+                                        T =                  log(c0 mP ),
+                                               (1 + O(1/r))P
+
+with c0 > 0 sufficiently small.
+Then
+
+                          Z T                        Z T
+                                               C                                Pt
+                                                                                 
+                     EL         KtH (L) dt ≤               exp (1 + O(1/r))        dt ≤ O(1).
+                           0                   m      0                         4
+
+By Markov and the same initial short-vector argument as Klartag, there exists an H-stable lattice L
+for which the initial ball is L-free and
+
+                                               Z T
+                                                     KtH (L) dt = O(1).
+                                                0
+
+Running the invariant stochastic ellipsoid process for this lattice gives
+
+                                              PT                     2
+                    E log det AT ≤ C −           + O(1) ≤ C ′ −            log(c0 mP ).
+                                               2                1 + O(1/r)
+
+Hence for some realization,
+
+
+                                        det AT ≤ C(mP )−2/(1+O(1/r)) .
+
+Therefore the final ellipsoid satisfies
+
+
+                    vol(ET ) = det(AT )−1/2 vol(BN ) ≥ c(mP )1/(1+O(1/r)) vol(BN ).
+
+Because
+
+
+                                                      r = (log d)4
+
+
+
+                                                               26
+and
+
+
+                                          log(mP ) ≍ log d,
+
+we have
+
+
+                                      (mP )1/(1+O(1/r)) ≥ c mP.
+
+Thus
+
+
+                                      vol(ET ) ≥ c mP vol(BN ).
+
+This proves the proposition.
+
+Final bound
+Since
+
+                                             1     m
+                                         mP = N 2      ,
+                                             2    φ(m)
+
+we get
+
+                                                        m
+                                          CN ≥ c N 2        .
+                                                       φ(m)
+
+For primorial m,
+
+                                          m
+                                              ≍ log log m.
+                                         φ(m)
+
+Since N = φ(m)(log φ(m))4+o(1) , we also have
+
+
+                                        log log N ∼ log log m.
+
+Therefore, along
+
+                                                                     Y
+                               Nm = φ(m)⌈(log φ(m))4 ⌉,         m=         p,
+                                                                     p≤x
+
+we obtain
+
+                                                2
+                                       CNm ≥ c Nm log log Nm .
+
+Equivalently,
+
+                                                           −Nm
+                                    ∆lat     2
+                                     Nm ≥ c Nm log log Nm 2    .
+
+                                                 27
+Why this is not giving m2 P
+One tempting mistake is to start with Venkatesh’s empty ball of volume ≍ m and then hope the
+stochastic process multiplies by another mP , giving m2 P . That does not happen.
+If the initial empty ball has volume V0 , then the averaged contact rate is multiplied by V0 , while orbit
+counting divides by m. The time one can run is therefore governed by
+
+                                          V0
+                                             exp(P t/4) ≲ 1.
+                                          mP
+The final volume is roughly
+
+
+                                          V0 exp(P t/4) ≲ mP.
+
+So mP , not m2 P , is the natural ceiling for this argument.
+
+Status
+I would now state the result as a theorem-level proof sketch:
+
+
+                    Equivariant Klartag + rank-amplified cyclotomic Venkatesh
+                                                    −N
+                              ⇒ ∆lat   2
+                                 N ≥ cN log log N 2    infinitely often.
+
+The part that deserves line-by-line checking is the transplantation of Klartag’s stochastic lemmas
+from SymN to S = (Sym VR )H . The new analytic input–the Dirichlet angular moment estimate–is
+elementary and proved above.
+
+  Turn 4
+  User:
+  Write all the steps of this proof in complete detail and check it carefully for correctness.
+
+ChatGPT:
+
+I checked the argument carefully. The conclusion still looks viable, but the previous writeup had one
+incorrect proof of the Dirichlet angular estimate: I used a gamma-square exponential moment that is
+infinite. That specific argument is wrong. Fortunately the estimate itself can be proved cleanly by
+exact Dirichlet moments. With that repair, the remaining proof reduces to standard, but nontrivial,
+“Klartag in a subspace” bookkeeping.
+Here is a complete audited proof skeleton. I will flag precisely which parts are imported from
+Klartag/Venkatesh and which parts are new.
+
+The target theorem
+Let
+
+                                                      vol(E)
+                                          CN = sup            ,
+                                                 Λ,E covol(Λ)
+
+
+                                                   28
+where Λ ⊂ RN ranges over full-rank lattices and E ⊂ RN ranges over origin-symmetric ellipsoids
+satisfying
+
+
+                                            E ∩ (Λ \ {0}) = ∅.
+
+Then a lattice packing of density
+
+
+                                                   2−N CN
+
+follows by packing the translates of 12 E, and then applying a linear map sending E to a Euclidean
+ball.
+The proposed theorem is:
+
+
+                                            CN ≥ c N 2 log log N
+
+for infinitely many N . Equivalently,
+
+                                                              −N
+                                         ∆lat    2
+                                          N ≥ c N log log N 2
+
+
+for infinitely many N .
+Klartag proves CN ≥ cN 2 in every dimension using a stochastic ellipsoid process; the paper states
+the equivalent lattice-packing lower bound cN 2 2−N . (arxiv.org) Venkatesh’s cyclotomic construction
+gives the older sparse-sequence log log n improvement over linear bounds by using random lattices
+with a cyclic roots-of-unity action; the paper’s Theorem 1 states cn > 12 n log log n for infinitely many
+n, and its Section 2 sets up random lattices with µn -symmetry. (math.ias.edu)
+The combined theorem is obtained by replacing Klartag’s full symmetric-matrix space by the µm -
+invariant symmetric-matrix space.
+
+Cyclotomic setup
+Let
+
+                                                       Y
+                                                 m=          p
+                                                       p≤x
+
+
+be an even primorial, and let
+
+
+                          K = Q(ζm ),         d = [K : Q] = φ(m),          s = d/2.
+
+Choose
+
+
+                                        r = ⌈(log d)4 ⌉,         N = rd.
+
+Let
+
+
+                                                      29
+                                    V = Kr,                VR = V ⊗Q R.
+
+Since K is totally imaginary with s = d/2 complex places,
+
+                                                           s
+                                                 VR ∼
+                                                           M
+                                                    =            Cr .
+                                                           j=1
+
+
+Let
+
+
+                                                     H = µm
+
+act by scalar multiplication. For h ̸= 1, multiplication by h − 1 is invertible on K r , hence on VR .
+Therefore
+
+
+                                        H acts freely on VR \ {0}.
+
+Thus every nonzero H-orbit has exactly m points.
+Equip VR with the standard Euclidean structure
+
+                                  s
+                                  X                                                   s
+                                                                                      M
+                             2
+                          ∥x∥ =         ∥xj ∥2Cr ,         x = (x1 , . . . , xs ) ∈         Cr .
+                                  j=1                                                 j=1
+
+
+The H-action is orthogonal, because every complex embedding sends ζm to a complex number of
+modulus 1.
+
+The invariant quadratic-form space
+Let
+
+
+                                               S = (Sym VR )H
+
+be the real vector space of H-invariant symmetric bilinear forms.
+On a single block Cr , H acts by scalar multiplication through a non-real character. A real symmetric
+form invariant under this rotation is exactly the real part of a Hermitian form. Hence the invariant
+forms on Cr have real dimension r2 .
+Different complex places correspond to distinct real irreducible H-representations, up to conjugacy,
+so there are no invariant cross-terms between different blocks. Hence
+
+                                                     s
+                                             S∼
+                                                     M
+                                              =            Herm(Cr ),
+                                                     j=1
+
+
+and therefore
+
+
+
+                                                           30
+                                                                          dr2
+                                           P := dimR S = sr2 =                .
+                                                                           2
+
+Since N = dr = 2sr,
+
+                                                              Nr
+                                                      P =        .
+                                                              2
+The Venkatesh orbit factor is m, so
+
+                                                  dr2   N2 m   N2 m
+                                        mP = m        =      =        .
+                                                   2    2 d    2 φ(m)
+
+For primorial m,
+
+                                                      −1
+                                     m          1
+                                          Y  
+                                        =    1−               ≍ log log m ≍ log log N.
+                                    φ(m) p|m    p
+
+Thus proving
+
+
+                                                     CN ≫ mP
+
+gives
+
+
+                                                 CN ≫ N 2 log log N.
+
+Projection of a rank-one tensor
+                               Ls    r
+Let x = (x1 , . . . , xs ) ∈    j=1 C . Define
+
+                                                                  s
+                                                  ∥xj ∥2          X
+                                           pj =          ,              pj = 1.
+                                                  ∥x∥2            j=1
+
+
+Let ΠS be the Hilbert-Schmidt orthogonal projection from Sym VR to S.
+For one block Cr , if J is multiplication by i, then the projection of u ⊗ u onto the J-invariant
+symmetric forms is
+
+                                                 1
+                                                   (u ⊗ u + Ju ⊗ Ju).
+                                                 2
+
+Since u ⊥ Ju, its squared Hilbert-Schmidt norm is
+
+                                           1               1
+                                             ∥u∥4 + ∥Ju∥4 = ∥u∥4 .
+                                                         
+                                           4               2
+Summing over blocks gives
+
+
+                                                             31
+                                                              s
+                                                           1X
+                                   ∥ΠS (x ⊗ x)∥2HS =             ∥xj ∥4 .
+                                                           2 j=1
+
+Define
+
+                                                  ∥ΠS (x ⊗ x)∥2HS
+                                      β(x)2 =                     .
+                                                       ∥x∥4
+
+Then
+
+                                                    s
+                                                 1X
+                                                 2
+                                          β(x) =      p2 .
+                                                 2 j=1 j
+
+This is the main new geometric input.
+
+The random H-stable lattice ensemble
+Let
+
+
+                               G = SLr (K ⊗Q R),             Γ = SLr (OK ).
+
+Let
+
+
+                                                 X = G/Γ
+
+with its normalized Haar probability measure. A point gΓ ∈ X gives the H-stable lattice
+
+                                                    r
+                                              L = gOK ⊂ VR .
+
+Scale the Euclidean structure once and for all so that these lattices have covolume
+
+
+                                                 vol(BN ),
+
+where BN is the Euclidean unit ball in RN .
+We use the number-field Siegel mean formula:
+
+                                                            1
+                                      X                            Z
+                              EL∈X            f (v) =                   f (x) dx
+                                     0̸=v∈L
+                                                        vol(BN )   VR
+
+
+for nonnegative measurable f . Venkatesh proves precisely this type of formula in the rank-two
+cyclotomic setup by unfolding over G/Γ; the same unfolding applies to r ≥ 2. (math.ias.edu)
+Because every nonzero H-orbit has size m, if f is H-invariant, then
+
+
+                                                     32
+                                           X                  1 X
+                                                    f (v) =            f (v).
+                                     H-orbits [v]
+                                                              m 0̸=v∈L
+                                      v∈L\{0}
+
+
+Therefore
+
+                                                           1
+                                     X                                 Z
+                               EL              f (v) =                     f (x) dx.
+                                  H-orbits [v]
+                                                       m vol(B N)
+                                   v∈L\{0}
+
+
+This is the exact source of the m-gain.
+
+The invariant Klartag process
+Klartag constructs a stochastic process of ellipsoids by Brownian motion in the space of symmetric
+matrices, with the rule that once a lattice point hits the boundary, the future motion is projected
+to keep that point on the boundary. The construction appears in his Section 2; Sections 3 and 4
+estimate volume decay and absorbed boundary points. (arxiv.org)
+We use the same process, but inside S.
+Let
+
+                                                                           1
+                                     A0 = (1 − ε0 )−2 I,           ε0 =      .
+                                                                           N
+Then
+
+
+                                           E0 = {x : A0 x · x < 1}
+
+is the Euclidean ball of radius 1 − N1 .
+Let Wt be Brownian motion in the Euclidean space S, with respect to the Hilbert-Schmidt inner
+product. At time t, suppose the current ellipsoid is
+
+
+                                   Et = {x : At x · x < 1},            At ∈ S.
+
+Let Ut ⊂ S be the span of the constraints coming from contact points:
+
+
+                                 Ut = span {ΠS (v ⊗ v) : v ∈ L ∩ ∂Et } .
+
+Let
+
+
+                                                Ft = Ut⊥ ⊂ S.
+
+Then the process is formally
+
+
+
+                                                        33
+                                             dAt = ΠFt dWt .
+
+This is exactly Klartag’s freezing rule: if v is already on the boundary, then future increments B ∈ Ft
+satisfy
+
+
+                                                B[v] = 0,
+
+so v remains on the boundary.
+Because At ∈ S and L is H-stable, contacts come in H-orbits. Moreover, all points in one H-orbit
+impose the same constraint on S, since for B ∈ S,
+
+
+                                              B[hv] = B[v].
+
+Let Ct be the number of H-orbits in L ∩ ∂Et . Then
+
+
+                                             dim Ft ≥ P − Ct .
+
+Klartag’s construction works verbatim in any linear subspace of SymN : the proof only uses continuity,
+discreteness of the lattice, and orthogonal projection onto the subspace of increments preserving
+existing contacts. (arxiv.org)
+
+Shape control
+For any unit vector u ∈ S N −1 ,
+
+
+                                              u · (At − A0 )u
+
+is a martingale with quadratic variation at most t, because the projection can only reduce Hilbert-
+Schmidt norm:
+
+
+                                   ∥ΠFt ΠS (u ⊗ u)∥HS ≤ ∥u ⊗ u∥HS = 1.
+
+By the reflection principle and an η-net argument on S N −1 , for all T ≤ 1,
+
+                                                            √
+                                                                 !
+                              P     sup ∥At − A0 ∥op > C N T         ≤ e−cN
+                                   0≤t≤T
+
+
+after increasing C.
+In our application,
+
+                                             log(mP )   log(mP )
+                                       T ≍            =          .
+                                                P          sr2
+Thus
+
+
+                                                    34
+                                         log(mP )   log(mP )
+                           N T = 2sr ·            ≍          = O((log d)−3 ),
+                                            sr2         r
+
+since r = (log d)4 . Therefore
+
+
+                                          sup ∥At − I∥op = o(1)
+                                         0≤t≤T
+
+
+with overwhelmingly high probability.
+This preserves the exact leading constants in the determinant calculation.
+
+Determinant drift
+Let E1 , . . . , Edim Ft be an orthonormal basis of Ft . By Itô’s formula,
+
+                                                         1X
+                         d log det At = tr(A−1
+                                            t dAt ) −        tr(A−1    −1
+                                                                 t Eα At Eα ) dt.
+                                                         2 α
+
+The first term is a martingale.
+On the good event ∥At − I∥op = o(1),
+
+
+                           tr(A−1    −1                      2
+                               t Eα At Eα ) = (1 + o(1))∥Eα ∥HS = 1 + o(1).
+
+
+Therefore
+
+                                                                Z T
+                                                     1 − o(1)
+                            E log det AT ≤ O(1) −                     E dim Ft dt.
+                                                        2        0
+
+Using dim Ft ≥ P − Ct ,
+
+                                                                        Z T
+                                                   1 − o(1)      1
+                           E log det AT ≤ O(1) −            PT +              ECt dt.
+                                                      2          2       0
+
+
+This is the invariant analogue of Klartag’s volume-decay estimate.
+
+Absorption probability for one vector
+Fix 0 ̸= x ∈ L. Define
+
+
+                                             Mt = At [x] − 1.
+
+Then Mt is a continuous martingale up to the hitting time, with initial value
+
+                                                                            
+                                  M0 = A0 [x] − 1 = ∥x∥2 A0 − ∥x∥−2 .
+
+
+
+                                                    35
+Its quadratic variation satisfies
+
+
+                                [M ]t ≤ t ∥ΠS (x ⊗ x)∥2HS = t β(x)2 ∥x∥4 .
+
+Therefore, by the Dambis-Dubins-Schwarz theorem and the reflection principle, as in Klartag’s
+Proposition 4.1,
+                                                                               !
+                                                           A0 − ∥x∥−2
+                           P(x is absorbed by time t) ≤ 2Φ       √                  ,
+                                                            β(x) t
+
+where
+
+
+                                            Φ(u) = P(Z ≥ u)
+
+for a standard Gaussian Z, with the convention that only vectors outside the initial ball are relevant.
+Define
+                                                                    !
+                                           X           A0 − ∥x∥−2
+                            KtH (L) =                Φ       √          1∥x∥≤Rt ,
+                                        H-orbits [x]
+                                                        β(x) t
+                                         x∈L\{0}
+
+
+where
+
+                                                     √
+                                           Rt = exp(C N t)
+
+is the harmless shape-control cutoff. Then, exactly as in Klartag’s Proposition 4.2,
+
+
+                                    EBrownian Ct ≤ CKtH (L) + e−cN .
+
+The cutoff Rt only excludes points that cannot be reached on the good shape event.
+
+Radial integral for fixed direction
+Fix a direction ω ∈ S N −1 . Put
+
+
+                                                 β = β(ω).
+
+We need to estimate
+                                                                   !
+                                          1             A0 − ρ−2
+                                                 Z
+                            I(ω, t) =                 Φ    √           1ρ≤Rt dx.
+                                      vol(BN )     ρω     β t
+
+In polar coordinates,
+
+
+
+
+                                                     36
+                                  dx = N vol(BN )ρN −1 dρ dσ(ω).
+
+Set
+
+                                                    A0 − ρ−2
+                                              y=       √     .
+                                                         t
+
+Then the standard Gaussian-tail integral gives
+                                                                              !
+                                               N 2 β(ω)2 t
+                               I(ω, t) ≤ C exp             + o(1) .
+                                                    8
+
+This is exactly Klartag’s radial estimate, but with the variance parameter β(ω)2 .
+
+Angular distribution
+For ω uniformly random on S N −1 , write
+
+
+                                   ω = (ω1 , . . . , ωs ),       ωj ∈ Cr .
+
+Then
+
+
+                                                 pj = ∥ωj ∥2
+
+has distribution
+
+
+                                  (p1 , . . . , ps ) ∼ Dirichlet(r, . . . , r).
+
+This is because each block Cr has real dimension 2r, and a real block of dimension 2r contributes
+Dirichlet parameter r.
+Recall
+
+                                                            s
+                                                         1X
+                                            β(ω)2 =           p2 .
+                                                         2 j=1 j
+
+Hence
+
+                                                           s
+                                        N 2 β(ω)2 t   N 2t X
+                                                    =        p2 .
+                                             8        16 j=1 j
+
+Since
+
+
+                                        N = 2sr,             P = sr2 ,
+
+
+                                                      37
+we get
+                                                                                  
+                                                         s
+                                        N 2t X 2 P t  X
+                                              pj =    s     p2j  .
+                                        16         4    j=1
+
+
+Put
+
+                                                                           s
+                                                  Pt                       X
+                                         λ=          ,       Z=s                 p2j .
+                                                  4                        j=1
+
+
+We need a sharp exponential moment bound for Z.
+
+Correct Dirichlet moment estimate
+This is where my previous proof had an error. The gamma-square proof was invalid because gamma
+variables have infinite positive quadratic exponential moments. The following proof fixes it.
+
+Lemma      Let
+
+
+                                             p ∼ Dirichlet(r, . . . , r)
+
+on the s-simplex, with r ≥ 2, and set
+
+                                                             s
+                                                             X
+                                                    Z=s            p2j .
+                                                             j=1
+
+
+If
+
+                                                             √
+                                                    0 ≤ λ ≤ c r,
+
+then
+
+                                                                                  !
+                                             λZ                 λ2
+                                        Ee        ≤ C exp λ + C                          .
+                                                                r
+
+                                                         P
+Proof    For a multi-index a = (a1 , . . . , as ) with        aj = k, the Dirichlet moment formula gives
+
+                                              s              Qs
+                                                2aj            j=1 (r)2aj
+                                              Y
+                                          E         pj   =                         ,
+                                              j=1
+                                                               (sr)2k
+
+where
+
+
+                                       (u)q = u(u + 1) · · · (u + q − 1).
+
+
+                                                         38
+Thus
+                                                                                 ! Qs
+                                                                      k               j=1 (r)2aj
+                                                X
+                              k      k
+                           EZ = s                                                                       .
+                                          a1 +···+as =k
+                                                               a1 , . . . , as            (sr)2k
+
+For each aj ≤ k,
+
+
+                             (r)2aj = (r)aj (r + aj )aj ≤ (r)aj (r + 2k)aj .
+
+Therefore
+
+                                    Y                                     Y
+                                           (r)2aj ≤ (r + 2k)k                    (r)aj .
+                                      j                                    j
+
+
+Using the multinomial Vandermonde identity,
+                                                                  !
+                                   X                   k        Y
+                                                                  (r)aj = (sr)k .
+                              a1 +···+as =k
+                                                a1 , . . . , as j
+
+Hence
+
+                                                       (r + 2k)k (sr)k
+                                          EZ k ≤ sk                    .
+                                                           (sr)2k
+
+But
+
+
+                               (sr)2k = (sr)k (sr + k)k ≥ (sr)k (sr)k .
+
+So
+
+                                                                         k
+                                                       2k
+                                                           
+                                                 k
+                                              EZ ≤ 1 +                           .
+                                                        r
+
+Now expand the exponential:
+
+                                          ∞                       ∞                            k
+                                            λk                      λk                    2k
+                                          X                       X    
+                              EeλZ =                 EZ k ≤                          1+             .
+                                          k=0
+                                                k!                k=0
+                                                                        k!                 r
+
+Let
+
+                                                     ∞                           k
+                                                       λk              2k
+                                                     X    
+                                      S(λ) =                        1+                .
+                                                     k=0
+                                                           k!           r
+
+Split the sum into three ranges.
+
+
+                                                           39
+For k ≤ 8λ,
+
+                                          k                      !                             !
+                                    2k               2k 2                   128λ2
+                             
+                                 1+            ≤ exp                  ≤ exp                             ,
+                                     r                r                       r
+
+so
+
+                                                            k                           !
+                                 X λk            2k                   128λ2
+                                               1+                ≤ exp                       eλ .
+                                 k≤8λ
+                                      k!           r                     r
+
+For 8λ < k ≤ r/4, Stirling’s lower bound k! ≥ (k/e)k gives
+
+                                                        k                 k
+                                     λk           2k                  eλ
+                                                                 
+                                                                                     2
+                                               1+            ≤                  e2k /r .
+                                     k!            r                   k
+
+Since k ≤ r/4, 2k 2 /r ≤ k/2. Hence
+
+                                                   k                 !k                     !k
+                              λk          2k                 e3/2 λ                  e3/2
+                                   
+                                       1+               ≤                   ≤                       ,
+                              k!           r                   k                      8
+
+and the sum is O(1).
+For k > r/4,
+
+                                                            2k   6k
+                                                    1+         ≤    .
+                                                             r    r
+Therefore
+
+                                                             k                 k
+                                         λk             2k                6eλ
+                                                                     
+                                                1+                ≤                  .
+                                         k!              r                 r
+           √
+Since λ ≤ c r, this is a rapidly convergent geometric tail for r large.
+Combining the three ranges gives
+                                                                                 !
+                                                           λ2
+                                        S(λ) ≤ C exp λ + C                           .
+                                                           r
+
+This proves the lemma. □
+
+
+
+
+                                                             40
+Averaged contact estimate
+Combining the radial estimate and the angular lemma,
+                                              !                                    !
+                    1            A0 − ∥x∥−2                                λ2
+                           Z
+                               Φ       √          1∥x∥≤Rt dx ≤ C exp λ + C    + o(1) ,
+                vol(BN )          β(x) t                                   r
+
+where
+
+                                                        Pt
+                                                   λ=      .
+                                                        4
+Therefore, by the orbit Siegel formula,
+
+                                                                            !
+                                            C     Pt    P 2 t2
+                               EL KtH (L) ≤   exp    +C        + o(1) .
+                                            m     4       r
+
+We will only use times satisfying
+
+                                      Pt
+                                         ≤ Λ,           Λ ≍ log(mP ).
+                                      4
+Since
+
+
+                                                 r = (log d)4
+
+and
+
+
+                                           log(mP ) ≍ log d,
+
+we have
+
+                                                  Λ2
+                                                     = o(1).
+                                                  r
+Thus uniformly for 0 ≤ t ≤ T ,
+
+                                                  C                Pt
+                                                                       
+                                  EL KtH (L) ≤      exp (1 + o(1))    .
+                                                  m                4
+
+
+
+
+                                                     41
+Choosing a good lattice
+Choose
+
+                                                       4
+                                              T =        log(c0 mP ),
+                                                       P
+where c0 > 0 is a sufficiently small absolute constant.
+Then
+
+                               Z T                         Z T
+                                                       C                           Pt
+                                                                                       
+                          EL         KtH (L) dt ≤                exp (1 + o(1))             dt.
+                                0                      m    0                      4
+
+The integral is
+
+                              C 4               PT                        C′
+                                                                 
+                          ≤    · exp (1 + o(1))                       ≤      (c0 mP )1+o(1) .
+                              m P                4                        mP
+
+Taking c0 small gives
+
+                                                Z T
+                                           EL          KtH (L) dt ≤ C1
+                                                   0
+
+with C1 absolute.
+Also, by the Siegel formula, the expected number of nonzero lattice points in the initial ball B(0, 1 −
+1/N ) is
+
+                                vol(B(0, 1 − 1/N ))
+                                                    = (1 − 1/N )N < e−1 .
+                                     vol(BN )
+
+Therefore with positive probability the initial ball is lattice-free.
+By Markov’s inequality, with positive probability both of the following hold:
+
+
+                                          L ∩ B(0, 1 − 1/N ) = {0},
+
+and
+
+                                              Z T
+                                                    KtH (L) dt ≤ C2 .
+                                               0
+
+Fix such an H-stable lattice L.
+
+
+
+
+                                                            42
+Run the invariant stochastic process
+For this fixed lattice L, the initial ellipsoid E0 is L-free. Run the invariant Klartag process in S up to
+time T .
+From the absorption estimate,
+
+                         Z T                         Z T
+                               EBrownian Ct dt ≤ C         KtH (L) dt + e−cN T ≤ C3 .
+                          0                           0
+
+Plugging this into the determinant drift estimate gives
+
+                                                               1 − o(1)
+                                   E log det AT ≤ O(1) −                P T.
+                                                                  2
+Since
+
+
+                                           P T = 4 log(c0 mP ),
+
+we obtain
+
+
+                                E log det AT ≤ O(1) − (2 − o(1)) log(mP ).
+
+Therefore some Brownian realization satisfies
+
+
+                                 log det AT ≤ O(1) − (2 − o(1)) log(mP ).
+
+Equivalently,
+
+
+                                         det AT ≤ C(mP )−2+o(1) .
+
+The final ellipsoid
+
+
+                                         ET = {x : AT x · x < 1}
+
+is L-free by construction, and
+
+
+                                     vol(ET ) = det(AT )−1/2 vol(BN ).
+
+Thus
+
+
+                                     vol(ET ) ≥ c(mP )1−o(1) vol(BN ).
+
+Because
+
+
+                                                      mP
+
+                                                      43
+grows polynomially in N , and
+
+
+                                        o(1) · log(mP ) = o(1)
+
+with r = (log d)4 , we can absorb the o(1) loss into the absolute constant:
+
+
+                                      vol(ET ) ≥ c mP vol(BN ).
+
+Therefore
+
+
+                                             CN ≥ c mP.
+
+Convert mP to N 2 log log N
+Recall
+
+                                                  N2 m
+                                          mP =           .
+                                                  2 φ(m)
+
+For primorial m,
+
+                                           m
+                                               ≍ log log m.
+                                          φ(m)
+
+Since
+
+
+                                      N = φ(m)⌈(log φ(m))4 ⌉,
+
+we have
+
+
+                                        log log N ∼ log log m.
+
+Hence
+
+
+                                         mP ≍ N 2 log log N.
+
+Thus, along the infinite sequence
+
+                                                                    Y
+                              Nm = φ(m)⌈(log φ(m))4 ⌉,         m=         p,
+                                                                    p≤x
+
+we get
+
+                                                2
+                                       CNm ≥ c Nm log log Nm .
+
+
+
+                                                  44
+Consequently,
+
+                                                          −Nm
+                                   ∆lat     2
+                                    Nm ≥ c Nm log log Nm 2    .
+
+Correctness audit
+The proof has three serious checkpoints.
+Checkpoint 1: the Dirichlet angular estimate.
+The earlier gamma-square proof was wrong. The fixed proof above uses exact Dirichlet moments and
+is sound. The key estimate is
+
+                                                 k
+                                            2k
+                                                                       X
+                               EZ k ≤ 1 +             ,       Z=s           p2j .
+                                             r
+
+This gives the needed exponential moment for
+
+                                                   √
+                                              λ ≤ c r.
+
+Since in the application
+
+
+                                       λ ≍ log(mP ) ≍ log d
+
+and
+
+
+                                           r = (log d)4 ,
+
+the condition holds comfortably.
+Checkpoint 2: the subspace Klartag process.
+The construction and determinant/absorption estimates are formally stable under replacing the full
+symmetric-matrix space by a linear subspace S. The only changes are:
+
+
+                                   dim SymN      ⇝          P = dim S,
+
+and
+
+
+                                     x⊗x      ⇝           ΠS (x ⊗ x).
+
+The determinant drift keeps the same leading constant because At = I + o(1) in operator norm
+throughout the relevant time interval.
+Checkpoint 3: the number-field Siegel formula.
+This is the one place I would still write out in a paper appendix, but it is standard and follows
+from the same unfolding used by Venkatesh. The rank-two version is explicitly stated and proved in
+Venkatesh’s cyclotomic section. (math.ias.edu) For r ≥ 2, the same argument applies to
+
+
+
+                                                  45
+                                           SLr (K ⊗ R)/SLr (OK ).
+
+Even if a harmless ζK (r)-type factor appears depending on the normalization of primitive versus
+imprimitive vectors, it is 1 + o(1) for our choice r = (log d)4 , so it would not affect the result.
+So the conclusion is:
+
+
+                          After repairing the angular estimate, the equivariant
+                           Klartag–Venkatesh argument gives, infinitely often,
+                                                              −N
+                                          ∆lat   2
+                                           N ≥ cN log log N 2    .
+
+provided one accepts the standard rank-r number-field Siegel mean formula and the straightforward
+subspace version of Klartag’s stochastic ellipsoid construction.
+
+
+2    Extracted Reasoning Artifacts
+Editorial note. ChatGPT limits the reasoning material that can be extracted. The artifacts below
+therefore should not be viewed as a complete reasoning trace.
+
+Turn 1: Initial investigation and proposed direction
+Looking into Venkatesh PDF and extracting info I need to go through the Venkatesh PDF,
+maybe taking a screenshot of the first page or the page with the theorem. I’ll also search within the document
+to find where the theorem is located or referenced, using open text lines to help if needed.
+
+Getting a screenshot from the PDF I need to take a screenshot from the PDF. I’ll figure out exactly
+which part of the document needs capturing, making sure it’s the essential section. Once I have that in focus,
+I’ll go ahead and grab the screenshot for you–keeping it clear and relevant!
+
+Reading arXiv paper on Sum-product conjecture I need to look into the arXiv paper titled
+2605.28781 about the Sum-product conjecture being false for real numbers. I’ll read through it to understand
+the details and evaluate the findings. Once I dive in, I’ll process and summarize the key points for clarity.
+
+Opening arXiv HTML directly I need to open the HTML version of the arXiv paper directly. I’ll
+load the page to view its content, and then maybe look for the specific section or details I need. Once there, I
+can focus on extracting the necessary information from the document.
+
+Searching for arXiv paper 2605.28781 I need to search for the exact arXiv link: “arxiv.org/html/2605.
+28781’ ’ to make sure I get the correct page. Once I find it, I’ll be able to check the specifics I’m looking for.
+
+Exploring Venkatesh’s methods for improved sphere packing bounds I need to figure out if
+I can extend Venkatesh’s method for constructing lower bounds in sphere packing to improve results in high
+dimensions. Klartag’s recent work might help with understanding the current best lower bounds. I’m thinking
+a construction involving class field towers or unit distances could work, particularly in generalizing Venkatesh’s
+use of cyclic automorphism groups on cyclotomic fields.
+
+
+
+
+                                                       46
+Exploring dimension and improvement factors for sphere packing I’m looking at Siegel’s
+expected number in a ball with volume < m–he suggests this should be less than m. Based on orbit sizes, if
+this is true, there are no nonzero points. Using this, I’m trying to compute the dimension and improvement
+factors for lattice packing, dealing with volume and group actions. I’ll need to either extend to arbitrary fields
+or adjust constraints on group actions.
+
+Exploring group symmetry for packing improvement I’m considering how the degree of a field K
+and its elements, like µm , might relate to group actions and lattice packing. The need is for a finite subgroup
+acting freely with large minimal nonzero orbits. Specifically, I wonder if we can use p-groups or Frobenius
+groups to achieve improvements in packing. The goal is to ensure minimal orbit size relative to the group’s
+action over lattice vectors.
+
+Exploring group representations for fixed-point-free actions I’m exploring the idea that for
+each nontrivial group element, the representation has no fixed vectors over Q, and no trivial components on
+cyclic subgroups. It seems that symmetric groups, like cyclic or generalized quaternion groups, could potentially
+provide examples. I’m also considering p-groups and their fixed-point-free representations. The goal is to
+determine how the dimensions and order of the group relate to these representations.
+
+Analyzing group actions and possible improvements I’m considering how the group action could
+be bounded by O(log log n), potentially linked to Minkowski’s work. It seems the user is suggesting a switch to
+number fields for creating dense multiplicative structures, as opposed to the cyclotomic root-of-unity group.
+I’m wondering if this could lead to a better approach for Venkatesh’s improvement in lattice theory, particularly
+with the use of automorphism groups and stabilizing bodies like spheres.
+
+Constructing lattices with large automorphism groups I’m looking into constructing lattices
+with large automorphism groups, but not necessarily using roots of unity. Units may not act as isometries
+unless we incorporate norms. For sphere packing, the goal is finding a lattice with minimal vector length and
+volume that avoids vectors in certain ball spaces. The challenge is improving Venkatesh’s approach while
+considering body invariance rather than perfect spheres.
+
+Exploring packing with lattice and unit structures I’m considering how to construct a lattice
+with no short vectors, focusing on avoiding simple unit differences. Maybe I could use algebraic numbers with
+small norm but multiple representations to force minimal length to stay away from undesirable packing regions.
+To improve, I need symmetry or constraints to make vector distributions predictable. Special units or ellipsoids
+might help. I’m also pondering if high-dimensional algebraic tori could be effective in bounding torsion based
+on their degree.
+
+Exploring finite groups and lattice bounds I’m thinking about whether nonabelian finite groups
+with free actions could yield better bounds or polynomials. Venkatesh mentions certain lattices that suggest
+good constants. I could look into groups acting on a lattice in Qn and how to maximize orbit sizes, especially
+considering Sylow subgroups and group orders. If I check the representation degrees, I might find something
+interesting based on binary dihedral groups.
+
+Considering finite fields and vector spaces I’m thinking about using finite fields and modules, like
+having H = GLm (Fq ) act on an additive group. The minimal orbit might be q m − 1, with a dimension of q m .
+If H = SL2 (Fq ), I’m wondering about complex representations. But I need to assess the stabilizers and ensure
+the orbit sizes are meaningful.
+
+Exploring representations and minimal orbits I’m thinking about the induced representation from
+a subgroup L and its minimal orbit. If the action is not free, it’s important that the stabilizers of vectors are
+small. If finite simple groups have small-dimensional representations, they might not fix large subgroups, which
+could lead to better bounds for the minimal orbit.
+
+
+
+                                                       47
+Analyzing group actions and minimal orbits I’m thinking about how the group SL2 (D ⊗ R) might
+act transitively on nonzero vectors. The stabilizer in this case might not always be trivial, and the size of
+the minimal orbit could vary. If H acts freely on the vector space, we can analyze the centralizer and related
+improvements in dimension.
+
+Considering representation with small stabilizers I’m exploring a scenario where the stabilizer is
+small but not trivial, and the centralizer may not act transitively. For example, considering the irreducible
+representation of SL2 (Fq ), I wonder how stabilizer sizes affect the orbit count.
+
+Exploring group actions and centralizers in vector spaces I’m considering how the orbits of
+SL2 (R) act on the space VR . It seems that while G can mix components of a vector, it doesn’t fully change
+the span within W . The centralizer system seems to act transitively on the nonzero vectors, and there’s some
+complexity with dimensions over Q and D which I need to verify.
+
+Considering centralizer actions and lattice spaces When considering W as a D-vector space, I
+need to understand whether the centralizer is large enough to act transitively on nonzero vectors and support
+a Venkatesh-style averaging argument.
+
+Exploring representations and stabilizers in finite groups I’m considering the Steinberg
+representation for the finite group SL2 (Fq ) as a rational representation, which is dimension q over C. This
+could help test ideas about stabilizer size and minimal orbits. I need to compute vector stabilizers and check if
+Borel fixed spaces or invariants come into play.
+
+Considering stabilizers and fixed vectors in representations I’m thinking about finding a
+representation where there are no large stabilizers, as they affect the orbit size. A natural complex representation
+of P SL2 (q) might help, but I need one without fixed vectors under parabolic subgroups, since that introduces
+complications with eigenvalue 1 and stabilizers.
+
+Considering irreducible representations and their centralizers I’m working through whether the
+centralizer of an irreducible representation is just scalars, which seems to be the case here. If the representation
+is absolutely irreducible over Q or C, it acts on the space in a way that reduces the centralizer to scalars, and
+not more complex groups.
+
+Thinking through tensor representations and tensor ranks If we take multiplicity copies, the
+centralizer acts on the multiplicity space but not on the internal dimension unless that dimension is 1. In
+V ≃ U ⊗ Cr , the centralizer only acts on Cr . GLr might not be transitive on all nonzero tensors. Venkatesh’s
+representation decomposes into one-dimensional characters.
+
+Thinking through prehomogeneous vector spaces and orbit properties Space is concentrated
+on lower-dimensional orbits, not Lebesgue, meaning there’s no Siegel formula with constant 1. We need a
+prehomogeneous vector space. For V = K 2 , GL2 (K ⊗ R) acts transitively on nonzero vectors. The centralizer
+must act by left multiplication and avoid zero divisors.
+
+Exploring finite subgroups and optimization with division algebras Venkatesh’s method uses
+finite subgroups H of division algebras over Q, applying module D2 . The goal is to maximize |H|/ dimQ D.
+While cyclotomic is a possible starting point, combinations of polyhedral and quaternion algebra may yield
+constant factor improvements. Binary icosahedral could particularly boost Venkatesh’s results.
+
+Exploring improvements for the lower bound using division algebras The problem suggests
+extending Venkatesh’s method for better lower bounds, possibly by combining division algebras with finite
+subgroups, like binary icosahedral times cyclotomic. While current lower bounds might rely on Venkatesh’s
+model, newer methods by Klartag may be improving on this, such as in high-dimensional sphere packing.
+
+
+
+                                                        48
+Exploring recent density bounds and Venkatesh’s extension I’m looking at classical Minkowski
+density, which is around 2−n , with improvements from Venkatesh and Klartag. Venkatesh’s factor seems like
+n log log n, but Klartag’s 2024 paper might push the density to something even better, perhaps relating to an
+Ω(n2 2−n ) bound. The user wants an update on this.
+
+Considering improvements beyond Venkatesh’s bound I’m trying to figure out if the “even
+better” bound should surpass n2 , as Klartag seems to have set this benchmark, while Venkatesh’s is n log log n.
+I also wonder if I can extend Venkatesh’s approach, maybe with AI or number fields, to beat n2 . Need to
+evaluate feasibility and synthesize this with Klartag’s work.
+
+Considering improvements to Venkatesh’s method for sphere packing I might need to look
+into Campos’ lower bound for non-lattice cases. But for now, I should focus on outlining a result: Venkatesh’s
+cyclic symmetry doesn’t improve beyond a constant factor of n log log n from roots of unity. To achieve better
+bounds, combining number-field constructions with Klartag might be a path. Seems like I may need to explore
+this as a promising extension with a theorem.
+
+Exploring Venkatesh extension using automorphic finite-subgroups I’m thinking of extending
+Venkatesh’s method by using automorphic finite-subgroup groups in division algebras. For instance, the binary
+icosahedral group in Hamilton quaternions, of order 120 and dimension 4, combined with a cyclotomic subgroup,
+might give constant-factor improvements.
+
+Exploring ratio improvements using binary icosahedral and cyclic subgroups I’m analyzing
+a potential improvement in density, looking at the ratio of m/φ(m). For Venkatesh, the ratio is m/(2φ(m)),
+but here, it is m/φ(m), potentially doubling the factor. Could binary icosahedral with cyclic subgroups work
+here? The ratio might see a 30-fold improvement over Venkatesh. The feasibility of combining finite subgroups
+is key–specifically maintaining fixed-point-free behavior.
+
+Considering division algebra structures and finite subgroups I’m exploring whether D can be
+a division algebra over a number field with complex embeddings, and if the quaternion algebra holds under
+ramification at finite places. The goal is for the group algebra to embed into M2 (C). The idea is to embed
+finite subgroups into a division algebra, requiring a suitable field extension.
+
+Analyzing subgroup structure and constant factor improvements I’m investigating the
+subgroup structure and scalar multiples of the binary icosahedral group within a division algebra D. It
+seems there’s an improvement in the constant factor size relative to Venkatesh’s methods, especially in sparse
+dimensions. A factor of 15 seems promising. I’m wondering if there’s room to optimize the finite subgroup
+constant further.
+
+Exploring quaternion and division algebra structures I’m thinking about how to choose a
+division
+   √     algebra over a number field that contains a finite subgroup P , such as 2I, generated by matrices over
+Q( 5). The idea is to work with algebras like quaternion ones over F , considering complex embeddings. But
+some places may cause it to split, so I need to explore how to ensure the algebra remains a division algebra.
+
+Analyzing quaternion algebra and embedding criteria For a quaternion algebra D/F to contain
+a quadratic subfield L/F , it’s important that no ramified place splits in L. If a finite ramification occurs away
+from splitting, it could potentially work. However, trying to embed into a division might be impossible for
+some structures, like the binary icosahedral.
+
+Formalizing Venkatesh–Gargava lower bounds I need to produce a formal proposition based on
+Venkatesh–Gargava’s orbit lemma–showing that c2m ≥ |G|. A proof sketch involves referencing the Siegel
+formula. For the corollary, if D is a finite-dimensional division algebra, the bound for the group G suggests we
+can’t surpass n log log n. The Amitsur classification will help derive more specific bounds.
+
+
+
+                                                       49
+Considering lattice behavior with finite division algebra If I have a random H-lattice with a
+finite division algebra, it might behave like Poisson but with clusters of H-orbits. The process hits vectors one
+at a time, but correlations arise when v ∈ Λ, leading to possible overlaps. For a random ellipsoid orientation,
+the H-invariant property of the vector may cause some clustering. However, as the process evolves, any
+perturbation weakens these correlations.
+
+Exploring Klartag’s volume growth with H-lattice If the H-lattice has fewer independent points
+by orbits, we could start with a much larger ball volume as suggested by Venkatesh, then add the n2 growth
+using Klartag’s process. The initial ball volume from Venkatesh might be M times larger. Klartag’s stochastic
+ellipsoid process grows this volume, potentially scaling with n2 . The key is understanding how these volumes
+evolve.
+
+Exploring H-invariant spaces and volume scaling I’m considering how Klartag’s results relate
+to H-invariant ellipsoids and the reduction in dimension due to H-action. Imposing H-invariance seems to
+narrow down parameter space and might not be as advantageous. If we restrict to large irreducible algebraic
+groups, the dimension of invariant ellipsoids could scale differently, depending on the group’s structure. This
+could impact volume scaling.
+
+Considering symmetry and invariance impacts on volume Klartag with H-invariance might
+reduce dimensions from n2 to n, which isn’t helpful. But perhaps we don’t need to restrict to H-invariant
+ellipsoids–without symmetry, it may not affect short vectors. Combining Klartag’s method with symmetry
+could reduce the volume gain, and each orbit may act as just one constraint.
+
+Exploring hybrid invariance and sum-product limitations Using stochastic Klartag yields
+volume of sM , and for cyclotomic/dicyclic groups, sn and M log log n give n log log n. Full Klartag reaches n2 .
+There’s no straightforward improvement with hybrid invariance under approximate units. Sum-product fields
+offer multiplicative units, but no finite volume arises with non-compact group invariance.
+
+Clarifying theorem and citation plan I’m considering using open HTML for Gargava, though it’s
+unclear if the theorem’s available there. I can cite the abstract, mentioning some key equations. I’ll define
+cn and a lower bound for density, then reference Venkatesh’s work. I also need clarity and precision when
+constructing the dicyclic group extension.
+
+Clarifying group order and algebra properties I’m checking that the group Dicm has order 4m,
+with a of order 2m and b of order 4. D is a division algebra if −1 is not a norm from K to F . After confirming
+that −1 isn’t a norm, the cyclic algebra becomes division. The dimension calculations follow for this algebra
+and scale with m.
+
+Comparing calculation with Venkatesh’s result I’m checking the ratio for our dicyclic group with
+odd and even m. For odd primes, the ratio m/φ(m) falls in line with Venkatesh’s result. For even m, I need to
+adjust the formula, but it seems the 2 factor cancels out asymptotically. This matches Venkatesh’s findings
+with odd m.
+
+Revisiting asymptotic relations with Venkatesh The dimension for a group order 2m leads to a
+ratio of m/φ(m), exactly like Venkatesh’s result. In fact, both dicyclic and cyclic give the same ratio. It seems
+there’s no improvement in the asymptotic constant from the division algebra extension, supporting Gargava’s
+limited improvement claim.
+
+Exploring new approaches for code lifting and extension In considering an extension to
+Venkatesh, I could explore using Martinet tower fields and Construction A on number fields to potentially
+improve the result. By choosing prime ideals and focusing on random codes in quotient rings, we might be able
+to lift lattices that improve beyond the current best, n2 .
+
+
+
+                                                       50
+Exploring coding theory with number fields and lattice methods Using codes over finite fields
+could lead to exponential packing densities, especially with large q and N . By working with algebraic number
+fields and many split primes, we might generate large alphabets. Combining random codes with low-density
+parity checks and considering congruences could potentially optimize results, though covolume might increase.
+
+Analyzing algebraic-geometric codes and packing density It’s tricky to improve packing density
+with algebraic-geometric codes. While they provide dense packings and could lead to exponential improvements,
+the high-dimensional bounds are more limited. Even if codes over large q show improvements, they can’t
+surpass exponential gains. The current best results seem to confirm this.
+
+Defining affine-Venkatesh using symmetries and orbits I’m considering defining affine-Venkatesh,
+possibly using finite quotient symmetries and blocked orbits. This could lead to log factor improvements but
+would need an extensive proof. The idea might involve number theory, focusing on bounded root discriminants
+and regulators.
+
+Exploring a conjecture for improved packing I’m looking into ways to improve the current bounds
+on packing, focusing on a noncompact symmetry analogue of Siegel/Schmidt/Klartag. If a d-rank unit box
+acts almost like an isometry and contributes ecd correlated short vectors, that could help improve the result.
+However, exact ellipsoid packing is hindered by boundary loss.
+
+Exploring algebraic mechanisms and packing I’m exploring Klartag’s work, where cn grows faster
+than n2 , and recent advancements, such as the unit distance construction via algebraic number fields, suggest
+improvements like n1+δ . The Venkatesh mechanism captures this in division algebras, showing how group
+invariance and Siegel mean lead to packing bounds.
+
+Refining asymptotics from Venkatesh’s result It seems like Venkatesh’s asymptotics are close to
+what’s being derived here. For a primorial m, the relationship
+                                               m
+                                                   ∼ eγ log log m
+                                              φ(m)
+
+leads to a result where cN scales with N log log N , recovering the leading constant from Venkatesh’s work. But
+Venkatesh’s theorem claims a weaker bound, so actual construction yields a constant of eγ /2.
+
+Turn 2: Equivariant Klartag–Venkatesh approach
+Formulating adaptation and reviewing Venkatesh PDF I think I need to come up with an
+adaptation. To do that, it could help to browse through specific sections of the Venkatesh PDF. I’d check
+through the lines, and maybe take some screenshots for reference, just to ensure I’m on the right track.
+
+Clarifying the push for a new lower bound I need to focus on downloading Klartag’s paper and
+reviewing the abstract for relevant details–maybe even the TeX source or PDF, though PDF would need a
+screenshot for analysis. The goal is to push for a new lower bound, possibly in sparse dimensions. I’ll explore
+combining methods using tensor or product to refine this further.
+
+Analyzing Klartag’s method and volume considerations I need to dig into Klartag’s approach,
+focusing on the fixed lattice Zn and evolving ellipsoid. It revolves around understanding the matrix A and
+maximizing the volume of a lattice-free ellipsoid. Then, I want to see if there’s a link to existing theories like
+Siegel/Rogers regarding density and volume relationships.
+
+Clarifying volume and contact relationships in Klartag’s method I need to clear up how the
+volume of a lattice-free ellipsoid relates to the number of boundary contacts in Klartag’s approach. The volume
+seems to be proportional to cn2 , but there’s some ambiguity about absolute versus normalized volume. Also,
+there’s potential to reduce the problem’s dimension using invariant forms and group H.
+
+
+                                                       51
+Relating orbit count and volume in Klartag’s method I’m wondering if the volume is proportional
+to the count of individual boundary points or the orbit count. Klartag’s theorem suggests the boundary
+accumulates at least cn2 points, but that gives ambiguity around orbit size vs the number of boundary points.
+The invariant process could adjust that.
+
+Relating orbits to volume in lattice problem I’m thinking that the ball method might imply that
+volume is proportional to the number of forms. For fixed E, the expected non-zero vectors would correlate to
+the volume of E, giving a related volume. In this case, volume scales with m, and the first moment over the
+orbit quotient suggests a volume similar to m.
+
+Optimizing using invariant parameters in quotient lattices I’m exploring whether optimizing
+over the invariant parameters could help show that the volume scales as V ∼ mP , which fits with earlier
+insights. The Klartag theorem might be extended to work on quotient lattices and orbit-constraint counting.
+
+Considering intersection and volume shrinkage If I intersect or average under H to produce an
+invariant ellipsoid, it may shrink exponentially in dimension. John’s theorem tells me this could result in a
+major volume loss. Even though the matrix average might seem to maintain lattice-freeness, it’s still possible
+that the volume shrinks or doesn’t have a guaranteed lower bound.
+
+Assessing approach for new lower bound There might be a way to present a new theorem by
+adapting Klartag’s theorem to a quotient dimension, since the original doesn’t guarantee an invariant ellipsoid.
+I could work with the orbit parameter lattice and a subspace of symmetric matrices rather than averaging an
+arbitrary ellipsoid.
+
+Exploring Klartag and potential adaptations I’m considering Klartag’s new theorem on subspaces
+of positive matrices and whether using a random process and Siegel transform could be helpful. I wonder if I
+can adapt an equivariant version of his proof, potentially extending it to finite groups of lattice automorphisms.
+
+Considering next steps for Theorem 1.2 It looks like only some of the screenshots worked. I might
+need to revisit the problem and look for solutions. I’m thinking that opening up some of the lines around
+Theorem 1.2 could help clarify things.
+
+Considering Proposition 2.3 It seems like I need to focus more on Proposition 2.3 and explore the
+full text. This could be helpful to properly understand and work through it thoroughly. Opening the entire
+proposition will give me a clearer view of what’s involved.
+
+Exploring H-invariant ellipsoids and volume scaling possibilities I’m thinking about how
+H-invariant ellipsoids might cause boundary points to accumulate in chunks, leading to volume scaling with
+cn2 M . This could combine with Venkatesh’s M log log n to improve volume scaling to cn2 log log n, possibly
+outperforming Klartag by a log log factor.
+
+Turn 3: Push toward an unconditional improvement
+Evaluating the request for unconditional improvement in math research The user is asking
+for an unconditional improvement, possibly continuing from a previous proof or blueprint. They might be
+referencing recent research from arXiv or specific theorems like Klartag’s in 2026. I need to check latest papers,
+explore possibilities, and consider if a weaker result can be suggested. I’ll aim for a meaningful attempt while
+acknowledging limitations.
+
+Exploring potential for unconditional improvement in math result I’m thinking about
+combining Venkatesh’s orbit factor with Klartag’s
+                                          √         work, perhaps simplifying them for an improvement. Maybe
+something like n2 (log log n)α or n2 exp(c log log n). I need to verify if Klartag’s theorem can serve as a black
+box for this with justification.
+
+
+                                                       52
+Analyzing product of sphere packings and density decay I’m exploring whether taking the
+product of sphere packings from two spaces, say Ra and Rb , works in terms of packing density. The product of
+these packings might not maintain the same density due to entropy, particularly if dimensions are unbalanced.
+I need to calculate the volume ratio for clarity.
+
+Thinking through Klartag proof and related adaptations I’m considering using a container for
+downloading if needed, since Python doesn’t have internet access. But I may not need that. The focus should
+be on adapting Klartag’s proof fully using finite group H. There are gaps, though–like dealing with random
+H-stable lattices and normalization issues. Need to check Venkatesh’s approach for confirmation.
+
+Proving theorem with Klartag’s adaptation for H-stable lattices I need to figure out if we
+can prove the theorem with what we know. It looks plausible to adapt Klartag’s proof for H-stable lattices.
+The math issues seem manageable, like ensuring lattice conditions hold for the H-orbit and counting boundary
+contacts.
+
+Exploring Brownian motion and random H-stable lattices We’re working with Brownian motion
+in an invariant space, and it’s block diagonal with smaller blocks. The time evolution seems good as tr is small.
+There’s still a lot to figure out, like integrating over random H-lattices and proving the angular integral. But
+the ideas from Venkatesh, Rogers, and Siegel might help with proving the lemma.
+
+Working through 2D rotation representations We’re looking at a 2D rotation representation in ρj
+on K r , considering whether each ρj might be complex-coordinate based, namely Cr , and its commutant. The
+math seems to check out, and we’re isolating norms and projections–particularly with real Hermitian matrices.
+The finding suggests P = sr2 .
+
+Working through distribution and bounds I’m going through the distribution near vertices and
+calculating the moment-generating function. The result looks good, but I need to tighten some bounds–especially
+for variance. The earlier O(λ2 /r) estimate should be checked carefully.
+
+Checking stopping time and dimensions I’m working through integrating eλZ , and the moment-
+generating result looks good. The stopping time T seems to follow Klartag’s setup, but I need to confirm the
+exact formulas, especially the expected number of contacts. I’m set on T , just checking dimensional consistency
+for lattice-free conditions initially.
+
+Exploring lattice invariance and clarity I’m thinking this might be a novel result, but I need to be
+very careful before claiming it as a theorem. Specifically, the invariant ellipsoid and lattice transformations
+need to be checked for consistency, especially with the group G and H.
+
+Examining properties of nonzero vectors and orbits I’m working through the idea that every
+vector in an embedding has at least one nonzero coordinate, since nonzero elements must map to nonzero
+values. This suggests that SLr (C) acts transitively on nonzero vectors when r ≥ 2. There’s a constant in
+Siegel’s formula I need to handle, and I’m checking for integrability.
+
+Refining logarithmic relations and theorem construction It looks like for roots of unity, the
+structure depends on whether m is even or odd. For the primorial m, I calculate dimensions based on N = rd.
+I can also derive estimates like log log N ∼ log log m, and constants that affect density.
+
+Normalizing the lattice ensemble and generalizing the proof I’m thinking about normalizing
+the Lebesgue measures so the unit ball’s volume equals the covolume for the lattice ensemble. Then I’ve got a
+component involving Siegel’s mean lemma and normalization. The invariant stochastic ellipsoid theorem could
+be approached by modifying Klartag’s proof, potentially from scratch.
+
+
+
+
+                                                       53
+Analyzing drift and absorption in the process I’m looking at the drift and the way it behaves,
+with contact counts influencing the expectation of the determinant. The integral is being controlled by the
+contact orbit count Ct , with the operator norm keeping things in check. The bound on absorption based on
+KH (L, t) needs careful handling.
+
+Optimizing constants and expectations I’m ensuring the chosen constant works by adjusting the
+parameters and controlling the integral. The event needs to be initially ball-free, with a positive probability
+based on Markov and Fubini principles. I then use the result for the logarithmic determinant and ensure it fits
+within the bounds for a useful gain.
+
+Completing the proof and constants I’m adjusting the constants to match desired outputs. By
+setting the right time T and exponent, I’ve arrived at a volume gain of (mP )1/(1+η) . Next, I need to prove the
+angular integral, ensuring the coefficient doesn’t just scale universally, but matches the precision outlined in
+the proposition.
+
+Estimating bounds on Dirichlet distribution I’m working on finding bounds for the sum involving
+    u2i . The goal is showing that the distribution of u under Dirichlet is subgaussian and applying bounds via
+P
+known lemmas. I also want to estimate Q through an elementary bound, recognizing the distribution of the
+Yi ’s.
+
+Refining Dirichlet concentration bounds I’m thinking of proving standard Dirichlet concentration
+using log-Sobolev inequalities. First, split the simplex into parts: one where ui values are small and another
+for larger values. The integral approach for small ui ’s works well, while the complement relies on negative
+entropy calculations.
+
+Analyzing mgf and controlling divergence I’m working through moments for a random variable Q.
+The moment-generating function evaluates the expected exponential of Q, summing over k, and I’m able to
+bound the terms for moderate k. However, when k grows too large, the terms get too large, causing divergence.
+I can only apply the result for smaller k.
+
+Fine-tuning moment bounds and tail estimates I’m refining the moment bounds, especially for
+large k. If k is too large, the exponential terms start growing uncontrollably. Specifically, when k ≈ r2/3 , the
+sum’s tail is dominated by large terms, which suggests the need for a better moment bound.
+
+Refining bounds and choosing proof approach I’m adjusting the tail bounds for large k, but
+they’re still not tight enough. Instead of complex sums, I could focus on using exact probability tails for higher
+k-values. I’m leaning toward a more straightforward proof with the Dirichlet lemma.
+
+Evaluating the product lattice in terms of density I considered combining Venkatesh and Klartag’s
+methods using sparse dimensions and dimension padding. However, the product lattice density doesn’t seem to
+work well. After calculating the ratio and considering the asymptotics, the growth of log-log factors doesn’t
+help for larger dimensions.
+
+Exploring orbifold dimension and potential theorem I’m considering using the orbifold of
+dimension S = L/H, focusing on H-invariant ellipsoids for a quotient that isn’t Euclidean. I’m thinking about
+applying Klartag’s results as a black box for subspaces of symmetric matrices. I also need to develop a proof
+with lemmas and present a self-contained argument.
+
+Exploring arbitrary large N for primorial approximation I’m considering using a primorial
+approximation for large N with a dimension d ≤ N/ log3 N . The jumps in primorials and totient values lead
+to gaps, but I could optimize m/ϕ(m) by adjusting m and using smaller prime products.
+
+
+
+
+                                                       54
+Turn 4: Detailed correctness audit
+Reviewing the proof and formalizing adaptation I need to carefully assess the claimed proof
+and formalize the adaptation. We’re working with a vector space VR , a direct sum over embeddings. I want
+to check if the action of H = µm on each block is correct, and whether the dimensions work for invariant
+forms–particularly across different embeddings and group characteristics.
+
+Verifying real representation and invariant forms I need to verify the decomposition of VR into
+irreducible 2D rotations and check if the multiplicity matches for each embedding. The invariant symmetric
+bilinear forms only work within isotypic components, and the commutant over R forms Hermitian structures.
+Cross terms vanish outside of isotypic components, but I need to ensure the structure holds.
+
+Assessing determinant, covolume, and invariance I need to check if the determinant is preserved
+under covolume scaling by | Norm detK g|. The action of g ∈ SLr (KR ), which acts with determinant 1 for each
+complex block, should maintain covolume. I’m also concerned with how g commutes with H and the lattice’s
+stability under SLr (OK ).
+
+Exploring divergence and Siegel mean in the orbit structure I’m considering          R         whether nonzero
+vectors in the orbit of Γ split into ideals. The formula seems to be proportional to f , where for every v, the
+action of G · v is full measure. But I wonder if divergence occurs due to quotient finite volume and stabilizers,
+especially for large r. Venkatesh’s formula seems to apply, though I’m unsure about the constant.
+
+Calculating concentration and variance in Z I’m calculating how Z concentrates around 1 + 1/r,
+and the fluctuations seem to behave around a variance of 1/(s2 r). The sum of squared deviations looks like
+1/(sr), and the moment-generating function gives something like
+                                                        2 
+                                                   1         λ
+                                      exp λ 1 +        +O           ,
+                                                   r        sr2
+
+which matches the claimed result.
+
+Considering time constraints and operator norms I’m trying to prove or bound the time constraint,
+possibly using log-Sobolev inequalities or bounded support. The key issue seems to be that Klartag’s proposition
+requires time T ≤ 20n−5/3 , but my current time T scales differently. For large d, the ratio T /n−5/3 grows large.
+It seems operator norm fluctuations depend on block size r, not N , so the time requirement might improve.
+
+Analyzing constraints and contact cardinality If ∂E ∩ L includes orbits of size m, the number of
+independent constraints is likely to be proportional to the number of pairs, maybe with |contacts|/m. In a
+lattice-like set, we need to bound the contact cardinality, which could be 2N +1 . The failure probability, e−N , is
+small but not negligible when multiplied by 2N , as seen in Klartag’s writing.
+
+Checking
+ √       probability bounds and contact
+                                √       integral In an invariant process, using a threshold
+C tN gives e−N , which works here because tN is small due to the factor r = log4 d. The contact probability
+outside Dt is bounded by e−cN , and we can control it with Gaussian tail behavior.
+
+Analyzing projection behavior and norm calculation The expressions seem to involve projecting
+and computing norms: x(Rθx)T simplifies to 12 (xxT + Jx(Jx)T ), with their norms averaging out to ∥x∥4 /2.
+However, when considering finite groups, we must account for potential cross terms in projections, particularly
+in 2D irreducible representations.
+
+Evaluating contact coefficient and determinant bounds I’m working through the relation between
+the number of independent constraints and the contacts, particularly focusing on how the contact coefficient
+influences the determinant evaluation. The probability for orbit events and how it connects to the contact
+count are crucial here–considering that each orbit may contribute similarly.
+
+
+                                                        55
+Analyzing sphere packing and stochastic process limitation I’m trying to link sphere packing
+density with minimal ball transforms, but there’s a risk: stochastic processes in invariant subspaces might not
+create arbitrary positive-definite matrices. They would stay in H-invariant subspaces, potentially freezing
+under certain conditions, which raises questions about the constraints on positive definiteness.
+
+Thinking through group action and lattice count I’m exploring G-orbits and the transitivity of G
+on nonzero VR . G acts transitively only on certain blocks, and the complement is measure zero. The count of
+points in a ball in Λ0 seems tied to volume/covolume–a standard asymptotic, though I’m unsure about the
+constant c.
+
+Revisiting operator decay and Brownian motion in subspaces It looks like my main concern is
+understanding how the trace for the operator works when restricted to a subspace like S. The second derivative
+along an orthonormal basis {Bα } is bounded by the operator’s norms, and this steps through the decay process
+in this restricted scenario. I need to prove the behavior of Brownian motion in such a block structure.
+
+Finalizing determinant bounds and error terms From the error terms in determining log det, I
+need to ensure that the error is small enough–ideally O(1) or at most o(log(mP )). To handle things like Rt , I
+want to control the integral error, ensuring it’s bounded. I also need to verify whether the expected value for
+A−1
+ t   is properly adjusted.
+
+Setting up rigorous proof for Dirichlet mgf bound I’m refining the approach to proving the
+Dirichlet moment generating function bound. I’ll carefully derive the bound for the sum of squares in s
+categories, ensuring the proof is rigorous and self-contained. I’ll also be mindful not to overclaim and plan to
+use concentration results and a density/Laplace method.
+
+Exploring Dirichlet distribution and mgf approximation I’m working through the moment
+generating function for the Dirichlet distribution, particularly focusing on bounding terms. The formula for
+expected values needs careful treatment, especially when dealing with large terms or summations. I’ll need to
+incorporate concentration results, and possibly look into truncation to address the moment-generating square
+issue.
+
+Analyzing Dirichlet distribution and bounding methods I’m thinking about gradient behavior
+on the sphere and bounding the concentration for the Dirichlet distribution. The concentration might vary, so
+I’m considering a weaker version of the moment-generating function for a more manageable bound. I could
+prove it via comparison to independent chi-square, but I’m also mindful of being honest and clear about the
+steps.
+
+Bounding sum of logs and concentration considerations I’m working on bounding the sum of
+logarithms with a constraint on the mean and second moment. I’m trying to express that sum in terms of a
+variable z, and considering using log-concavity to find the maximum. For small deviations, the sum behaves
+linearly in terms of z − 1, and the density decays rapidly.
+
+Averaging and contact orbit considerations I’m figuring out the expectation for averaging, involving
+roots of unity in the field K, especially with a large m, which brings about certain constraints and calculations.
+There’s also complexity around how groups act and how conjugate pairs interact within the structure–still
+working on finalizing the kernel behavior involving complex transformations.
+
+Analyzing covolume and Brownian process in S The scaling by scalar preserves H-stability, and
+the group G maintains covolume, which is fine. There’s a potential issue with H-invariant positive matrices.
+The concentration inequality for the operator norm is working well, but we need to make E negligible compared
+to u. With s large enough, this looks good.
+
+
+
+
+                                                       56
+Exploring bounding X and mgf of V                   I’m working on finding bounds for X, focusing on the marginal
+tail of Dirichlet and using
+                        P 2  methods  like tensorization. Since pi is independent given S, I’m thinking of leveraging
+                     λs   pi
+the inequality on e          , but I’m not sure how to handle the negative association of the pi ’s for the chosen α.
+
+Bounding tail of Q with mgf Looking at Q, the potential tail bound P(Q ≥ u) seems like it could be
+e−cru , and I’m checking if the bound holds uniformly in s. I want to show that for Q, with Q ∼ 1/r, the tail
+behaves properly under scaling and the moment-generating function stays bounded.
+
+Testing tail behavior of Q and Dirichlet deviation I’m examining the tail behavior of Q, particularly
+when p deviates and whether divergence measures like Pinsker’s inequality could help. The Dirichlet density’s
+behavior near certain values might be tricky. Specifically, testing certain conditions where one coordinate is
+zero could lead to infinite behavior.
+
+Evaluating proof and addressing possible issues I need to double-check this thoroughly to avoid
+any mistakes. It looks like there might be a serious issue with how the Siegel formula is applied, particularly
+for random lattices under SLn (R)/SLn (Z). I’ll verify the stochastic process subspace and check for issues with
+the determinant drift in the subspace.
+
+
+
+
+                                                        57
+

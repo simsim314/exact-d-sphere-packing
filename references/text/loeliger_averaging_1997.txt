@@ -1,0 +1,430 @@
+IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. 43, NO. 6, NOVEMBER 1997                                                                      1767
+
+
+
+
+    Averaging Bounds for Lattices and Linear Codes
+                                                   Hans-Andrea Loeliger, Member, IEEE
+
+
+
+   Abstract— General random coding theorems for lattices are                  can be achieved at all rates below                       (bits per
+derived from the Minkowski–Hlawka theorem and their close                     dimension), where         and     are the signal power and the
+relation to standard averaging arguments for linear codes over fi-            noise variance, respectively; he also gave an exponential error
+                                                     !1
+nite fields is pointed out. A new version of the Minkowski–Hlawka
+theorem itself is obtained as the limit, for p        , of a simple           bound.
+lemma for linear codes over GF (p) used with p-level amplitude                   In his second paper [5], de Buda seemed to have proved
+modulation. The relation between the combinatorial packing of                 that lattice codes can even achieve the full channel capacity
+solid bodies and the information-theoretic “soft packing” with                                      , with the same exponential error bounds
+arbitrarily small, but positive, overlap is illuminated. The “soft-           as Shannon’s random codes [7]. For technical reasons, he
+packing” results are new. When specialized to the additive white
+Gaussian noise channel, they reduce to (a version of) the de                  considered “thick-shell” shaping rather than spherical shaping;
+Buda–Poltyrev result that spherically shaped lattice codes and                moreover, he assumed a nearest-codeword decoder rather than
+a decoder that is unaware of the shaping can achieve the rate                 a lattice decoder. However, an error in [5] was reported by
+1=2 log2 (P=N ).                                                              Linder et al. [8]. They were able to fix the problem, at the
+  Index Terms— Coded modulation, lattices, linear codes, Min-                 price of replacing de Buda’s “thick” shells with “thin” shells.
+kowski–Hlawka theorem, random coding, shaping.                                Consequently, the corresponding codes lose most of their
+                                                                              lattice structure and rather resemble random spherical codes.
+                                                                                 Even in its corrected form, the upper bound on error
+                          I. INTRODUCTION
+                                                                              probability in de Buda’s second paper [5] applies only to the
+
+E     UCLIDEAN-space lattices have become a standard
+      tool for the construction of both block codes and
+(convolutional-type) trellis codes for the additive white
+                                                                              average over all codewords of some fixed code. It is thus
+                                                                              possible that his codes contain some weak codewords with
+                                                                              error probability close to one. Such weak codewords can, of
+Gaussian noise (AWGN) channel at high signal-to-noise ratio                   course, be deleted from the code without noticeable loss in
+[1], [2]. Only block codes will be considered in this paper.                  rate, but the resulting code is no longer the intersection of
+Such lattice codes consist of the intersection of a lattice (or a             (a translate of) a lattice with a spherical shell. In any case,
+translate of a lattice) with a bounded shaping region , which                 de Buda’s second paper says nothing about lattice codes with
+is typically a ball or a “thick shell” centered at the origin.                lattice decoding.
+   For the analysis of such codes, it is common to separate                      Magalhäes and Battail [21] also considered lattice codes
+the “coding gain,” which is provided by the lattice, from the                 and derived error exponents. In fact, they seemed to have
+“shaping gain,” which stems from the shaping region [2], [3].                 proved that, even with lattice decoding, the full capacity
+In particular, it is usually assumed that the decoder is unaware                                     is achievable. However, a mistake in the
+of the shaping, i.e., it always decodes to the nearest lattice                proof (the lattice points inside a             -sphere are tacitly
+point, whether or not this point lies in . Such a decoder will                assumed to have average power ) invalidated their argument.
+be called a lattice decoder and should be distinguished from a                Indeed, we conjecture that lattice decoding is, in fact, limited
+nearest-codeword decoder, which decodes to the nearest lattice                to the rate                    .
+point inside . Note that the attractive symmetry properties                      Poltyrev [6] considered unbounded constellations and
+commonly associated with lattice codes, such as congruent                     lattices, for which he gave a Gallager-type exponential
+decoding regions, uniform distance profile, and codeword-                     random coding bound. He also proved the achievability of
+independent error probability, apply only to a lattice decoder                                  . (However, neither [4] nor [6] paid attention
+and not to a nearest-codeword decoder.                                        to a subtle problem that will be discussed at the beginning
+   The main prior work on the information-theoretic limits                    of Section IV.)
+of lattice codes are two papers by de Buda [4], [5] and a                        All these authors based their lattice results on the following
+more recent paper by Poltyrev [6]. In his first paper [4], de                 version (due to Hlawka) of the Minkowski–Hlawka theorem
+Buda considered spherically shaped lattice codes with lattice                 [9]–[11], [12, ch. 3, Theorem 1]: for any Riemann integrable
+decoding and showed that arbitrarily small error probability                  function                   of bounded support and any positive
+                                                                               , there exists a lattice in         with fundamental volume
+   Manuscript received July 22, 1994; revised April 15, 1997. The material
+in this paper was presented in part at the DIMACS/IEEE Workshop on            such that
+Coding and Quantization, Piscataway, NJ, October 1992, and the 1993 IEEE
+International Symposium on Information Theory, San Antonio, TX, January
+1993.
+   The author was with Linköping University, Linköping, Sweden. He is now
+with Endora Tech AG, CH-4052 Basel, Switzerland.
+   Publisher Item Identifier S 0018-9448(97)06719-9.                          (A version of this theorem will be proved in Section II.)
+                                                           0018–9448/97$10.00  1997 IEEE
+1768                                                             IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. 43, NO. 6, NOVEMBER 1997
+
+
+
+   De Buda stressed the point that, for lattices, the                    space     will always be assumed to be equipped with the
+Minkowski–Hlawka theorem can replace the usual random                    Euclidean metric. For a subset                   denotes the
+coding arguments. However, all known proofs of the                       volume of . (It will usually be required that         is the
+Minkowski–Hlawka theorem are obtained from averaging                     Riemann integral of the indicator function of , which means
+over a large, usually infinite, class of lattices; in this sense, the    that must be Jordan measurable.) Random variables will be
+Minkowski–Hlawka theorem is random coding and may be                     denoted by bold-faced letters (e.g., ).
+regarded as a pre-Shannon result in information theory. The
+proof by Cassels [10] (as cited in [4]), is actually based on                      II. THE MINKOWSKI–HLAWKA THEOREM
+averaging over the set of               linear codes over GF ,
+                                                                            We will derive a new version of the Minkowski–Hlawka
+although the connection to coding is not made explicit.
+                                                                         theorem as the limit case (for        ) of a simple lemma about
+   From the stated version of the Minkowski–Hlawka theo-                 linear codes over      used with -level amplitude modulation.
+rem, one can derive various existence results for “packing               We begin with the mentioned simple lemma for linear codes.
+lattices.” In fact, it was the problem of packing -dimensional           As usual, an          linear code over        is a -dimensional
+spheres and other bodies (posed by Hilbert [13]) that motivated          subspace of     . We say that a set of linear          codes over
+Minkowski and Hlawka, and the name “Minkowski–Hlawka                         is balanced if every nonzero element of          is contained
+theorem” was originally (and sometimes still is) used only for           in the same number, denoted by          , of codes from . It is
+one such result. Results of this type will also be considered            easily seen that, for fixed         and     the set of all linear
+in Section II.                                                                   codes over      is balanced.
+   In this line of development, Rush and Sloane [14], [15]                  The term “balanced” is borrowed from [18] where, how-
+observed that applying a version of the Varshamov–Gilbert                ever, it was used as a property of a set of affine encoders
+bound to certain linear codes over GF             used with “Con-        rather than of linear codes. Being balanced is the key prop-
+struction A” [16] proves the existence of lattices with the same         erty for most averaging arguments for linear codes such as
+asymptotic sphere-packing density as those known earlier                 Varshamov–Gilbert-type bounds or random coding bounds; in
+from the Minkowski–Hlawka theorem. For large , this is                   fact, these bounds can be derived from the following lemma
+still the best existence result known for such packings. Rush            (cf., the Appendix and [19]), versions of which are routinely
+and Sloane did not recognize, however, that (as in Cassels’              (and usually implicitly) used in coding texts.
+proof) the Minkowski–Hlawka theorem itself can be obtained                  Lemma 1 (Basic Averaging Lemma): Let               be an arbi-
+from averaging over Construction A lattices. This approach is            trary mapping              ; let    be a balanced set of linear
+summarized in [17], which emphasizes the role of (versions                       codes over . Then the average, over all linear codes
+of) the Minkowski–Hlawka theorem as the lattice analog to                   in , of the sum                 (over all nonzero codewords
+the Varshamov–Gilbert bound.                                             of ) is given by
+   The present paper aims at making explicit the mentioned
+connections between the familiar averaging bounds (“random                                                                            (1)
+coding”) for linear codes and the Minkowski–Hlawka theorem
+and its applications, both for the combinatorial packing of solid
+bodies and for the information-theoretic “soft packing” with                  Proof: It follows from the definition of a balanced set
+arbitrarily small, but positive, overlap. First, it is shown as a        of codes that
+generalization of Cassels’ proof, how the Minkowski–Hlawka                                                                            (2)
+theorem may be obtained from a simple averaging lemma for
+         linear codes over GF ,                      , used with -
+level amplitude modulation. After a brief discussion of the              Equation (1) then follows from the relation
+application to the packing of solid bodies, we will turn to the
+information-theoretic packing problem and give a simple proof                                                                         (3)
+of a new general upper bound on error probability for additive           which follows from counting the total number of nonzero
+errors. We will then consider shaping and obtain a general               codewords of all codes in , each with its multiplicity.
+existence result for lattice codes, which, when specialized to              We will see that the Minkowski–Hlawka theorem is, in a
+the AWGN channel, reduces to the de Buda–Poltyrev result                 sense, the lattice version of Lemma 1.
+that lattice codes can achieve the rate                       .             A lattice is a discrete additive subgroup of       (Euclidean
+   The analogy between lattices and linear codes is further                -space). The fundamental volume           of a lattice is the
+elaborated in the Appendix: for each lattice theorem in the              reciprocal of the number of lattice points per unit volume. We
+main text, the Appendix contains an analogous theorem for                will use           instead of the more usual determinant of ,
+linear codes.                                                            which is (usually) defined as          .
+   Throughout the paper, we will use the following notation.                For fixed positive integers and , let
+The symbols                 , and    denote the integers, the real       denote the componentwise reduction modulo . The lattices
+numbers, the integers modulo , and the finite field with                 of this paper are mod- lattices, i.e., of the form
+elements, respectively. For a set (e.g.,               or           ),                  , where is a prime and is a linear code over
+we write                   and                                 . The          (i.e., [16, “Construction A”]).
+LOELIGER: AVERAGING BOUNDS FOR LATTICES AND LINEAR CODES                                                                                       1769
+
+
+
+
+                                                                                                                                               (8)
+
+
+                                                                                                                                               (9)
+Fig. 1. Scaled p-level signal constellation (amplitude modulation) for
+p=3 5 7        11
+      ; ; ; and . The scaling factor is adjusted such that the fundamental
+volume Vf
+           1 n pn0k is kept constant (for k=n = ).
+           =                                    =1 2
+                                                                             where the step from (7) to (8) follows from Lemma 1. Since
+                                                                                has bounded support, the left term of (9) vanishes for
+   In fact, we will actually consider scaled mod- lattices, i.e.,            sufficiently large  and the right term of (9) becomes
+lattices of the form                          for some          .                                                                             (10)
+The fundamental volume of such a lattice is
+                                                                      (4)    which becomes exact in the limit                      .
+                                                                                 In the next section, we will use the Minkowski–Hlawka
+where         and are the blocklength, the dimension, and
+                                                                             theorem in the following form.
+the alphabet size, respectively, of . It is usual to consider
+                                                                                 Theorem 2: Let be a bounded subset of          that is Jordan
+scaled versions of some same lattice as essentially identical;
+                                                                             measurable (i.e.,        is the Riemann integral of the indicator
+for the purpose of this paper, however, it is necessary to clearly
+                                                                             function of ); let be an integer such that                    and
+distinguish between differently scaled versions of a lattice.
+                                                                             let     be a positive real number. Then the approximation
+   Theorem 1 (Minkowski–Hlawka Theorem): Let be a Rie-
+mann integrable function              of bounded support (i.e.,
+                                                                                                                                              (11)
+           if     exceeds some bound). Then, for any integer
+                and any fixed , the approximation
+                                                                             where is any balanced set of linear                codes over        ,
+                                                                      (5)
+                                                                             becomes exact in the limit
+                                                                             fixed.
+where is any balanced set of linear              codes over    ,                   Proof: Let be the indicator function for (i.e.,
+becomes exact in the limit                                                   if        and            otherwise) and apply Theorem 1.
+fixed.                                                                          We conclude the discussion of the Minkowski–Hlawka
+   Before we prove the theorem, we will examine more closely                 theorem with its application to the classical packing problem.
+this simultaneous limit                   . Since                            A packing lattice for a subset               is a lattice
+is kept fixed, we have                          , which implies              such that, for any two points                       the sets
+          . An engineering interpretation of this limit is shown
+                                                                             and           are disjoint. Recall our notation
+in Fig. 1. We consider -level amplitude modulation, an odd
+                                                                                            . It is easily seen that a lattice      is a packing
+prime, with levels
+                                                                             lattice for     if and only if                    . The following
+                                                                             theorem is the lattice analog of the Varshamov–Gilbert bound
+together with a linear            code      over     . For                   (cf., Theorem 8 of the Appendix); for                , it is still the
+               , and              , the signal set develops as               best known general existence result for packing lattices.
+shown in Fig. 1 and the signal space image of becomes                           Theorem 3: Let         be a bounded subset of
+essentially equivalent with the lattice        —more precisely,              such that the volume             of      is well defined (i.e.,
+the intersection of       with any bounded subset          of                is Jordan measurable). Then, for any                          , there
+equals        . This shows that, in a practical sense, Theorem 1             exists a packing lattice       for    with fundamental volume
+is about linear codes used with -level amplitude modulation                               . Moreover, may be chosen to be a scaled version
+rather than about lattices.                                                  of a mod- lattice        for some linear         code over ,
+     Proof of Theorem 1: We have                                             where may be chosen freely between and                      and is
+                                                                             a sufficiently large prime.
+                                                                                   Proof: Since                     , Theorem 2 implies that,
+                                                                             for sufficiently large and sufficiently small
+                                                                             there exists a lattice        such
+                                                                      (6)
+                                                                                                                                              (12)
+
+                                                                             But, since both         and     are closed under multiplication
+                                                                             by      , the left side of (12) must be even and thus equals
+                                                                             zero.
+                                                                      (7)       In the important special case where is a sphere, we have
+                                                                                                   , and Theorem 3 guarantees the existence
+1770                                                           IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. 43, NO. 6, NOVEMBER 1997
+
+
+
+of a packing lattice with density             arbitrarily close to                                                                     (19)
+       . We also note that, with a more complicated argument
+[12, pp. 202–203], the slightly better density                         and the approximation (18) becomes exact in the limit
+            can be obtained from Theorem 1.                                   . (The sum in (17) is a Riemann sum by (10) and thus
+                                                                       uniformly well approximated by               .)
+       III. A RAMDOM CODING THEOREM FOR LATTICES                         Note that the lattices                  , in Theorem 4 can
+                                                                       be replaced by any other set of lattices for which the
+   Assume that a transmitter selects a codeword from a lattice
+                                                                       Minkowski–Hlawka theorem can be proved.
+          . That codeword is then transmitted over a channel
+                                                                         It is instructive to rewrite the bound (14) as
+that adds a random “noise” vector                 . We assume that
+   is independent of but may have an arbitrary probability                                                                             (20)
+density. The receiver obtains                 and tries to recover .
+   We now assume that some set                      of typical noise   where                             is the (geometric) entropy rate
+vectors is specified. (For the moment, the term “typical” is           of and where                            is the information density
+used informally; the theorem below holds for any Jordan                rate of a lattice with fundamental volume .
+measurable bounded subset of           .) We say that an ambiguity        Note that, if    is chosen as a set of typical noise vectors
+occurs if the received vector can be written in more than              (where, this time, “typical” is meant in the formal sense of
+one way as                with            and         .                information theory, e.g., as defined in [20]) then              will,
+   Note that an ambiguity occurs if and only if can be written         for         , converge to the (information-theoretic) differential
+as       with          and        , i.e., if and only if           .   entropy rate       of the noise. (The density of the noise must
+In particular, the probability of an ambiguity does not depend         be sufficiently “nice” so that is Jordan measurable; if is
+on the transmitted codeword .                                          not bounded, it can be made so by intersecting it by a large
+   Let           be the probability of an ambiguity, conditioned       enough sphere.) Expression (20) then shows that arbitrarily
+on the event that is in . If we assume that the receiver is            reliable transmission is possible with lattices of information
+able to recover whenever                  and no ambiguity occurs,     density rate provided only that                      .
+then the probability      of a transmission error (or failure) is         Conversely, it is obvious that, for reliable transmission, the
+upper-bounded by                                                       fundamental volume        of a lattice cannot be smaller that the
+                                                               (13)    volume of a high-probability error set; for            , this implies
+                                                                       that the information density rate is upper-bounded by               .
+The term             is independent of the lattice ; for the term      We summarize these observations as
+        , we have the following “random coding” theorem for               Theorem 5: Assume that, for               , the random additive
+scaled mod- lattices.                                                  error has a sufficiently nice density (such that the set of
+   Theorem 4: Let be a Jordan measurable bounded subset                typical errors is Jordan measurable). Then arbitrarily reliable
+of    ; let be an integer such that               . Then, for any      transmission is possible with lattices of information density
+      , for all sufficiently small , and all sufficiently large        rate if                . Conversely, reliable transmission is not
+primes , the arithmetic average of               over all lattices     possible for                 .
+                is bounded by                                             To conclude this section, it seems worth pointing out that
+                                                               (14)    the probabilistic “Shannon packings” of this section are, in a
+                                                                       certain sense, much tighter than the packings of the previous
+where is any balanced set of linear              codes over            section: the asymptotic information density rate guaranteed by
+and where                  is the fundamental volume of the            Theorem 3 is
+lattices              .
+      Proof: (See also the analogous proof of Theorem 9 in
+the Appendix.) Let       be the probability density function of
+   conditioned on the event        . We first consider a fixed         which is the best asymptotic existence bound known for
+lattice . For any        , the event         is an ambiguity if        nonoverlapping packings (i.e., for         ).
+and only if                    . We thus have the bound
+                                                                                                 IV. SHAPING
+                                                               (15)
+                                                                          If we form the intersection         of a lattice
+Averaging over all lattices       and applying Theorem 2 yields        with a shaping region          , we would expect to obtain
+                                                                       a code with about                  codewords. In fact, we
+                                                               (16)    know from Theorem 2 that the value                  is correct
+                                                                       in the average over a suitable set of lattices. Combining
+                                                                       this observation with Theorem 4, we would thus expect the
+                                                               (17)
+                                                                       existence of lattice codes       with at least     codewords
+                                                                       satisfying
+                                                               (18)
+                                                                                                                                       (21)
+LOELIGER: AVERAGING BOUNDS FOR LATTICES AND LINEAR CODES                                                                            1771
+
+
+
+Unfortunately, we were not able to prove the existence of such          Theorem 7: Assume that, for                 , the random ad-
+lattice codes. The problem here is that all those lattices with      ditive error has a sufficiently nice density (such that the
+sufficiently low            might have too few points in while       set of typical errors is Jordan measurable). Then arbitrarily
+those lattices with sufficiently many points in might have too       reliable transmission is possible with lattice codes (of the form
+large           . (This problem is skipped in both [4] and [6].)                  ) of rate at least provided                       .
+   In order to overcome this problem, we resort to translates           For a convex shaping region , we conjecture that the con-
+of lattices, i.e., we consider codes of the form              for    verse to Theorem 7 is also true, viz., that reliable transmission
+some             . The existence of such codes satisfying (21) is    is not possible with such codes if                       .
+easily established by means of the following lemma (cf., [12,           For the AWGN channel and spherical shaping, we have
+ch. 2, Theorem 2]).
+   Lemma 2: Let                 be a lattice; let    be a Jordan
+measurable bounded subset of        . Then, there exists a           where     is the noise variance (per dimension), and
+such that the translate          satisfies
+
+                                                             (22)
+                                                                     where       is the signal power per dimension. (The latter
+                                                                     follows either from the formula for the volume of an -
+     Proof: Let      be a fundamental region of   (e.g., the
+                                                                     dimensional sphere and a Sterling approximation or from
+Voronoi region of the origin); let                   be the
+                                                                     noting that       asymptotically equals the differential entropy
+indicator function of (i.e.,         if       and
+                                                                     of a Gaussian random variable with variance .) Theorem
+otherwise). Averaging               over all        yields
+                                                                     7 thus guarantees that arbitrarily small (but positive) error
+                                                                     probability is achievable with lattice codes and lattice decoding
+                                                                     at any rate below                     .
+
+                                                             (23)                      V. CONCLUDING REMARKS
+
+                                                             (24)       The two main themes of this paper were 1) an information-
+                                                                     theoretic investigation of lattice codes used with lattice de-
+                                                             (25)    coding and 2) the interpretation of various versions of the
+                                                                     Minkowski–Hlawka theorem as (a limit of) familiar “random
+which implies that there must be at least one                such    coding” (i.e., averaging) theorems for linear codes (cf., Ap-
+that                                    .                            pendix). It should be emphasized that our existence theorems
+  For any desired number of codewords             , we can thus      for lattice codes hold for any class of lattices for which the
+choose                       , take any “good” lattice       with    Minkowski–Hlawka theorem can be proved. We have seen
+              from Theorem 4, and find a translate           such    that scaled mod- lattices for              (i.e., for “sufficiently
+that the code                 has at least  codewords. We have       large” ) are such a class; (shaped) codes from such lattices
+proved                                                               are actually rather (shaped) linear codes over        used with -
+  Theorem 6: Assume that both the error set              and the     level amplitude modulation. It is interesting that the dimension
+shaping region are Jordan measurable bounded subsets of                 of these linear codes could be chosen freely between and
+             ; let    be an arbitrary positive integer. Then, for           .
+any        , there exists a lattice code             with at least
+    codewords such that, for lattice decoding,
+                                                                                           APPENDIX
+                                                                              ANALOGOUS THEOREMS FOR LINEAR CODES
+                                                             (26)
+                                                                        For every theorem on lattices that was considered in this
+Moreover, may be chosen to be a scaled version of a mod-             paper, there exists a corresponding theorem on linear codes
+lattice    for some linear      code over , where may                which we give in this Appendix. The proofs are usually
+be chosen freely between and          and is a sufficiently          somewhat easier since all sets are finite. We give most of
+large prime.                                                         these theorems below without much comment; for an in-depth
+   With the notation       and                        as in          discussion we refer to [19].
+Section III, the bound (26) can be rewritten as                         The theorems of this Appendix are based on Lemma 1,
+                                                                     precisely as the lattice theorems of this paper are based on the
+                                                             (27)    Minkowski–Hlawka theorem (Theorem 1). Just as Theorem
+                                                                     1 was obtained as a limit
+where                    is the information rate of the code in      of Lemma 1, the other lattice theorems of this paper could
+bits per dimension. As in the previous section, we can choose        have been obtained by such a limit from the theorems of this
+   to be a set of typical (in the formal sense) noise vectors        Appendix.
+and obtain                                                              The analog of Theorem 2 is
+1772                                                       IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. 43, NO. 6, NOVEMBER 1997
+
+
+
+   Lemma 3 (Average Intersection Cardinality Lemma): Let             Lemma 4: Let           be a code (not necessarily linear)
+be a balanced set of linear        codes over ; let be an          with   codewords; let    be any subset of      . Then there
+arbitrary subset of   . Then the average cardinality of            exists      such that the translate       satisfies
+over all codes      in is given by
+                                                                                                                                           (36)
+
+                                                           (28)        Proof: Let                           be the indicator function for
+                                                                    . Averaging over all                   gives
+
+      Proof: Define                  as            if                                                                                      (37)
+and           otherwise and apply Lemma 1.
+  It is then easy to prove the following version of the
+Varshamov–Gilbert bound, which is the analog to Theorem 3.                                                                                 (38)
+  Theorem 8 (Varshamov–Gilbert Bound): Let        be a bal-
+anced set of linear        codes over     and let     be an                                                                                (39)
+arbitrary nonempty subset of    . If
+                                                                   and the lemma follows.
+                                                           (29)       The analog to Theorem 6 is as follows.
+                                                                      Theorem 10: For an arbitrary error set             , an arbi-
+then there exists a code in that corrects all errors in .          trary shaping set         , and any integer                there
+   If is a power of an odd prime, then (29) can actually           exists an        linear code over       and some            such
+be replaced by the weaker condition                     , which    that the shaped translate                is a code with at least
+corresponds more closely to the condition                     of                   codewords and satisfies
+Theorem 3.
+                                                                                                                                           (40)
+   As in Section III, we now let the additive error pattern be
+a random variable. We consider a subset       of      of typical   The proof is immediate from Theorem 9 and Lemma 4.
+(meant informally) error patterns and define an ambiguity as
+the event that two (or more) error patterns in are consistent                                ACKNOWLEDGMENT
+with the received vector. We then have the following analog
+to Theorem 4.                                                        The helpful comments by the reviewer and the discussions
+   Theorem 9 (Random Coding Bound): The arithmetic aver-           with G. D. Forney, Jr., R. Urbanke, and V. Tarokh are
+age, over all codes of a balanced set of -ary linear               gratefully acknowledged.
+codes, of           is bounded by
+                                                                                                 REFERENCES
+                                                           (30)     [1] A. R. Calderbank and N. J. A. Sloane, “New trellis codes based
+                                                                        on lattices and cosets,” IEEE Trans. Inform. Theory, vol. IT-33, pp.
+                                                                        177–195, Mar. 1987.
+    Proof: The proof is analogous to (but simpler than) that        [2] G. D. Forney, Jr., “Coset codes—Part I: Introduction and geometrical
+of Theorem 4. For a fixed code     and any fixed       , the            classification,” IEEE Trans. Inform. Theory, vol. 34, pp. 1123–1151,
+event      is an ambiguity if and only if                  .            Sept. 1988.
+                                                                    [3] G. D. Forney, Jr. and L.-F. Wei, “Multidimensional constellations—Part
+We thus have the bound                                                  I: Introduction, figures of merit, and generalized cross constellations,”
+                                                                        J, Select. Areas Commun., vol. 7, pp. 877–892, Aug. 1989.
+                                                           (31)     [4] R. de Buda, “The upper error bound of a new near-optimal code,” IEEE
+                                                                        Trans. Inform. Theory, vol. IT-21, pp. 441–445, July 1975.
+                                                                    [5]         , “Some optimal codes have structure,” IEEE J. Select. Areas
+                                                                        Commun., vol. 7, pp. 893–899, Aug. 1989.
+Averaging over all codes         and applying Lemma 3 yields        [6] G. Poltyrev, “On coding without restrictions for the AWGN channel,”
+                                                                        IEEE Trans. Inform. Theory, vol. 40, pp. 409–417, Mar. 1994.
+                                                                    [7] C. E. Shannon, “Probability of error for optimal codes in a Gaussian
+                                                           (32)         channel,” Bell Syst. Tech. J., vol. 38, pp. 611–656, 1959.
+                                                                    [8] T. Linder, Ch. Schlegel, and K. Zeger, “Corrected proof of de Buda’s
+                                                                        theorem,” IEEE Trans. Inform. Theory, vol. 39, pp. 1735–1737, Sept.
+                                                                        1993.
+                                                           (33)     [9] E. Hlawka, “Zur Geometrie der Zahlen,” Math. Z., vol. 49, pp. 285–312,
+                                                                        1944.
+                                                                   [10] J. W. S. Cassels, An Introduction to the Geometry of Numbers. New
+                                                           (34)         York: Springer-Verlag, 1959 (Grundlehren der mathematischen Wis-
+                                                                        senschaften, vol. 99).
+                                                                   [11] C. A. Rogers, Packing and Covering. Cambridge, U.K.: Cambridge
+                                                           (35)         Univ. Press, 1964.
+                                                                   [12] P. M. Gruber and C. G. Lekkerkerker, Geometry of Numbers. Amster-
+                                                                        dam, The Netherlands: Elsevier, 1987.
+                                                                   [13] D. Hilbert, “Mathematische Probleme,” Arch. Math. Phys., vol. 1, pp.
+  The analog to Lemma 2 is the following simple lemma,                  44–63 and 213–237, 1901.
+                                                                   [14] J. A. Rush and N. J. A. Sloane, “An improvement to the
+which, as the exception in this Appendix, does not depend on            Minkowski–Hlawka bound for packing superballs,” Mathematika,
+Lemma 1.                                                                vol. 34, pp. 8–18, 1987.
+LOELIGER: AVERAGING BOUNDS FOR LATTICES AND LINEAR CODES                                                                                                1773
+
+
+
+[15] J. A. Rush, “A lower bound on packing density,” Invent. Math., vol.       [19] H.-A. Loeliger, “On the basic averaging arguments for linear codes,”
+     98, pp. 499–509, 1989.                                                         in Communications and Cryptography: Two Sides of One Tapestry,
+[16] J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups.        (festschrift in honor of James L. Massey on the occasion of his 60th
+     New York: Springer-Verlag, 1988 (Grundlehren der mathematischen                birthday), R. E. Blahut et al., Eds. Norwell, MA: Kluwer, 1994, pp.
+     Wissenschaften, vol. 290).                                                     251–261.
+[17] M. A. Tsfasman and S. G. Vlǎduţ, Algebraic–Geometric Codes. Nor-        [20] T. M. Cover and J. A. Thomas, Elements of Information Theory. New
+     well, MA: Kluwer, 1991.                                                        York: Wiley, 1991.
+[18] P. Delsarte and P. Piret, “Algebraic constructions of Shannon codes for   [21] M. Magalhäes de Oliveira and G. Battail, “A capacity theorem for lattice
+     regular channels,” IEEE Trans. Inform. Theory, vol. IT-28, pp. 593–599,        codes on Gaussian channels,” in Proc. SBT/IEEE Int. Telecommunica-
+     July 1982.                                                                     tions Symp. (Rio de Janeiro, Brazil, Sept. 3–6, 1990).
+

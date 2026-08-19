@@ -1,0 +1,2038 @@
+                                                          Lattice packings through division algebras
+                                                                                   Nihar Prakash Gargava∗
+                                                                             Chair of Number Theory,
+                                                                           Department of Mathematics,
+                                                                     École Polytechnique Fédérale de Lausanne
+arXiv:2107.04844v3 [math.NT] 26 Sep 2021
+
+
+
+
+                                                                                      September 28, 2021
+
+
+                                                                                                Abstract
+                                                  In this text, we will show the existence of lattice packings in a family of dimensions by em-
+                                              ploying division algebras. This construction is a generalization of Venkatesh’s lattice packing
+                                              result [1]. In our construction, we replace the appearance of the cyclotomic number field with a
+                                              division algebra over the rational field. We employ a probabilistic argument to show the existence
+                                              of lattices in certain dimensions with good packing densities. The approach improves the best
+                                              known lower bounds on the lattice packing problem for certain dimensions.
+                                                  We work with a moduli space of lattices that are invariant under the action of a finite group,
+                                              one that can be embedded inside a division algebra. To obtain our existence result, we prove a
+                                              division algebra variant of the Siegel’s mean value theorem. In order to establish this, we describe
+                                              a useful description of the Haar measure on our moduli space and a coarse fundamental domain
+                                              to perform the integration.
+
+
+
+                                              Contents
+                                              1 Matrices over division algebras                                                                  4
+                                                1.1 Reduction theory of matrices over division algebras . . . . . . . . . . . . . . . . . .      4
+                                                1.2 Group of unit norm matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      6
+                                                1.3 Siegel’s mean value thorem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     7
+
+                                              2 Lower bounds on lattice packing efficiency                                                       14
+                                                2.1 Overall strategy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+                                                2.2 Cyclic division algebras . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+                                                2.3 Amitsur’s results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+                                              3 Analysis and comparisons of bound obtained                                                      18
+
+                                              A Matrices over real semisimple algebra                                                          20
+                                                A.1 Real semisimple algebras . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+                                                A.2 Cholesky decomposition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+                                              B    Setting up the Haar measure on G                                                             23
+
+
+                                              Introduction
+                                              Let V be a real vector space of d dimensions with a given inner product h , i. When we say Λ is
+                                              a lattice in V , we mean that Λ is a discrete closed subgroup Λ ⊆ V such that V /Λ has a finite
+                                              volume from the induced measure. The volume of V /Λ is also called the covolume of Λ.
+                                           ∗ Electronic address: nihar.gargava   [AT] epfl.ch
+
+
+
+
+                                                                                                   1
+   Given a lattice Λ, take a real number r > 0 and consider the collection of open balls
+{Br (v)}v∈Λ . Such a collection of balls are said to be a sphere packing in V if no non-trivial
+pairs of these balls intersect. That is, for any v1 , v2 ∈ Λ, Br (v1 ) ∩ Br (v2 ) 6= ∅ ⇒ v1 = v2 . Such
+an arrangement is called a lattice sphere packing, or simply lattice packing.
+   We have a notion of the packing efficiency of a lattice packing defined as
+                                              F            
+                                 µ BR (0) ∩     v∈Λ Br (v)       µ(Br (0))
+                            lim                               =             .
+                           R→∞            µ (BR (0))              µ(V /Λ)
+where µ is the Lebesgue measure on V induced by the inner product. This is always a real number
+in the open interval (0, 1].
+    We define the d-dimensional sphere packing constant as
+
+                cd = sup {µ (gBr (0)) | r > 0, g ∈ SL(V ) and gBr (0) ∩ Λ0 = {0}} ,
+
+where SL(V ) is the group of unimodular linear transformation on V and Λ0 is any unit covolume
+lattice in V . It then follows that the tightest possible lattice packing in V has a packing density
+equal to 2−d cd . Indeed, if we double the radius of the origin-centered ball in the packing, then it
+can contain no non-zero centers of the other balls and translating the centers of the balls to Λ0
+with an appropriate g ∈ SL(V ) shows what is required.
+    The exact value of cd is known only for d ∈ {1, 2, 3, 4, 5, 6, 7, 8, 24} ([2], [3]). Bounds exist for
+other values. There are several known results that establish lower bounds on cd for various class
+of dimensions. Some of the celebrated results are compiled in Table 1.
+
+   Lower bound on packing density             Contributed by             Dimensions covered
+               cd ≥ 1                        Minkowski (cf. [4])              Any d ≥ 1
+           cd ≥ 2(d − 1)                          Ball [5]                    Any d ≥ 1
+            c4n ≥ 8.8n                           Vance [6]                  d = 4n, n ≥ 1
+             c2ϕ(n) ≥ n                        Venkatesh [1]          d = 2ϕ(k), for some k ≥ 1
+
+                     Table 1: Available lower bounds in large dimensions
+
+   The last result due to Venkatesh is the best known lower bound asymptotically. Note that
+                                         n                                                   n
+suppose that we write n = 2ϕ(n)( 2ϕ(n)         ). Now from Mertens’ theorem, we know that 2ϕ(n)   can be
+as big as O(log log n) = O(log log d). This happens for the subsequence of dimensions d = 2ϕ(k)
+where k = p1 p2 . . . pk where {p1 , p2 , . . . } are prime numbers indexed increasingly. Hence, along a
+sequence of dimensions, the lower bound due to Venkatesh is better than any linear bound.
+   Theorem 21 is the main result in this text, restated below in a convenient form.
+Theorem. Let D be a finite-dimensional division algebra over Q. Let O ⊆ D be an order (see
+Definition 1) and G0 ⊆ O be a finite group embedded in the multiplicative group of D. Then if
+d = 2 dimQ D, then
+
+                                              cd ≥ #G0 .
+
+    Since a number field is also a division algebra over Q, we recover the result of Venkatesh by
+setting D = Q(µn ), the nth cyclotomic field, O to be the ring of integers in Q(µn ) and the nth
+cyclotomic field and G0 = hµn i. Hence, Venkatesh’s construction can be recovered from this
+theorem.
+    Figure 1 directly compares the previously existing set of lower bounds with newer results
+obtained. Note that although most of the points in the plot are from Venkatesh’s result, the
+bounds obtained from division algebras are slightly better wherever they apply.
+    To get packing bounds from finite subgroups embedded in division algebras, we exploit Amit-
+sur’s classification results from [7] which contains a description of every possible type of finite
+group G0 that can be used for obtaining lower bounds. The reader can find a summary of this
+classification result in Theorem 26 from Section 3.
+    One of the two infinite families of groups mentioned in the classification leads to the following
+sequence of dimensions mentioned in Theorem 30.
+Theorem. There exists a sequence of dimensions {di }∞     i=1 such that for some C > 0, we have
+                        7
+cdi > Cdi (log log di ) and the lattices that achieve this bound in each dimension are symmetric
+                       24
+
+under the linear action of a non-commutative finite group.
+
+
+
+                                                   2
+                                                  Lattice existence results obtained
+                                 6
+                                                                                New result
+                                                                      Covered by Venkatesh
+                                 5
+          Lower bound on cd /d
+
+
+
+                                 4
+
+
+                                 3
+
+
+                                 2
+
+
+                                 1
+
+
+                                 0
+                                     0   200    400        600        800     1000      1200      1400
+                                                              Dimension d
+
+                                                                       |G0 |
+Figure 1: The points shown in this figure are the points (2 dimQ D, 2 dim QD
+                                                                             ) as D and G0 respectively
+varies across division algebras and finite groups mentioned in Theorem 26. When the division algebra
+D is a cyclotomic field over Q, this corresponds to Venkatesh’s result.
+
+
+                                                       Packing density comparison
+                                 7
+                                                                                     Ball
+                                                                                    Vance
+                                 6                                              Venkatesh
+                                                                 Sequence from Theorem 30
+          Lower bound on cd /d
+
+
+
+
+                                 5
+
+                                 4
+
+                                 3
+
+                                 2
+
+                                 1
+
+                                 0
+                                     1   1010   1020      1030    1040      1050     1060      1070      1080
+                                                              Dimension d
+
+Figure 2: The sequence of Venkatesh is better after d ∼ 1.98 × 1046 than the sequence obtained from
+                                                                                                         7
+Theorem 30 and outperforms any linear bound on cd since it grows at O(d(log log d) 24 ).
+
+
+         The significance of this result is that it yields improvements on lower bounds on cd in a
+     collection of dimensions d for d ≤ 1.98 × 1046 (see Figure 2). Nonetheless, because of the 7/24
+     in the exponent of log log d, the asymptotic growth does not keep up with Venkatesh’s growth of
+     O(d log log d). This 7/24 appears because of the density of primes modulo which multiplicative
+
+
+                                                                  3
+order of 2 is odd. This restriction is imposed because Amitsur’s classification result. See Section
+3 for this interesting discussion.
+    The main technique to achieve the lower bounds here is to establish a division algebra variant
+of Siegel’s mean value theorem [8]. This is the same probabilistic technique that makes the result
+of [1] possible. The key motivation of this theorem is to average a lattice-sum function on a
+collection of lattices that have some prescribed symmetries. It comes up as Theorem 16 in our
+text.
+Theorem. Let D be a Q-division algebra containing an order O ⊆ D. Let DR = D ⊗Q R and
+G = SLk (DR ) and Γ = SLk (O), for some k ≥ 2. Let dg be the probability measure on G/Γ that
+is left-invariant under G action. Then for any f ∈ Cc (DRk ), we obtain that
+                                                 
+                            Z         X                  Z
+                                            f (v) dg =       f (x)dx,
+                              G/Γ                            k
+                                                            DR
+                                    v∈gO k \{0}
+
+
+where dx is a Lebesgue measure on DRk with respect to which Ok has a covolume of 1.
+    In order to establish this mean value theorem, most of the effort is directed towards finding
+a suitable “coarse” fundamental domain of G/Γ for integrating the left-hand side, which is done
+in Section 1.1. The treatment of fundamental domains here follows that of Weil [9], in which
+Weil covers the case of constructing arithmetic subgroups using real semisimple algebras with an
+involution and generalizes the construction of Siegel domains to the case when that algebra is the
+tensor product of a Q-division algebra with R. The work was eventually vastly generalized by
+Borel and Harish-Chandra in [10] to create a much more general theory of Siegel domains, but we
+will use the following more elementary approach of Weil.
+    After establishing the “coarse” fundamental domain of G/Γ, the proof the mean value theorem
+can be found in Section 1.3.
+    In Section 3, we also give some some sequences of dimensions in which we can achieve the
+same O(d log log d) asymptotic growth using non-commutative finite groups. This is mentioned
+in Proposition 31.
+    Apart from the given sequences, Figure 1 suggests that there may be lots of (possibly infinitely
+many) improvements on lower bounds on cd for individual dimensions d that can be shown using
+the given methodology. It remains a questions of finding good ways to systematically generate
+such dimensions.
+
+
+1     Matrices over division algebras
+The goal of this section is to guide the reader towards the division algebra version of Siegel’s mean
+value theorem. To get an overview of the theory of matrices over real semisimple algebra, see
+Appendix A.
+
+1.1     Reduction theory of matrices over division algebras
+For a positive definite symmetric quadratic form q : Rn → R, what is the set {q(x)}x∈Zn \{0} ?
+There is an enormous amount of literature and decades of mathematical research around this ques-
+tion. But one important step before proceeding anywhere is to realize g ∈ GLn (Z), {q(x)}x∈Zn \{0} =
+{q(g(x))}x∈Zn \{0} . Hence q and q ◦g are essentially the same quadratic forms as far as their values
+on integral points are concerned.
+    Reduction theory of quadratic forms generally refers to attempts at finding some suitable
+representative of a quadratic form modulo this equivalence. In this section, we will generalize
+the classical Minkowski-Siegel reduction theory of quadratic forms to the case of the types of
+quadratic forms we have talked about so far. To do so, we will first reframe the notion of “integral
+points” accordingly.
+Definition 1. Let AQ be a semisimple Q-algebra. Then an additive subgroup O ⊆ AQ is called
+an order of A if
+    • It is a finitely generated Z-module.
+    • Q⊗Z O = AQ .
+    • It is closed under multiplication, that is a, b ∈ O ⇒ ab ∈ O.
+    • 1A ∈ O.
+
+
+
+                                                  4
+      Example 2. Z ⊂ Q is an order. In general, for any number field K, the ring of integers OK is
+      an order.
+          When O ⊆ AQ is an order, Mk (O) is an order within Mk (AQ ). Moreover, O ⊂ AR = AQ ⊗ R
+      is a lattice in the Euclidean topology. We will often refer to O as the “integral points of A” and
+      as elements of Mk (O) as “integral matrices” in Mk (A).
+      Remark 3. This notion of “integral matrices” can be reconciled with common sense in the fol-
+      lowing way. Since O spans AQ , we can make a Q-basis of AQ from elements of O. Extending this
+      basis to a basis of AkQ , we can recognize the algebra Mk (AQ ) as an algebra of real matrices acting
+      on AkQ . Under this identification, the elements of Mk (O) are exactly those elements of Mk (A)
+      whose entries as rational matrices are integers.
+          Making this more precise, denote d = dimQ AQ . Then there exists a faithful R-algebra mor-
+      phism π : Mk (AR ) → Mkd (R) that maps Mk (O) inside Mkd (Z). In fact we see that, Mk (O) =
+      π −1 (Mkd (Z)), because if π(m) ∈ Mkd (Z), mei ∈ Ok , when ei = (0, . . . , 0, 1A , 0, . . . , 0) ∈ Ok .
+          From now on, we will restrict our setting to the following. Instead of talking about a general
+      semisimple R-algebra A, we will talk of when A is of the form1 DR = D ⊗Q R for some Q-division
+      algebra D. We will now also fix an order O ⊆ D ⊆ DR and this will be the “integral points” of
+      DR . We will fix on DR a positive involution ( )∗ : DR → DR (see Definition 36, Appendix A).
+          The following theorem is a generalization of the classical Minkowski-Siegel reduction theorem,
+      and is mentioned by the same name in [9].
+      Theorem 4. For the setting O ⊆ D ⊆ DR above, there exist constants C1 , C2 , C3 > 0 and a
+      relatively compact set ω0 ⊆ DR depending only on O, DR and k such that whenever there exists
+      a positive-definite symmetric element a ∈ Mk (DR ), there exists an m ∈ Mk (O) such that the
+      following conditions are met.
+         1. | N(m)| < C3
+         2. The Cholesky decomposition (see Theorem 42) of m∗ am = t∗ dt satisfies
+                    d
+             (a) tr(dijij ) lies in ω0 .
+             (b) tr(dii ) ≤ C1 tr(d(i+1)(i+1) ).
+             (c) tr(t∗ij tij ) ≤ C2 .
+
+      Proof. See [9, Theorem 2].
+
+
+      Remark 5. The set ω0 can be assumed to be inside {d ∈ DR | tr(d) = 1}. This is because
+      tr(dii / tr(dii )) = 1. Furthermore, ω0 can be chosen to be relatively compact inside DR∗ , the invert-
+      ible elements of DR . In particular, this means that {NDR (x)}x∈ω0 is bounded away from 0.
+         We can reformulate the above using the definition of a Siegel domain. Given a relatively
+      compact set ω0 ⊆ DR and two constants C1 , C2 > 0, then we define a Siegel domain
+
+                        S = Sω0 ,C1 ,C2 ={a ∈ Mk (DR ) | a is symmetric positive definite                      (1)
+                                                                                    ∗
+                                           whose Cholesky decomposition a = t dt satisfies
+                                           conditions (a), (b) and (c) of Theorem 4}.
+
+         In this context, what Theorem 4 tells us is that there exists a Siegel domain S such that, for
+      any positive-definite symmetric a ∈ Mk (DR ) an integral matrix m of bounded norm can make
+      m∗ am ∈ S.
+         However, we can do a small correction to replace m with m′ b, where m′ is such that N(m′ ) = 1
+      and b is among finitely many candidates in Mk (O). This will be used in Lemma 12, for example.
+      Lemma 6. Given a constant C > 1, we can find finitely many elements b1 , b2 , b3 , . . . , bm ∈ Mk (D)
+      such that any b ∈ Mk (O) with 1 ≤ | N(b)| ≤ C can be written as b = b′ bi for some i, with
+      N(b′ ) = 1.A
+
+      Proof. See [9, Lemma 10.2].
+
+    1 Why is D semisimple? The trace form (a, b) 7→ tr(ab) is clearly non-degenerate on D. It is classically known that
+              R
+the trace form on a finite-dimensional k-algebra is non-degenerate if and only if it is absolutely semisimple, i.e. A ⊗k L
+is semisimple for any field extension L of k.
+
+
+
+
+                                                            5
+1.2    Group of unit norm matrices
+This subsection is going to set up the measure-theoretic requirements for Theorem 16. We will
+work in the homogeneous space that is the quotient of the following two groups.
+
+
+                                   G ={a ∈ Mk (DR ) | N(a) = 1},
+                                   Γ ={a ∈ Mk (O) | N(a) = 1}.
+
+   Clearly, G is a group. Why is Γ a group? To see that it is a group, one must realize the matrices
+in Γ as integral matrices in the sense of Remark 3. Then, the group Γ is just the subgroup of
+determinant 1 integral matrices in G. Furthermore, this also shows that Γ ⊆ G is a discrete group.
+Remark 7. Alternatively, it is also possible to write G as SLk (DR ) and Γ as SLk (O). We will
+also use the notation SLk (D) to mean the unit norm matrices of GLk (D).
+   We want to describe a Haar measure on G. For that, we will use the following analogue of the
+Iwasawa decomposition.
+
+          GLk (DR ) = {g ∈ Mk (DR ) | g is not a zero divisor },
+                 K = {κ ∈ G | κ∗ κ = 1Mk (A) , N(κ) = 1},
+                 A0 = {a ∈ G | a is diagonal, aii invertible, N(aii ) > 0},
+                 N = {n ∈ G | n is upper triangular with 1A on the diagonal entries}.
+
+Topologically, G is a Lie group and the groups K, A0 , N are also Lie group topologies as closed
+subgroups of GLk (DR ). Note that A0 ⊆ G, so a ∈ A0 ⇒ N(a) = 1. See Proposition 47 in
+Appendix B for a variant of Iwasawa decomposition for the group G.
+   We will now describe a Haar measure on G. For any topological space X, we will denote the
+vector space of compactly supported continuous R-functions on X as Cc (X).
+Proposition 8. Let dκ, da, dn be Haar measures on K, A0 , N respectively. Then, the following
+is a Haar measure on G.
+
+                       Cc (G) → R
+                                 Z Z          Z                                      !
+                                                                  Y | N(aii )|
+                            f 7→                   f (κan)                               dκdadn
+                                   N   A0      K                  i<j
+                                                                        | N(ajj )|
+
+Proof. See Appendix B.
+         (1)                                                                   (1)
+   Let DR denote the kernel of N : DR∗ → R. In other words DR is the set of unit norm elements
+of DR . Note that the group A0 can be further decomposed as A0 = A(1) AR where
+
+                       A(1) = {a ∈ G | i 6= j ⇒ aij = 0, N(aii ) = 1},
+                         AR = {a′ ∈ G | i 6= j ⇒ a′ij = 0, a′ii ∈ R>0 ⊆ DR }.
+
+Note that AR ∩ A(1) ={1D }. This decomposition is simply a consequence of writing aii =
+N (ai )1/d aii N (aii )−1/d , where d = [DR : R] so that aii N (aii )−1/d is of norm one.
+
+Remark 9. The group AR is actually the identity component of a maximal Q-torus of G. In
+Chapter 18.5 of [11], the Q-rank of SLk (D) is mentioned as k − 1, which is exactly the rank of
+this torus.
+Corollary 10. Let dκ, da′ , da, dn be Haar measures on K, AR , A(1) , N respectively. Then, the
+following is a Haar measure on G.
+
+                   Cc (G) → R
+                                                                                 !d
+                             Z Z          Z        Z                    Y a′ii
+                        f 7→                               f (κa′ an)                    dκda′ dadn
+                               N   A(1)       AR       K                   a′
+                                                                        i<j jj
+
+Remark 11. It should be possible to generalize this treatment of Haar measure to the setting of a
+general semisimple algebra A instead of DR by meaningfully defining groups like GLk (A), SLk (A)
+and so on.
+
+
+
+
+                                                             6
+1.3       Siegel’s mean value thorem
+Observe that Ok ⊆ DRk is a lattice that remains invariant under the action of elements of the
+group Γ ⊆ G. Hence, we can make the following identification of topological measure spaces.
+
+                                              G/Γ ≃ {gOk | g ∈ G}.
+
+We will shortly show that this measure space has a finite measure. Furthermore, we will state a
+nice averaging result about the expected value of a lattice-sum function over lattices in this space.
+   To begin, we will now make a more useful version of a Siegel domain S∗ ⊂ G, one that we
+can fit inside G and and such that S∗ Γ = G. This shall be a Siegel domain of matrices, whereas
+                                                                                       (1)
+the previous definition S was a Siegel domain of quadratic forms. Let ω1 ⊆ DR be a relatively
+compact set and let c1 , c2 > 0. Also, let b1 , b2 , . . . , bm be some elements of GLk (D) ⊆ G
+
+             AR = {a ∈ GLk (DR ) | a′ij = 0 for i 6= j, a′ii ∈ R>0 ⊂ DR },
+            A(1)
+             ω1 = {a ∈ A
+                         (1)
+                             | aii ∈ ω1 },
+            ARc1 = {a′ ∈ AR | a′ii ∈ R>0 ⊆ DR , a′ii ≤ c1 a′i+1,i+1 },
+            ARc1 = {a ∈ AR | a′ii ∈ R>0 ⊆ DR , a′ii ≤ c1 a′i+1,i+1 },
+            Nc2 = {n ∈ G | n is upper triangular with 1D on diagonals , tr(n∗ij nij ) < c2 },
+             S1 = S1ω1 ,c1 ,c2 = KA(1)  R
+                                   ω1 Ac1 Nc2 ,
+                                  m
+                                            !      m
+              ∗    ∗
+                                  [    1 −1
+                                                   [
+             S = Sω1 ,c1 ,c2 =       S bi     ∩G =   N(bi )1/dk (KA(1) R        −1
+                                                                   ω1 Ac1 Nc2 )bi .
+                                    i=1                     i=1
+
+      We can now relate this to the previously discussed generalization of Minkowski-Siegel (Theorem
+4).
+Lemma 12. For some choice of ω1 , c1 , c2 in the definition above and for some choice of b1 , b2 , . . . , bm ∈
+GLk (D), we have that the construction S∗ ⊆ G above satisfies S∗ Γ = G. In other words, S∗ ⊆ G
+surjects via the map G → G/Γ.
+
+Proof. What we want to really show is that for some choice of S∗ , for every g ∈ G, there will
+exist a b ∈ Γ such that gb ∈ S∗ .
+    Let S = Sω0 ,C1 ,C2 ⊂ Mk (DR ) be the set defined in Equation (1), where ω0 , C1 , C2 are chosen
+such that they satisfy conditions of Theorem 4 for the given choice of DR , O and k. Consider the
+map F : g 7→ g ∗ g. We claim that there is a choice of ω1 , c1 , c2 such that
+
+                                       Sω0 ,C1 ,C2 ⊆ F (KA(1) R
+                                                          ω1 Ac1 Nc2 ).
+
+      Let C ′ , C > 0 be such that C ′ ≥ N(h) ≥ C for all h ∈ ω0 (See Remark 5). Set
+                                                     (1)          ∗
+                                                               a a
+                                       ω1 = {a ∈ DR        | tr(a ∗ a) ∈ ω0 }.
+
+
+This is a compact set, because a ∈ ω1 implies that
+                     ∗        
+                         a a           1                       1                1
+                  N              =           ∈ N(ω0 ) ⇒ (C ′ ) d ≤ tr(a∗ a) ≤ C d .
+                      tr(a∗ a)     tr(a∗ a)d
+               q
+                             1
+Now set c1 =     C1 (C ′ /C) d and c2 = C2 . Let t∗ dt ∈ Sω0 ,C1 ,C2 where t∗ dt is the Cholesky
+decomposition, then t ∈ Nc2 . Write d = a′ a uniquely for a′ ∈ AR and a ∈ A(1) . Then
+
+                    dii       (a∗ii aii )(a′ii )2     a∗ii aii
+                           =      ∗          ′ 2
+                                                  =               ∈ ω0 ⇒ aii ∈ ω1 ,
+                  tr(dii )   tr(aii aii )(aii )     tr(a∗ii aii )
+                                                                                      1
+                     tr(dii )               tr(a∗ii aii )(a′ii )2            Cd 2
+                                =                                         ≤        1 c1 = C1 ,
+                  tr(di+1,i+1 )   tr((ai+1,i+1 )∗ ai+1,i+1 )(a′i+1,i+1 )2   (C ′ ) d
+                  tr(t∗ij tij ) ≤ c2 = C2 .
+                                                                                          (1)
+    Hence, t∗ dt = F (κaa′ t) for any κ ∈ K and the above choice of a ∈ Aω1 , a′ ∈ ARc1 and this
+settles the claim.
+    Now for any g ∈ G, we know from Theorem 4 that for some b ∈ Mk (O) we have b∗ g ∗ gb ∈ S ⇒
+               (1)                       (1)             (1)
+ ∗ ∗
+b g gb ∈ KAω1 ARc1 Nc2 ⇒ gb ∈ K(KAω1 ARc1 Nc2 ) = KAω1 ARc1 Nc2 . From Lemma 6, we know
+
+
+                                                        7
+that we can find finitely many b1 , b2 , . . . , bm ∈ Mk (D) such that b = b′ bi for some b′ ∈ Γ and for
+                                                         (1) R
+some 1 ≤ i ≤ m. This implies that gb′ ∈ m                             −1
+                                                  i=1 (KAω1 Ac1 Nc2 )bi .
+                                                S
+                                                                              (1)
+   Observe that N (gb′ ) = 1, whereas for (κaa′ n)b−1
+                                                   i  ∈ (KAω1 ARc1 Nc2 )b−1
+                                                                         i  we have N(κaa′ nb−1
+                                                                                             i ) =
+                                                 (1)                          1    (1) R
+N(a )/ N(bi ). So N(bi ) > 0 and (κaa n)b−1
+    ′                                 ′
+                                         i  ∈ (KAω1 ARc1 Nc2 )b−1
+                                                               i ∩G = N(bi )
+                                                                             dk (KAω A
+                                                                                     1
+                                                                                                −1
+                                                                                       c1 Nc2 )bi
+
+
+
+Remark 13. Note that {bi }n
+                          i=1 lie in GLk (D) ⊆ SLk (DR ). This means that for some N ∈ N,
+N bi ∈ Mk (O).
+   Now we are in a position to consider G/Γ as a probability space.
+Proposition 14. The space G/Γ carries a unique probability measure that is left-invariant over
+the action of G.
+
+Proof. The Haar measure of G restricts to left-invariant measure on G/Γ since Γ is discrete inside
+G. Since S∗ ⊆ G surjects onto G/Γ, it is sufficient to show that S∗ has a finite measure in G.
+    The set S∗ is just a union of finitely many translates of S1 . So let us show that S1 ⊆ G has
+finite measure. This is to show that the following integral is convergent.
+                                                          !d
+                            Z    Z      Z   Z    Y a′ii
+                                                       ′
+                                                             dκda′ dadn.
+                              Nc
+                                    (1)
+                                   Aω    AR
+                                          c   K  i<j
+                                                     a jj
+                                 2        1        1
+
+
+    We can separate the variables in the above integral. Observe that all the integrals other than
+the one over ARc1 is over a compact set so must be finite. It simply remains to be shown that the
+following integral is finite.
+                                                     !d
+                                       Z     Y a′ii
+                                                   ′
+                                                        da′ .
+                                         AR
+                                          c
+                                                 a
+                                             i<j jj1
+
+
+   In that case, the above integral becomes
+                                                                 !d
+                                              Z        Y a′ii
+                                                                      da′ .
+                                                  AR
+                                                   c
+                                                          a′
+                                                       i<j jj
+                                                   1
+
+
+The group A is topologically isomorphic to (R>0 )k−1 , but let us make this identification in the
+             R
+
+following slightly convoluted manner to make the integral easier for us.
+
+                                                  AR → (R>0 )k−1
+                                                               a′ii
+                                                   a′ →
+                                                          a′(i+1)(i+1)
+
+The above is an isomorphism of locally compact topological groups, and therefore the Haar mea-
+sure da′ can be replaced by a Haar measure of (R>0 )k−1 . Write yi = a′ii /a′(i+1)(i+1) and now all
+that remains is to see that the following is a finite integral.
+                     Z c1 Z c1 Z c1 Y                          !
+                                             d d           d     dy1 dy2     dyk−1
+                              ···           yi yi+1 . . . yj−1           ...       .
+                      0    0      0     i<j
+                                                                  y 1 y2      yk−1
+
+
+
+Remark 15. Proposition 14 also follows directly [10], once we know that our group G admits no
+non-trivial Q-characters.
+   We will now prove the following theorem, which is a generalization of the Siegel mean value
+theorem first presented in [8].
+Theorem 16. Let D be a Q-division algebra containing an order O ⊆ D. Let G = SLk (DR )
+and Γ = SLk (O), for some k ≥ 2. Let dg be the probability measure on G/Γ that is left-invariant
+under G action. Then for any f ∈ Cc (DRk ), we obtain that
+                                                 
+                          Z         X                    Z
+                                            f (v) dg =    f (x)dx,
+                               G/Γ                                         k
+                                                                          DR
+                                     v∈gO k \{0}
+
+
+where dx is a Lebesgue measure on DRk with respect to which Ok has a covolume of 1.
+
+
+                                                           8
+Remark 17. Through a small application of the dominated convergence theorem, one can take f
+to be any Riemann integrable compactly supported function.
+   Let us slightly rephrase the theorem. Given a function f : DRk → R that is compactly supported
+and continuous, one can make the function Φf : G/Γ → R given by
+                                                                       X
+                                             Φf (gΓ) =                            f (v).
+                                                                  v∈gO k \{0}
+
+This function exists, i.e. does not diverge for any gΓ, because f is compactly supported and
+locally it is a finite sum of some evaluations of f and so it is continuous. The theorem above
+simply states that Φf has a finite expectation value on G/Γ and moreover the expectation is just
+equal to the integral of f . That is,
+                                   Z                Z
+                                       Φf (gΓ)dg =      f (x)dx.
+                                             G/Γ                              k
+                                                                             DR
+
+    Note that if the theorem is indeed true, and if we replace f by an ε-dilate of fε , i.e. a function
+x 7→ f (εx) for some ε > 0, we observe that
+                          Z                   Z
+                              f (εx)dx = ε−dk      f (x)dx
+                                 Dk                               k
+                                                                 DR
+                             Z R                             Z
+                        ⇒              Φfε dg = ε−dk                   Φf (gΓ)dg
+                                 G/Γ                             G/Γ
+                                                                                                    
+                             Z                           Z                        X
+                                                                        dk
+                        ⇒              Φf (gΓ)dg =                 ε                       f (y) dgΓ.                     (2)
+                                 G/Γ                     G/Γ
+                                                                             y∈εgO k \{0}
+
+
+   Now note that the following limit holds for all gΓ ∈ G/Γ.
+                                                    
+                                        X                Z
+                                  dk
+                           lim ε               f (y) =     f (x)dx.
+                                  ε→0                                                 k
+                                                                                     DR
+                                               y∈εgO k \{0}
+
+    Hence, this inspires us to try to use the dominated convergence theorem to prove Theorem
+16. First, let us try to establish Equality 2 through some other means. The following two lemmas
+will help us finish the proof of Theorem 16.
+Lemma 18. Whenever f ∈ Cc (DRk ), the function Φf is absolutely integrable on G/Γ. That is,
+the integral of |Φf | is finite. Furthermore, for any 0 < ε ≤ 1, the function εdk Φfε is uniformly
+dominated (independent of ε) by an absolutely integrable function on G/Γ.
+Lemma 19. For any ε > 0, and f, Φf , G/Γ as before, then we have
+                                                   
+       Z                 Z              X                  Z                 
+                                 dk
+            Φf (gΓ)dg =       ε               f (y) dg =        εdk Φfε (gΓ) dg.                                          (3)
+             G/Γ                       G/Γ                                                     G/Γ
+                                                    y∈εgO k \{0}
+
+   Before proving either of the lemmas, let us show how Theorem 16 is implied by them.
+
+Proof. (of Theorem 16)
+   Just take ε → 0 in Equation (3). By Lemma 18, we are guaranteed the following exchange of
+limits.
+           Z                            Z                        Z
+                                                             ∗
+                lim εdk Φfε (gΓ) dg = lim     εdk Φfε (gΓ)dg = lim     Φf (gΓ)dg.
+             G/Γ ε→0                                ε→0          G/Γ                            ε→0      G/Γ
+
+The equality marked with ∗ is due to Lemma 19. The final expression on the right is independent
+of ε and therefore is equal to the limit. Whereas by the theory of the Riemann integral, we have
+that for any gΓ ∈ G/Γ, since covoldx (DRk /gΓ) = 1,
+                                                  X               Z
+                      lim εdk Φfε (gΓ) = lim εdk          f (v) =    f (x)dx.
+                       ε→0                         ε→0                                           k
+                                                                                                DR
+                                                                  v∈εgO k \{0}
+
+
+Hence, the pointwise limit of εdk Φfε (gΓ) is the constant value                                 f (x)dx. Putting this together
+                                                                                           R
+                                                                                             k
+                                                                                            DR
+gives us the required result.
+
+
+                                                                   9
+       We will now give detailed proofs of the two given lemmas.
+
+   Proof. (of Lemma 18)
+      We will directly prove that εdk Φfε is dominated, under the assumption that f is non-negative
+   everywhere on DRk . We will integrate on G/Γ with respect to the Haar measure introduced shortly
+   before. Note that, this measure may not be a probability measure on G/Γ, but the difference is
+   only that of correction by a constant.
+      Recall K, AR , A(1) , N as discussed in Proposition 14. Let M = supv∈D k |f (v)| and R > 0 be f
+                                                                                                   R
+   is supported inside BR (0) ⊂ DRk (open ball of radius R around 0 with respect to the trace norm).
+       Then we get that for some constant C, which arises out of the choice of scaling2 of the Haar
+   measure on G/Γ
+                                                 
+   Z                        Z         X
+          dk             dk
+         ε Φfε (gΓ)dg ≤ε                   fε (v) dg
+     G/Γ                                 S∗
+                                                    v∈gO k \{0}
+                                     Z                                  
+                         ≤ M εdk                   (gOk \ {0}) ∩ BR/ε (0) dg
+                                      S∗
+                                        n Z
+                                        X                                       
+                                     dk
+                             ≤M ε                           # (gb−1 k
+                                                                 i O ) ∩ BR/ε (0) dg
+                                           i=1         S1
+             m           Z      Z          Z           Z                                             Y  a′ d
+                                                                       1
+             X                                                
+      = CM         εdk                                       # N(bi ) dk (κa′ an)b−1
+                                                                                  i  O k
+                                                                                         ∩ BR/ε (0)         ii
+                                                                                                            ′
+                                                                                                                dκda′ dadn.
+             i=1          Nc2
+                                     (1)
+                                    Aω1        AR
+                                                c          K                                          i<j
+                                                                                                          a jj
+                                                   1
+
+
+   Since BR/ε (0) is invariant under K ( tr(x∗ x) = tr(x∗ (κ∗ κ)x) for κ ∈ K, x ∈ Mk (DR )), we know
+   that for any κ ∈ K,
+                       1                                         1
+                                                                                      
+             # N(bi ) dk (κa′ an)b−1 k
+                                  i O ∩ BR/ε (0) = # N(bi )
+                                                                     ′
+                                                                dk (a an)b
+                                                                           −1 k
+                                                                           i O ∩ BR/ε (0) .
+
+
+      Because of Remark 13, we know that there exists some N ∈ N such that b−1      k       1
+                                                                                 i O ⊆ N O for
+                                                                                               k
+
+   every 1 ≤ i ≤ n. Hence, this tells us that
+                                                              1
+                                                                             !
+               1   ′   −1 k
+                                          
+                                                  ′   N(bi ) dk k
+      # N(bi ) (a an)bi O ∩ BR/ε (0) ≤# (a an)
+               dk                                               O ∩ BR/ε (0)
+                                                         N
+                                                                                  RN
+                                            =# (a′ an)Ok ∩ BRi /ε (0) , where Ri =         1 .
+                                                                                   N(bi ) dk
+                                                                                           (1)
+       Now consider the set Y = {a′ an(a′ )−1 | a′ ∈ ARc1 , a ∈ Aω1 , n ∈ Nc2 } ⊆ G. For y ∈ Y , note that
+                                                        ′ 2                                   ′ 
+                                                        a                                       a
+   yij = a′ii aii nij (a′jj )−1 . Hence, tr(yij
+                                             ∗
+                                                yij ) = a′ii tr ((aii nij )∗ (aii nij )). Here, a′ii is a positive
+                                                                          jj                              jj
+
+   number bounded by cj−i                                      R
+                          1 because of the construction of Ac1 , and the other term is bounded because
+   it continuously depends on aii nij which lie in a compact set. Hence, overall the set Y must lie
+   inside a relatively compact set of G. Furthermore, the set Y is only dependent on c1 , c2 and ω1 ,
+   which are only dependent on D, O and k.
+       Now what do we want to do with this set Y ⊆ G? So let R′ > 0 be a radius such that for each
+   index i, Y −1 BRi (0) ⊆ BR′ (0) ⇒ Y −1 BRi /ε (0) ⊆ BR′ /ε (0). Then, we write that
+                                                                                 
+                      # (a′ an)Ok ∩ BRi /ε (0) =# (a′ an(a′ )−1 )a′ Ok ∩ BRi /ε (0)
+                                                                            
+                                                  ≤# a′ Ok ∩ Y −1 BRi /ε (0)
+                                                                       
+                                                  ≤# a′ Ok ∩ BR′ /ε (0) .
+
+      The value of this last expression is equal to the number of integer solutions (x1 , . . . , xk ) ∈ Ok
+   such that
+                                                             k
+                                                             X        2                    R′2
+                                                                   a′ii trDR (x∗i xi ) ≤       .
+                                                             i=1
+                                                                                           ε2
+
+2 In fact, C would be equal to the reciprocal of the volume of G/Γ in terms of the measure from Corollary 10
+
+
+
+
+                                                                               10
+   This is the number of points in a lattice intersecting with some ellipsoid. By considering a
+bounding cuboid of the ellipsoid, an upper bound for the number of solutions is the following
+product.
+                             k
+                                  (                             )
+                                                              2
+                            Y                       ∗      R′
+                                # x ∈ O | trDR (x x) ≤ ′ 2 2 .
+                            i=1
+                                                          aii ε
+
+   Each term in the product is the number of points in a ball of radius R′ /a′ii ε in a d-dimensional
+R-vector space. Hence, there exist constants B1 , B2 > 0 depending only on O, D such that
+                      (                              )
+                                                   2                ′ d
+                                        ∗      R′                     R
+                    # x ∈ O | trDR (x x) ≤ ′ 2 2 ≤ B1 + B2                   ,
+                                              aii ε                  a′ii ε
+
+   and therefore
+      Z
+           εdk Φfε (gΓ)dg
+        G/Γ
+           m                                                                  kd !! Y  ′ d
+                                                                         R′
+                              Z             Z            Z           Z                             
+           X             dk
+                                                                              Y              aii
+       ≤         CM ε                                       B1 + B2       ′                    ′
+                                                                                                    dκda′ dadn
+           i=1
+                                        (1)
+                               Nc2 Aω1 Ac     R   K  i=1
+                                                                        a ii ε        i<j
+                                                                                             a jj
+                                               1
+                    Z         Z      Z      Z     k               ′ d !! Y  ′ d
+                                                 Y        d        R                    aii
+       = mCM                                          B1 ε + B2      ′                    ′
+                                                                                                 dκda′ dadn
+                        Nc2
+                                 (1)
+                                Aω     ARc   K   i=1
+                                                                   a ii           i<j
+                                                                                        a jj
+                                        1            1
+
+                                d
+   Now ε ≤ 1 ⇒ B1 ε ≤ B1 . Therefore, we can bound the integral above by
+         Z
+              εdk Φfε (gΓ)dg
+              G/Γ
+                                                                         k                               d !! Y               d
+                                                                                                  R′                     a′ii
+                        Z           Z            Z           Z           Y                    
+            ≤ CM                                                               B1 + B2                                               dκda′ dadn
+                            Nc2
+                                         (1)
+                                        Aω1          AR
+                                                      c          K       i=1
+                                                                                                  a′ii          i<j
+                                                                                                                         a′jj
+                                                         1
+
+
+    This last integral does not contain any appearance of ε. Note that for a decoposition of
+        ′
+g = κa    an, the matrix a′is unique. Therefore, some appropriate scaling of the function g 7→
+Qk                ′ ′ −1 d
+   i=1 B1 + B2 (R aii    ) on a fundamental domain of G/Γ is a dominating function of εdk Φfε ,
+if we prove that the integral above is convergent.
+                  (1)
+    The sets K, Aω1 and Nc2 are compact and hence K dk Nc dn and A(1) da are finite. Hence,
+                                                    R    R            R
+                                                                                                            2                   ω1
+we just need to show the finiteness of
+                                                         k                                   d !! Y              d
+                                                                                      R′                    a′ii
+                                        Z                Y                        
+                                                                     B1 + B2                                            da′ .                     (4)
+                                            AR
+                                             c           i=1
+                                                                                      a′ii           i<j
+                                                                                                            a′jj
+                                                1
+
+
+   Let us first do this for the case k = 2, that is when G = SL2 (DR ) and Γ = SL2 (O). In that
+                                                         −1
+case, AR ≃ R>0 , and we can parametrize it as a′11 = a′22 = t. The condition a′11 ≤ c1 a′22 is just
+             2                        ′  1
+saying that t ≤ c1 . The measure da is t dt. So the integral becomes
+                         Z √c1            ′ d ! 
+                                            R                           dt
+                                 B1 + B2             B1 + B2 (R′ t)d t2d
+                          0                  t                            t
+
+which is clearly finite.
+   For the general k, here it goes. We will use the coordinates of integration from Proposition
+14. Define yi = a′ii /a′i+1,i+1 for i ∈ {1, . . . , k − 1}. Then we have
+
+                          1         −1                                                        log a′11          log y1
+                                                                                                                  
+                                    1              −1                                      log a′22        log y2 
+                                                                                              log a′33
+                                                                                                                  
+                                                    1         −1                                           log y3 
+                                                               ..                                ..         =    ..  .
+                                                                                                                  
+                                                                                
+                         
+                                                                 .              
+                                                                                                .          
+                                                                                                                  .  
+                                                                                                                       
+                                                                         1    −1                                  
+                            1           1            1           1        1    2    log a′k−1,k−1                      log yk−1
+
+
+
+
+                                                                                      11
+                                 Pk−1          ′
+   The last row is so because         i=1 log aii = 0. The inverse of the square matrix above is
+
+                      k−1      k−2         k−3      k−4                  1
+                                                                           
+                      −1      k−2         k−3      k−4        ...       1
+                                                                            
+                   1  −1       −2         k−3      k−4                  1              k−1
+                                                                                       j
+                     
+                                                                             = Ii≤j −         ,
+                                                                            
+                   k  −1       −2          −3      k−4                                k i,j=1
+                     
+                                 ..                                      .. 
+                                                                            
+                     
+                                 .                                       .
+                        −1      −2          −3       −4        ...       1
+
+and the determinant is k.
+   Then we get from the above calculations that
+                                        j−1                k−1
+                                 a′ii   Y         Y a′ii   Y j(k−j)
+                                  ′
+                                      =     y r ⇒      ′
+                                                         =     yj   .
+                                 ajj    r=i
+                                                     a
+                                                  i<j jj   j=1
+
+
+From the matrix inverse, we get that for i ∈ {1, 2, . . . , k − 1}
+
+                                           Pk−1            Pk−1 j                 k−1        k−1
+                                 ′                                                Y          Y      −j
+                     a′ii = elog aii = e    j=i log yj −    j=1 k log yj      =         yj         yj k .
+                                                                                  j=i        j=1
+
+and
+                                                  Pk−1 j                k−1
+                                                                        Y      −j
+                                     a′kk = e−     j=1 k log yj     =         yj k .
+                                                                        j=i
+
+
+Finally, the Haar measure da′ can be taken to be k−1     dyi
+                                                     i=1 yi .
+                                                   Q
+
+   Putting this all together, the integral (4) becomes
+           "k−1                k−1
+                                              !#                         !                                             ! k−1
+ Z           Y              ′d
+                               Y jd k−1 Y −d                  ′d
+                                                                 k−1
+                                                                 Y jd                               k−1
+                                                                                                    Y        jd(k−j)
+                                                                                                                         Y dyi
+                 B1 + B2 R         yj k
+                                          yj       B1 + B2 R         yjk
+                                                                                                            yj                     .
+  0<yi ≤c1   i=1                j=1         j=i                                   j=i               j=1                 i=1
+                                                                                                                              yi
+
+   Then the finiteness of the integral can be shown by simply chasing the powers of each yi and
+showing that it is greater than 0.
+   Distributing the first product over subsets I ⊆ {1, 2, . . . , k − 1} gives us
+                                                           jd 
+                                              ′ d Qk−1                     k−1
+                                                                                       ! k−1      !
+       X         Z
+                            k−1 
+                                  Y    B  2 R            y
+                                                    j=1 j 
+                                                            k
+                                                                        ′d
+                                                                           Y jd          Y jd(k−j) k−1
+                                                                                                     Y dyi
+=                          B1                   Qk−1 d            B2 R         yj + B1
+                                                                                 k
+                                                                                             yj
+                                           B1 j=i yj                                                      yi
+  I⊆{1,2,...,k−1} 0<yi ≤c1        i∈I                                      j=1           j=1         i=1
+                                                        #I
+                                        ′d
+                                           Qk−1 jd
+                 Z                B 2 R       j=1 j  y k
+                                                                         k−1
+                                                                         Y jd
+                                                                                     ! k−1       !
+                                                                                        Y jd(k−j) k−1
+                                                                                                   Y dyi
+                                                                      ′d
+       X                    k−1
+=                          B1                                    B2 R        yj + B1
+                                                                               k
+                                                                                            yj              .
+                                                   d (#I    )                                            yi
+                                 B1#I k−1
+                                                         ≤j
+  I⊆{1,2,...,k−1} 0<yi ≤c1
+                                       Q
+                                           j=1 yj
+                                                                         j=1            j=1        i=1
+
+
+where we have I≤j = {i ∈ I | i ≤ j}. Now in the above expression, for each I ⊂ {1, 2, . . . , k − 1}
+we have an integration of a sum of two products of some powers of yj and some constant. If we
+prove that the power of yj in each of those terms is ≥ 0, then we are done. Note that the power
+of a yj for j ∈ {1, 2, . . . , k − 1} in the two summands would be
+
+                              jd                   jd
+                                 (#I) − d(#I≤j ) +    + jd(k − j) − 1,
+                              k                    k
+and
+                                     jd
+                                        (#I) − d(#I≤j ) + jd(k − j) − 1.
+                                     k
+  It is sufficient to show that the latter is ≥ 0 for each I ⊆ {1, 2, . . . , k − 1} and for each j.
+Rewriting that last expression as
+                                                            
+                                  j
+                              d     (#I) − (#I≤j ) + j(k − j) − 1.
+                                  k
+
+
+
+
+                                                        12
+       Hence the finiteness of the integral now clearly follows from proving that
+                                j                                                   #I≤j   #I
+                         (#I)     + j(k − j) − (#I≤j )         0 ⇔ (k − j)               −    .
+                                k                                                    j     k
+   The inequality is indeed true. Combinatorially #I≤j ≤ j and #I ≤ k − 1                              k so the difference
+    #I≤j
+     j
+         − #I
+           k
+                    1. On the other hand since j ∈ {1, 2, . . . , k − 1}, we must have k − j ≥ 1.
+
+
+   Proof. (of Lemma 19). The strategy here Q     is try P
+                                                        to exchange the summation over lattice points
+   with the integral over G in our expression G/Γ ( v∈gOk \{0} f (v))dg. This will obtain Theorem
+   16 up to a constant.
+       Note that, Γ is precisely the set of linear transformations in G that preserve the lattice Ok ⊆
+     k
+   DR . Now consider the orbit set
+                                          Γ\Ok = {[v] := Γv | v ∈ Ok }.
+
+   For any g ∈ G we also have that gΓg −1 is the group of symmetries in G that preserve gOk and
+                                                 
+                           gΓg −1 \gOk = g Γ\Ok = {g[v] | [v] ∈ Γ\Ok }.
+
+       With all this, we have that
+                                                                                                    
+                   Z         X                 Z                     X                 X
+                                  f (v) dg =                                               f (gy) dg
+                     G/Γ                               G/Γ
+                            v∈O k \{0}                         [v]∈(Γ\O k )\{[0]}     y∈[v]
+                                                             X             Z       X
+                                                 =                                         f (gy)dg.
+                                                                               G/Γ y∈[v]
+                                                      [v]∈(Γ\O k )\{[0]}
+
+      The above interchange of the sum with integral can be justified via the dominated convergence
+   theorem, since the partial sums are dominated by Φ|f | which is integrable by the previous lemma.
+   Now since [v] = Γv ≃ Γ/Γv , where Γv is the stabilizer subgroup of v ∈ [v] in Γ, we can write that
+                    X            Z     X                      X            Z        X
+                                             f (gy)dg =                                    f (ghv)dg
+                                   G/Γ y∈[v]                                 G/Γ hΓ ∈Γ/Γ
+              [v]∈(Γ\O k )\{[0]}                        [v]∈(Γ\O k )\{[0]}         v     v
+
+                                                              X            Z
+                                                      =                           f (gv)dg.          (5)
+                                                                             G/Γv
+                                                        [v]∈(Γ\O k )\{[0]}
+
+      The second equality above merits some explanation. Γv is a discrete subgroup of G and is also
+   unimodular. Hence, there is a unique scaling of a G-invariant measure on G/Γv that agrees with
+   the measure given as
+                                                   
+                              Z        X
+                        F 7→                 F (gh) dg, for F ∈ Cc (G/Γv ).
+                                    G/Γ    [h]∈Γ/Γv
+
+   The measure dg in (5) refers to this measure which “unfolds the integral”.
+       Now with Gv being the stabilizer subgroup of v in G there is a homeomorphism3 G/Gv ≃
+   DRk \ {0} given by gGv 7→ gv. Note that, this works out because G acts transitively on DRk \ {0}.
+   Furthermore, the Lebesgue measure on DRk \ {0} induces a G-invariant measure on G/Gv implying
+   that Gv is also unimodular. In particular, Gv /Γv carries a unique (up to scaling) Gv -invariant
+   measure, since Γv being a discrete group must also be unimodular. With all this in place, we can
+   unwind the integral in (5) again and write
+                    Z                       X            Z     Z
+                          Φf (gΓ)dg =                                  f (h2 h1 v)dh1 dh2 ,
+                      G/Γ                                  G/Gv Gv /Γv
+                                      [v]∈(Γ\O k )\{[0]}
+
+   where dh1 and dh2 are scaled appropriately for the equality to make sense. But h1 v = v, since
+   h1 ∈ Gv and hence
+                Z                                  Z                 ! Z          !
+                                        X
+                      Φf (gΓ)dΛ =                        f (h2 v)dh2           dh1 .
+                  G/Γ                               G/Gv                Gv /Γv
+                                  [v]∈(Γ\O k )\{0}
+
+3 This is because D k is a locally compact space and the orbit Gv is also locally compact.
+                   R
+
+
+
+                                                          13
+    Now since G/Gv ≃ V \ {0}, the integral G/Gv f (h1 v)dh1 = cv D k \{0} f (x)dx for some cv > 0.
+                                              R                       R
+                                                                         R
+On the other hand, because we know that this integral isR absolutely convergent by the previous
+                                                        ′
+lemma, we must have another positive constant 0 < cv = Gv /Γv dh2 = voldh2 (Gv /Γv ) < ∞ (since
+if the volume is infinite, the integral on the left wouldn’t be finite). Hence, we finally obtain that
+
+                       Z                                 X                    Z
+                                 Φf (gΓ)dg =                         cv c′v             f (x)dv
+                           G/Γ                                                 k \{0}
+                                                                              DR
+                                                [v]∈(Γ\O k )\{[0]}
+                                                                                             
+                                                Z                             X
+                                           =            f (x)dx                         cv c′v 
+                                                                                               
+                                                  k
+                                                 DR
+                                                                 [v]∈(Γ\O k )\{[0]}
+                                                    Z
+                                           =C             f (x)dx.
+                                                     k
+                                                    DR
+
+
+Here C is a constant which must be finite since the Rintegral is. In fact, RC = 1, but that’s not
+important for the conclusion of the lemma. Since D k fε (x)dx = ε−dk D k f (x)dx, the result
+                                                       R                      R
+follows from simple rearranging.
+
+
+2     Lower bounds on lattice packing efficiency
+2.1     Overall strategy
+The main idea that we will employ is in the form of the following proposition.
+Proposition 20. Let O ⊆ D be an order in a division algebra and let G0 ⊆ D be a finite
+multiplicative subgroup of O. Then for any ε > 0, there exists a lattice packing in dimensions
+d = 2 dimQ D whose packing efficiency is at least 21d (#G0 ) − ε.
+
+Proof. What we will show is that there exists a positive definite quadratic form on DR2 and a unit
+covolume lattice Λ0 (with respect to this quadratic form), such that for some ball BR (0) in this
+quadratic form having a volume #G0 − ε, the lattice and the ball intersect only at {0}. If we
+prove this, F
+            then we get that the balls BR/2 (v1 ), BR/2 (v2 ) are disjoint for any distinct v1 , v2 ∈ Λ0
+and hence v∈Λ0 BR/2 (v) forms a lattice packing whose packing efficiency will be
+
+                                       vol BR/2 (0)
+                                                     = 2−d (#G0 − ε).
+                                       vol(DR2 /Λ0 )
+
+   Consider the left-action of G0 on DR2 via g.(v1 , v2 ) = (v1 g −1 , v2 g −1 ). This action is R-linear
+and therefore it is possible to start with any positive-definite quadratic form on DR2 and average
+over G0 and make it G0 -invariant. After appropriate scaling, the lattice O2 will have a unit
+covolume with respect to the measure induced by this form. We fix this as the form on DR2 as
+mentioned above.
+   Now let BR (0) be the ball of volume #G0 − ε and let f be the indicator function of BR (0).
+Then, we get from Theorem 16 and Remark 17
+                                             
+                       Z          X                  Z
+                                        f (v) dg =
+                                                         f (x)dx = #G0 − ε.
+                           G/Γ                                   2
+                                                                DR
+                                  v∈gO 2 \{0}
+
+
+   However, note that for any g ∈ G, the lattice gO2 is G0 -invariant under the left-action defined
+above. Furthermore, the G0 -orbit of any non-zero element of O2 is ofPsize #G0 because O2
+and G0 are made of elements of the division algebra D. Therefore,               v∈gO 2 \{0} f (v) lies in
+{#G0 , 2(#G0 ), 3(#G0 ), . . . }. Since the average is strictly less than #G0 , we get that for some
+g0 ∈ G, Λ0 = g0 O2 ∩ BR (0) = {0} and this is the required lattice.
+
+    That ε in the above lower bound can be gotten rid of by using Mahler’s compactness theorem.
+Theorem 21. Let (G0 , O, D) be as in Proposition 20. Then there exists a lattice packing in
+dimensions d = 2 dimQ D whose packing efficiency is at least 21d (#G0 ).
+
+
+
+
+                                                          14
+      Proof. Let Λn = gn O2 be a unit covolume lattice in DR2 whose packing efficiency is better than
+       1
+      2d
+         (#G0 ) − n1 . Since all Λn are unit covolume and whose packing efficiency is bounded below,
+      we get from Mahler’s compactness that up replacing gn with gn γn for some γn ∈ Γ, we can force
+      {gn }n≥1 to be a relatively compact set in G and therefore it contains a convergent subsequence
+      converging to some point g ∈ G. Since packing efficiency is a continuous function on G/Γ, we get
+      that gO2 is the required lattice.
+
+         Hence, this gives us a methodology of procuring lower bounds for lattice packings. Any tuple
+      (G0 , O, D) gives us a packing from Proposition 20 gives us a valid lower bound for the sphere
+      packing problem in dimension d = 2 dimQ D, i.e. cd ≥ |G0 |.
+      Example 22. For n ≥ 3, put D = Q(µn ), and O ⊂ D as its ring of integers, and G0 = hµn i ≃
+      Z/nZ. Hence, in dimension d = 2ϕ(n), there is a lattice packing of packing efficiency at least
+      2−d #G0 = 2−d n. This gives us the lower bound in [1].
+          Note that the following “tightening” can be done once we have a tuple (G0 , O, D). When D is
+      a Q-division algebra, the Q-span of G0 in D is also a division algebra. Indeed, denote QhG0 i ⊆ D
+      as the span4 of G0 , then any γ ∈ QhG0 i is an invertible Q-map therefore it will map QhG0 i to
+      itself under left-multiplication and therefore must map something to 1D . Let ZhG0 i ⊆ O be the
+      Z-span of G0 , then we get that (G0 , ZhG0 i, QhG0 i) is another tuple that fits in Proposition 20.
+          Clearly, dimQ QhG0 i ≤ dimQ D. Therefore, we can get a packing in smaller dimension without
+      losing the packing efficiency. Hence, to get tighter packings it is sufficient to consider the case
+      where the Q-span of G0 is precisely D. O can then be taken to be the Z-span of G0 .
+          This tightening also shows why it was optimal to consider cyclotomic fields in [1]. If the
+      division algebra is a general number field K and G0 ⊆ K ∗ is the group of torsional units, then by
+      Dirichlet’s unit theorem we have that G0 = hµm i for some m ∈ Z>1 and QhG0 i = Q(µm ) would
+      be a cyclotomic field.
+
+      2.2      Cyclic division algebras
+      This section is going to be a review of cyclic division algebras.
+          We know that the Frobenius theorem allows only three finite dimensional R-division algebras,
+      namely R, C and H. The only non-trivial and non-commutative extension of R is H. However,
+      over Q, the story is completely different. There are infinitely many finite dimensional Q-division
+      algebras apart from the finite field extensions of Q. All of these division algebras have the form
+      of a cyclic division algebra. For a thorough introduction, one can refer to [12], for instance.
+          We define a cyclic Q-division algebra as the quadruplet D = (E, F, σ, γ), where
+         1. F is a number field over Q,
+         2. E/F is a cyclic extension of degree n, i.e. the field extension E/F is Galois and the Galois
+            group is cyclic,
+         3. σ is a generator of the cyclic group Gal(E/F ) and
+         4. γ ∈ F ∗ , with the property that the multiplicative order of γ in the group K ∗ /NFE (E ∗ )
+            is exactly n. That is, γ k ∈
+                                       / NFE (E ∗ ) for any k ∈ {1, 2, . . . , n − 1} and γ n = NFE (x) for
+            some x ∈ E . When this happens we say that γ ∈ F ∗ is a non-norm element. Note that
+                        ∗
+
+            γ n = NE
+                   F (γ).
+
+          Consider a formal element b that does not commute with E and satisfies bn = γ. D is now
+      defined as per the isomorphism
+
+                                       D ≃ E ⊕ Eb ⊕ Eb2 ⊕ · · · ⊕ Ebn−1 ,                                (6)
+
+      with the rule that
+
+                                             bl = σ(l)b for all l ∈ E.                                   (7)
+  4 Caution: This is not the group algebra of G0 . The group algebra of G0 over Q will almost never be a division
+algebra. More precisely, this is the image of the group algebra under Q[G0 ] → D induced from the inclusion G0 ֒→ D
+
+
+
+
+                                                        15
+If we identify D ≃ E n according to the identification (6), then for g = (g0 , g1 , . . . , gn−1 ) we observe
+that for some x0 ∈ E we get the following from repeatedly using Equation 7.
+
+             gb =(g0 + g1 b + g2 b2 + · · · + gn−1 bn−1 )x0
+
+
+                   x0                                                                                           g0
+                                                                                                                
+                         σ(x0 )                                                                              g1 
+                                    σ 2 (x0 )                                                                 .. 
+                                                                                                                
+                  
+                                                                                                             . 
+                                                σ 3 (x0 )
+                  
+                 =                                                                                                ,
+                                                                                                                
+                                                             σ 4 (x0 )
+                                                                                                            
+                                                                                                                
+                  
+                                                                                   ..
+                                                                                                                 
+                                                                                                                
+                                                                                       .                        
+                                                                                              σ n−1 (x0 )     gn−1
+
+whereas multiplying by b on the right looks like
+
+                               gb =(g0 + g1 b + g2 b2 + · · · + gn−1 bn−1 )b
+
+
+                                                                                   γ        g0
+                                                                                            
+                                    1                                                    g1 
+                                                                                          .. 
+                                                                                            
+                                    
+                                          1                                             . 
+                                   =
+                                               1                                       
+                                                                                             .
+                                                                                               
+                                    
+                                                    1                                       
+                                                                 ..
+                                                                                             
+                                                                                            
+                                                                     .                      
+                                                                            1                gn−1
+
+   Extending this to the right multiplication by some y = y0 + y1 b + · · · + yn−1 bn−1 , we write
+that
+
+  gy =g(y0 + y1 b + y2 b2 + · · · + yn bn−1 )
+      =g(y0 + bσ −1 (y1 ) + b2 σ −2 (y2 ) + b3 σ −3 (y3 ) + · · · + bn−1 σ −n+1 (yn−1 ))
+
+
+          y0      γσ(yn−1 )     γσ 2 (yn−2 )    γσ 3 (yn−3 )                       γσ n−2 (y2 )      γσ n−1 (y1 )        g0
+                                                                                                                         
+         y1        σ(y0 )      γσ 2 (yn−1 )    γσ 3 (yn−2 )                       γσ n−2 (y3 )      γσ n−1 (y2 )      g1 
+                                 σ 2 (y0 )      γσ 3 (yn−1 )                       γσ n−2 (y4 )      γσ n−1 (y3 )      .. 
+                                                                                                                         
+         y2        σ(y1 )                                                ...                                         . 
+                                 σ 2 (y1 )       σ 3 (y0 )                         γσ n−2 (y5 )      γσ n−1 (y4 )
+        
+      =  y3        σ(y2 )                                                                                                  .
+                                                                                                                         
+                                 σ 2 (y2 )       σ 3 (y1 )                         γσ n−2 (y6 )      γσ n−1 (y5 )
+                                                                                                                     
+         y4        σ(y3 )                                                                                                
+                      ..
+        
+                                                                          ..
+                                                                                                                          
+                                                                                                                         
+                      .                                                       .                                          
+          yn−1     σ(yn−2 )      σ 2 (yn−3 )     σ 3 (yn−4 )                        σ n−2 (y1 )      σ n−1 (y0 )        gn−1
+
+Since this is a matrix representation of the right multiplication, we get from the above matrix a
+map Dop → Mn (E).
+   Clearly, F lies in the center Z(D). In fact, after some matrix computations, one can see that
+F is the center. From the identification (6), it is clear that dimF (D) = n2 .
+Remark 23. If only the first three condition are satisfied in the definition without the condition
+4, then we simply call D a cyclic Q-algebra. A cyclic Q-algebra is a division algebra if and only
+if 4 is satisfied. That is (E, F, σ, γ) is a division algebra if and only if γ is a non-norm element.
+
+2.3     Amitsur’s results
+The problem of finding groups that can be embedded in division algebras was completely solved
+by Amitsur in his work [7]. Here we summarize the findings therein.
+   Consider the following notation.
+   • m, r ∈ N are two coprime integers.
+   • n = ordm r is the multiplicative order or r modulo m, that is the smallest positive integer k
+     such that m | r k − 1.
+   • s = gcd(r − 1, m).
+   • t = m/s.
+
+
+                                                            16
+   When r = 1, we will assume n = s = 1. In these definitions, we will think of m and r as two
+parameters and n, s, t will automatically be set as defined above.
+   With this, consider the cyclic algebra Um,r = (Q(µm ), F, σr , µtm ), where F is the subfield of
+Q(µm ) fixed by σr , and σr is the field automorphism of Q(µm ) given by µm 7→ µrm . A priori,
+Um,r is just a Q-algebra which may not be a division algebra. For this to be a division algebra,
+we want that µtm is a non-norm element of F .
+   We can find out the dimension of Um,r as follows, dimQ Um,r = n dimQ E = nϕ(m) =
+ϕ(m) ordm r.
+   Define Gm,r to be the group given as
+
+                            hA, B | Am = 1, B n = At , BAB −1 = Ar i.
+
+We get that #Gm,r = mn = m ordm r. When r = 1, Gm,r is a cyclic group of order m.
+    Consider the map i : Gm,r → U∗m,r defined sending A 7→ µm and B 7→ b (recall, b ∈ Um,r was
+a formal element such that Equation (6) holds. Using Equation (7), we can conclude that this is
+a group homomorphism. It is injective, whether or not Um,r is a division algebra.
+    To find out whether or non Um,r is a division algebra amounts to checking whether or not
+γ = µtm is a non-norm element, as mentioned in Remark 23. This can be done through the use
+o Hasse’s local-global principles on the cyclotomic field Q(µm ); an element γ ∈ F ∗ is a norm
+globally if and only if it always a norm locally. Doing this would yield some equivalent conditions
+on the numbers m, r. The following is Theorem 4 from [7] obtained from this method, stated
+here after being combined with Lemma 10 from that paper. Below, the notation orda b means the
+smallest positive power k such that ak ≡ 1 (mod b).
+Theorem 24. (Amitsur, 1955)
+Consider the following conditions on the numbers m, r, n, s, t defined above. Then Um,r is a division
+algebra if and only if both 1 and 2 given below hold.
+  1. One of the following two conditions hold.
+      (a) gcd(n, t) = 1. This implies that gcd(s, t) = 1.
+      (b) n = 2n′ , m = 2α m′ , s = 2s′ , for some α ≥ 2 and m′ , s′ , n′ are odd numbers, such that
+          gcd(n, t) = gcd(s, t) = 2 and 2α | (r + 1).
+  2. One of the following two conditions hold.
+      (a) n = s = 2 and m | (r + 1).
+      (b) For every prime q | n there exists a prime p | m such that if m = pα m′ with p ∤ m′ , we
+          get q ∤ ordm′ r. In addition, at least one of the following must hold regarding p, q.
+                                     δ
+            i. p 6= 2 and gcd(q, p s−1 ) = 1, where δ = ordm′ p.
+           ii. p = q = 2 and m/4 ≡ δ ≡ 1 (mod 2), where δ is as above. This condition implies
+               that the condition 1b above must hold.
+
+Remark 25. About condition 2b above, note that for a given prime q | n, there can exist at
+most one prime p | m such that q ∤ ordmp−α (r), α being the power of p in m. This is because if
+                  αk
+m = pα 1 α2
+      1 p2 . . . pk is the prime factorization of m, then
+                                                                                    
+       n = ordm r = lcm ordmp−αi r, ordpαi r = lcm ordpα1 r, ordpα2 r, . . . , ordpαk r ,
+                                  i         i                  1             2       k
+                                                                                 
+       ordmp−αi r = lcm ordpα1 r, . . . , ordpαi−1 r, ordpαi+1 r, . . . , ordpαk r .
+              i                  1            i−1         i+1            k
+
+
+So if q | n but q ∤ ordmp−αi then q ∤ ordpαj r for each j 6= i otherwise it would divide their lcm.
+                        i              j
+But then q | lcm ord −αj r, ordpαj r so q| ord −αj r.
+                      mpj                j          mpj
+    Hence, the prime p whose existence is demanded in condition 2 exists uniquely depending on
+q | n.
+    From Theorem 24, we get a large family of Q-division algebras Um,r and finite groups Gm,r
+that embed inside them. When m is odd and ordm 2 is odd, we can do slightly better and embed a
+group of size 24|Gm,r | inside U2,1 ⊗Q Um,r , which also is a division algebra. The next theorem says
+that apart from two more sporadic examples, these are all the finite groups that could concern
+us.
+    The following is Theorem 7 from [7].
+
+
+
+                                                 17
+Theorem 26. (Amitsur, 1955)
+ The following is an exhaustive list of finite groups G0 that can be embedded in some Q-division
+algebra D.
+
+ Group         Conditions on the parameters                                        Size of      Dimension of the
+ structure                                                                         the group    smallest division algebra
+                                                                                                containing the group
+ G0 ⊆ D∗                                                                           #G0          dimQ QhG0 i
+ D∗                                                                                48           16
+ I∗                                                                                120          20
+ Gm,r          r ≤ m are coprime and Um,r is a division algebra                    m ordm r     ϕ(m) ordm r
+ T∗ × Gm,r     r ≤ m are coprime and Um,r is a division algebra,                   24m ordm r   4ϕ(m) ordm r
+               m is odd and ordm 2 is odd.
+Here T∗ , D∗ , I∗ are the binary tetrahedral group, binary octahedral group and binary icosahedral
+group respectively. They are finite groups whose respective size is 24,48 and 120.
+Remark 27. The claim that the stated dimension is that of the smallest division algebra that
+contains the group G0 follows from Lemma 4 in [7] for the two infinite families.
+
+
+3     Analysis and comparisons of bound obtained
+Recall the cd which we had defined as
+                      n                                                       o
+              cd = sup µ (gBr (0)) | r > 0, g ∈ SLd (R) and gBr (0) ∩ Zd = {0} .
+
+   Theorem 26 along with Theorem 21 gives us the following result. Before that, let us briefly
+recall a theorem of Hasse [13].
+Theorem 28. (Hasse, ‘66)
+Define π2 (x) as
+
+              π2 (x) = #{p | 2 < p ≤ x is prime and p|(2m + 1) for some m ∈ Z≥0 }
+                     = #{p | 2 < p ≤ x is prime and ordp 2 is even}.
+
+Then, we have that
+                                                                          
+                                             17 x                    x
+                                  π2 (x) =            +o                       .
+                                             24 log x              log x
+
+
+Corollary 29. Using the prime number theorem, we get that if π(x) is the prime-counting func-
+tion, then the primes for which ordp 2 is odd follow the following growth.
+                                                                   
+                                                7 x             x
+                              π(x) − π2 (x) =           +o
+                                               24 log x       log x
+
+Theorem 30. There exists a sequence of dimensions {di }∞        i=1 such that for some C > 0, we have
+                         7
+cdi > Cdi (log log di ) 24 and the lattices that achieve this bound in each dimension are symmetric
+under the linear action of a non-commutative finite group.
+
+Proof. We pick
+                                                     Y
+                                             m=                p
+                                                  p is prime
+                                                     p≤x
+                                                   2∤ordp 2
+
+and r = 1. Then observe that with this, we get that m is odd and ordm 2 is also odd. Using
+Theorem 26 and Theorem 21, we get that c8ϕ(m) ≥ 24m.
+   How do ϕ(m) and m grow with x? Define
+                            (
+                             1 if n is an odd prime s.t.2 ∤ ordp 2
+                      an =                                         .
+                             0 otherwise
+
+
+
+
+                                                   18
+Then using Abel’s summation formula and recalling π2 (x) defined in Theorem 28, we get
+                                         x               
+                                         X              1
+                 log ϕ(m) − log m =          an log 1 −
+                                         n=1
+                                                        n
+                                           x
+                                           X an
+                                    =−               + O(1)
+                                           n=1
+                                                 n
+                                                               Z x
+                                       π(x) − π2 (x)               π(t) − π2 (t)
+                                    =−               + O(1) +                    dt
+                                            x                    1      t2
+                                        7
+                                    = − log log x + o (log log x)
+                                       24
+                                                          7
+                                    = − log (log x) 24 + o (log log x) .
+
+whereas
+                                         x
+                                         X
+                             log m =           an log n
+                                         n=1
+                                                                         Z x
+                                                                               π(t) − π2 (t)
+                                     = (π(x) − π2 (x)) log x −                               dt
+                                                                          1          t
+                                      7
+                                     =  x + o (x)
+                                     24
+                       ⇒ log log m = log x + o(log x)
+                   ⇒ log log ϕ(m) = log x + o(log x).
+
+Putting this together, we get
+                                                                     7
+                  log m = log ϕ(m) + log(log log ϕ(m)) 24 + o(log log log ϕ(m))
+                                                      7
+                   ⇒ m > Cϕ(m)(log log ϕ(m)) 24 for some C > 0
+
+
+
+  An analysis of the sequence of examples obtained through this has been done in Figure 2.
+  Another interesting sequence is the following. Let m be any even number. Choose r = m − 1.
+Then
+  We find that for this choice,
+
+                             n = ordm r = ordm (−1) = 2,
+                                s = gcd(r − 1, m) = gcd(m − 2, 2) = 2,
+                                                      N
+                                                      Y
+                                t = m/s = m/2 =               pi .
+                                                      i=2
+
+  Then we can check that the above choice of (m, r, n, s, t) satisfies the conditions 1a and 2a of
+Theorem 24.
+Proposition 31. Suppose m = N
+                             Q
+                               i=1 pi , the product of first N primes. Then
+
+                                               c4φ(m) ≥ 2m,
+
+and the lattice that achieves this bound is symmetric under the linear action of a non-commutative
+finite group. Along this sequence of dimensions cd ≥ 21 (d log log d) eventually.
+   More exotic examples canQ also be constructed. With {p1 , p2 , . . . } being the sequence of all
+primes, suppose q = 1 + N    i=1 pi is a prime for some N . Then we can choose an integer r
+such that r ≡ 1 (mod pi ) for each i but has ordq r = q − 1, i.e. r is a generator of F∗q . Set
+m = q(q − 1) = q Ni=1 pi . This gives us
+                Q
+
+                        ordm r = lcm (ordq r, ordp1 r, . . . , ordpi r) = q − 1.
+
+Then we can check that this choice of (m, r, n, s, t) satisfies Theorem 24, conditions 1a and 2b.
+                                                                                       
+                                                                             q(q−1)
+            (m, r, n, s, t) = q(q − 1), r, q − 1, gcd(r − 1, q(q − 1)), gcd(r−1,q(q−1))   .
+
+
+
+                                                     19
+   Since ϕ(q(q − 1)) = (q − 1)ϕ(q − 1), using Theorem 26 and Theorem 30 we get
+
+                                      c2(q−1)2 ϕ(q−1) ≥ q(q − 1)2 .
+
+   Whether or not there are infinitely many primes of the form 1 + N     i=1 pi is a notorious open
+                                                                      Q
+problem. Such primes are called primorial primes.
+   Finally, it is worth pointing out that no sequence constructed using Theorem 21 can give us an
+asymptotic growth strictly better than O(d log log d). Indeed, looking at Theorem 26, we observe
+that |G0 |/ dimQ D can at most be 3m/ϕ(m) for some sequence of integers m. Hence, using the
+division algebra approach outlined here, the best lower bound that can be attained on cd /d will
+be at most O(log log d).
+
+
+Acknowledgements
+I would like to thank my advisor Prof. Maryna Viazovska for her helpful suggestions, ideas and
+suggesting directions. I also thank Matthew DeCourcy-Ireland and Vlad Serban for their useful
+comments and spotting some typographical mistakes.
+   This work was funded by the Swiss National Science Foundation (SNSF), Project funding
+(Div. I-III), "Optimal configurations in multidimensional spaces", 184927.
+
+
+Appendix A                 Matrices over real semisimple algebra
+Let us set up some introductory preliminaries about semisimple algebras over R. This material is
+useful to describe the “coarse” fundamental domain introduced in Section 1.1.
+
+A.1      Real semisimple algebras
+Throughout this text, we will use the word k-algebra when we actually mean an associative unital
+k-algebra. Our story begins with the following well-known result.
+Theorem 32. (Artin-Wedderburn) Suppose A is a semisimple algebra over a field k. Then
+for some finite-dimensional k-division algebras D1 , D2 , . . . , Dr and natural numbers n1 , . . . , nr ,
+we get the isomorphism
+
+                                   A ≃ Mn1 (D1 ) ⊕ · · · ⊕ Mnr (Dr ).                                 (8)
+
+   The right side of Equation (8) is always semisimple for any choice of finitely many finite-
+dimensional k-division algebras. Thus, any reader who is not familiar with these objects could
+take the definition of semisimple k-algebras as the object on the right side.
+Theorem 33. (Frobenius)
+The only finite-dimensional R-divison algebras (up to isomorphism) are R, C and H.
+    The three R-division algebras all have a special “conjugation” involution that is compatible with
+the canonical inclusion R ֒→ C ֒→ H. The map ( ) : H → H given as a+ib+jc+kd 7→ a−ib−jc−kd
+(a, b, c, d ∈ R and i, j, k canonically span H) satisfies that for any x, y ∈ H we have x.y = y.x.
+When restricted to C, this is the usual complex conjugation and when restricted to R, this is
+the idenitity map. Another important property is that for any a + ib + jc + kd = x ∈ H,
+xx = a2 + b2 + c2 + d2 ∈ R≥0 .
+    The two theorems stated above give rise to the following corollary.
+Corollary 34. Any semisimple R-algebra is isomorphic to one of products of matrix algebras
+over R, C and H.
+    Matrix algebras over R, C and H are well understood. One important property is that the
+conjugation map defined above can be extended to a “conjugate transpose” involution on such
+matrices by simply defining the mapping [xij ]∗ = [xji ]. With this, we can also define a positive
+definite quadratic form on these matrix algebras by sending a 7→ tr(a∗ a).
+    On a given finite-dimensional algebra over R, it is possible to define the trace map trA : A → R
+and the norm map NA : A → R as the trace and the determinant of the matrix of the left-
+multiplication operation induced by any element. Similarly, it is also possible to generalize the
+above involution simply by taking direct sums of the respective involutions for matrix rings over
+R, C or H. We will omit the subscripts in trA and NA when A is clear from the context.
+
+
+
+                                                   20
+      Corollary 35. Any semisimple R-algebra A admits an involution ( )∗ : A → A such that the
+      following conditions are satisfied.
+          • For any a, b ∈ A, we have (ab)∗ = b∗ a∗ .
+          • a 7→ tr(a∗ a) is a positive definite quadratic form on A. i.e. it is always non-negative and is
+            zero only when a = 0.
+
+      Proof. Simply take the direct sum of the “conjugate transpose” operation defined above on each
+      matrix component of the semisimple algebra A. It is then to be seen that the trace function on
+      A is a sum of traces on the right side of Equation (8), when they are realized as real matrix
+      algebras. For instance, we must see M1 (C) as a 2-dimensional matrix algebra under the mapping
+      a + ib 7→ ab −b
+                      
+                    a
+                        .
+
+
+      Definition 36. Any involution A → A satisfying the two properties of Corollary 35 is said to be
+      a positive involution on A.
+      Lemma 37. Suppose ( )∗ : A → A is a positive involution. Then
+          • 1∗A = 1A .
+          • If u ∈ A is a zero non-divisor5 , then (u∗ )−1 = (u−1 )∗ .
+          • For u ∈ A, tr(u) = tr(u∗ ).
+          • The inner product induced by the positive definite quadratic form x 7→ tr(x∗ x) is hx, yi =
+            tr(x∗ y).
+
+      Proof. The proofs are very enjoyable, so we leave all of them for the reader. The third one
+      will require the use of semisimplicity of A, which implies that the left-multiplication trace and
+      right-multiplication trace are the same.
+
+          The notions of symmetric and positive definiteness can also be defined for (A, ( )∗ ).
+      Definition 38. Given a finite-dimensional semisimple R-algebra and an involution ( )∗ as men-
+      tioned in Corollary 35, we shall call an element a ∈ A
+          • symmetric, if a∗ = a.
+          • positive definite, if x 7→ tr(x∗ ax) is a positive definite quadratic form on A.
+      Lemma 39.          • For any unit a ∈ A, a∗ a is always symmetric and positive definite.
+          • If a ∈ A is positive definite then a is a zero non-divisor and tr(a) > 0.
+
+      Proof. The first is a trivial verification.
+          For the second, note that if a is a zero divisor then there exists some non-zero x ∈ A such
+      that ax = 0 ⇒ tr(x∗ ax) = 0 which contradicts the positive definiteness of a. Finally tr(a) =
+      tr(1∗A a1A ) > 0.
+
+          The above notions give us an opportunity to describe the following folklore lemma. It is often
+      called the “norm-trace” inequality. It is used multiple times in the proof of Theorem 4 in [9]
+      and appears to be central to the reduction theory of Section 1.1. We state the lemma here for
+      completion, even though the usage has been hidden away by citing Weil.
+      Lemma 40. Consider a finite-dimensional semisimple R-algebra A with a positive involution ( )∗ .
+      Let a ∈ A be a symmetric positive definite element and let d = dimR A. Then N(a) > 0, tr(a) > 0
+      and
+                                                  1              1
+                                                    tr(a) ≥ N(a) d .
+                                                  d
+      Proof. This is just the arithmetic-geometric means inequality. Let us elaborate how.
+          We know that x 7→ tr(x∗ y) is an inner product on A. With respect to this, construct
+      an orthonormal basis e1 , e2 , . . . , ed . Set aij = tr(e∗i aej ) which are the matrix entries
+                                                                                                    P of left-
+                                                                  d                    d      d
+      multiplication     by  a with respect    to the basis {e i }i=1 , i.e. for {r i }i=1 ⊆ R , a(  i ri ei ) =
+             j aij rj )ei . Since a is symmetric, we get that aij = aji . Furthermore, by the positive
+      P P
+        i(
+                                  ∗
+      definiteness of x 7→ tr(xPd ax), the matrix aij can be seen to be positive definite as a real matrix
+      by substituting x = i=1 xi ei .
+   5 In a finite-dimensional algebra over a field k, being a zero non-divisor is equivalent to being a unit and is also
+
+equivalent to the left/right multiplication map being full-rank.
+
+
+                                                          21
+    Hence using the spectral theorem for real positive definite symmetric matrices, aij is diagonal-
+izable matrix with respect to an orthonormal change of basis and has real and positive eigenvalues
+(i.e. the diagonal entries). Then trace is the sum of those eigenvalues and the norm is the product.
+The inequality is then exactly the arithmetic-geometric inequality on those eigenvalues.
+
+A.2      Cholesky decomposition
+Let A be a semisimple R-algebra with a positive involution ( )∗ . The algebra Mk (A) is also a
+semisimple R-algebra and the involution ( )∗ can be easily extended to Mk (A) via the mapping
+[aij ] 7→ [a∗ji ]. We will denote this involution with same notation ( )∗ . With this, the meaning of
+positive definite and symmetric matrices in Mk (A) is unambiguous. For clarity, we will distinguish
+between the norms and traces of A and Mk (A) by using the notations trA , NA , trMk (A) , NMk (A)
+whenever appropriate.
+     For any a ∈ Mk (A), we can create a bilinear form on
+
+                                            βa : Ak × Ak → R
+               Pk              ∗
+as βa (x, y) =     i,j=1 trA (xi aij yj ). The following lemma then approves that the conventional
+intuition of positive definiteness is in confirmation with the definition above.
+Lemma 41. An element a ∈ Mk (A) is positive definite if and only if βa is a positive definite
+quadratic form on Ak as an R-vector space.
+
+Proof. We leave this for the reader.
+
+   This lemma leads to the following decomposition for quadratic forms βa induced by symmetric
+positive definite matrices a. What the upcoming theorem is really going to tell us is that the
+quadratic form βa can be “diagonalized” up to a “triangular” change of basis.
+   When A = R, this is simply the Cholesky decomposition of real symmetric positive definite
+matrices. In [9], the theorem below is referred to as the Babylonian reduction theorem, perhaps
+because it is spiritually similar to “completing the square” in a quadratic equation of one variable.
+Theorem 42. Let a ∈ Mk (A) be a symmetric positive definite matrix. Then there is an upper
+triangular matrix t ∈ Mk (A) with 1A on the diagonal entries, and a diagonal matrix d with
+symmetric positive definite elements of A on the diagonal such that
+
+                                                  a = t∗ dt.
+
+That is, writing explicitly in terms of A-valued matrix entries, we can find d, t ∈ Mk (A) such that
+
+   a11 a12           a1k        1A                        d11                             1A t12 . . . t1k
+                                                                                                    
+ a21 a22                         ∗
+                     a2k  t12 1A
+                                                             d22                        1A       t2k 
+                            =            .
+                                                                                                      
+              ..            
+                                         .. ..                         ..                    ..        
+                 .                          .                          .                      .     
+  ak1 ak2            akk        t∗1k t∗2k          1A                           dkk                    1A
+                                   d11         d11 t12        ...             d11 t1k
+                                                                                           
+                              t∗12 d11 t∗21 d11 t12 + d22           t∗12 d11 t1k + d22 t2k 
+                            = .                                                            .             (9)
+                                                                                           
+                               ..                            . ..                          
+                                                                            k
+                                t∗1k d11                                         ∗
+                                                                        P
+                                                                            i=1 tki dii tik
+
+
+
+
+Proof. See [9, Theorem 1]
+
+
+Remark 43. The decomposition above is unique, because the elements dii and tij are completely
+determined by Equation (9).
+Remark 44. It is possible to view Ak as a (k dimR A)-dimensional vector space over R and all
+the matrices in Mk (A) can be seen as block matrices with each entry aij being replaced by its
+left-multiplication matrix as an element of A. From this point of view, Theorem 42 is the same
+thing as the block matrix variant of the Cholesky decomposition.
+   There is a further improvement that is possible to be done here using the proposition below.
+Proposition 45. Suppose that a ∈ A is a positive definite symmetric element. Then, there exists
+another positive definite symmetric element b ∈ A such that b2 = a.
+
+
+                                                     22
+   Proof. See [9, Lemma 9.5].
+
+
+   Corollary 46. For every positive definite symmetric element a ∈ A, a = b∗ b for some positive
+   defining symmetric b ∈ A.
+       Every element a ∈ Mk (A) that is positive definite can be written in the form of
+
+                                                a = t∗ b∗ bt = p∗ p,
+
+   where t ∈ Mk (A) is upper triangular with 1A on the diagonal, b ∈ Mk (A) is diagonal and p ∈
+   Mk (A) is just upper triangular.
+
+   Proof. Use Theorem 42 and decompose a as t∗ dt. Then each diagonal entry of d can be split as
+   dii = b∗ii bii according to the previous corollary.
+
+
+   Appendix B                     Setting up the Haar measure on G
+   This section is adding to the description of our choice on Haar measure on G = SLk (DR ). The
+   main purpose is to fill in the missing details about G in Section 1.1.
+   Proposition 47. The following map is a surjective open map. As a smooth map, it is a submer-
+   sion.
+
+                                              K × A0 × N → G
+                                                   (κ, a, n) 7→ κan.
+
+   Proof. First, let us see that this multiplication map is surjective.
+      For any g ∈ G, we know that g ∗ g ∈ Mk (A) is a positive-definite symmetric matrix. Conse-
+   quently, by Theorem 42 and Corollary 46, we have a decomposition g ∗ g = n∗ a∗ an = (an)∗ an, for
+   n ∈ N and a being some diagonal matrix. Clearly N (a) = ±1 for this to hold, but since a can
+   be assumed to be positive definite in Corollary 46, we can ensure that N (aii ) > 0 and so a ∈ A0 .
+   Now g(an)−1 = (g ∗ )−1 (an)∗ which means that g(an)−1 is preserved under the “conjugate inverse”
+   automorphism, so it lies in K. So g = κan for some κ ∈ K.
+      Using the following transportation scheme, we can see that the given map has a constant rank.
+   The following commutative diagram demonstrates that the rank at (κ, a, n) is the same as the
+   rank at (e, e, e), wherein the vertical arrows are the derivatives of the respective indicated maps
+   and are therefore isomorphisms of tangent spaces.
+
+
+      κκ′ , a′ a, (a−1 n′ a)n
+                             
+                                            T(κ,a,n) (K × A0 × N )                     // Tκan G
+                                                                                             OO    κgan
+                  OO                                   OO                                            OO
+
+                 ❴
+           (κ′ , a′ , n′ )
+                                                                                                     ❴
+                                            T(e,e,e) (K × A0 × N )                       // Te G     g
+
+       To learn the rank on (e, e, e), we note that on the level of Lie algebras the lower horizontal
+   map in the diagram, up to appropriate identifications, is just the addition map. More precisely,
+   we can make the identification of T(e,e,e) (K × A0 × N ) ≃ Te K × Te A0 × Te N and identifying
+   Te G, Te K, Te A0 and Te N as subspaces of Te GLk (DR ) ≃ Mk (DR ) as follows.
+
+
+                             Te G = {g ∈ Mk (DR ) | tr(g) = 0},
+                             Te K = {κ ∈ Mk (DR ) | κ∗ + κ = 0},
+                             Te A0 = {a ∈ Mk (DR ) | a is diagonal, tr(a) = 0},
+                             Te N = {n ∈ Mk (DR ) | n is strictly upper triangular }.
+
+       Since every traceless matrix in Mk (A) can be written as the sum of matrices in the three
+   subspaces above, the bottom map is surjective and hence overall, the given map is a submersion
+   using the global rank theorem of differential geometry.
+       To see that it is an open map, it is sufficient to show that the image U1 U2 U3 ⊆ G of a basic open
+   set of the product topology U1 ×U2 ×U3 ⊆ K×A0 ×N is open6 . For this goal, it is sufficient to show
+6 for any continuous map of topological spaces f : X → Y , f (
+                                                                 S                S
+                                                                     i∈I Ui ) =   i∈I f (Ui ).
+
+
+
+                                                            23
+this when U1 × U2 × U2 is a sufficiently small neighbourhood of the identity (e, e, e) ∈ K × A0 × N ,
+as we can transport such a neighbourhood and get a neighbourhood (κ, a, n) ∈ K × A0 × N of the
+form κU1 × U2 a × (a−1 U3 a)n, whose image must be κU1 U2 U3 an ⊆ GLk (A). For this, it is also
+sufficient to show that the given multiplication map restricted to U1 × U2 × U3 is an open map
+for sufficiently small U1 , U2 , U3 .
+    We use the constant rank theorem of differential geometry to do this. Let F : K ×A0 ×N → G
+be the given multiplication map. If U1 , U2 , U3 are sufficiently small, then there exists an open
+neighbourhood U1′ ×U2′ ×U3′ ⊆ Te K×Te A0 ×Te N of (0, 0, 0) with homeomorphisms ui : Ui → Ui′ for
+i ∈ {1, 2, 3} and an open neighbourhood V ⊆ G containing identity along with a homeomorphism
+v : V → V ′ ⊆ Te G, V ′ containing 0, such that F |U1 ×U2 ×U3 = v −1 ◦ dF(e,e,e) ◦ u, where the map
+u = u1 × u2 × u3 : U1 × U2 × U3 → U1′ × U2′ × U3′ . But dF(e,e,e) is an open map, because it is a
+surjective linear map and hence we are done.
+
+Corollary 48. Let B = A0 N = N A0 ⊂ G be the closed subgroup of upper-triangular matrices.
+Then the following is also an open surjective map.
+
+                                           K × B →G
+                                             (κ, b) 7→κb.
+
+Proof. Surjectivity is clear from Proposition 47 if we write b = an for some n ∈ N and a ∈ A0 .
+To show that the map is open, the proof is very similar to the Proposition 47 and we leave this
+to the reader for verification.
+
+Remark 49. The map in Proposition 47 is generally not injective. Indeed, if κ′ ∈ K ∩ A0 , then
+(κκ′−1 , κ′ a, n) and (κ, a, n) are mapped to the same element κan ∈ G.
+   This is the only obstruction to injectivity. That’s to say that, two elements of K × A0 × N
+have the same image if and only if they are in the above situation. With the usual Iwasawa
+decomposition for SLk (R), the map is indeed injective since K ∩ A0 = {1SLk (R) }.
+   We will now use the following proposition to settle some more technicalities about our decom-
+position above.
+Proposition 50.       1. K ⊂ G is a compact group.
+  2. K ∩ B = K ∩ A0 , which is also a compact subgroup of G.
+
+Proof.    1. K is at most an index-2 subgroup of {a ∈ Mk (DR ), a∗ a = 1Mk (R) }. The compactness
+     of this group follows from the following more general claim.
+     Let A be a semisimple algebra with a positive involution ∗ , then the group {a ∈ A | a∗ a = 1A }
+     must be a compact group in the induced topology from A. Indeed, it is a closed group that
+     lives inside the compact ball {a ∈ A | trA (a∗ a) ≤ [A : R]}.
+  2. We see that if κ ∈ K ∩A0 N then an has to be an upper triangular matrix such that κ∗ κ = 1G .
+     As a matrix, what this means is that
+                                     ∗
+            1DR                         κ11                       κ11 κ12 . . . κ1k
+                                                                                         
+                                         ∗      ∗
+                  1DR              κ12 κ22                         κ22            κ2k 
+                         .          =         ..  .                          .
+                                                                                       
+                           .                          .                          .
+                                                                                         
+                            .                 .      .                        .        
+                               1DR     κ∗1k κ∗2k           κ∗kk                        κkk
+                                       ∗
+                                        κ11 κ11         κ11 κ12      ...            κ11 κ1k
+                                                                                                
+                                      κ∗12 κ11 κ∗12 κ12 + κ∗22 κ22         κ∗12 κ1k + κ22 κ2k 
+                                     = .                            .                          .
+                                                                                               
+                                       ..                             ..                       
+                                                                                   k
+                                       κ∗1k κ11                                          ∗
+                                                                               P
+                                                                                       κ
+                                                                                   i=1 ki  κ ik
+
+
+
+
+     We will show that κij = 0 for i < j. When i = 1, we see that κ∗11 κ11 = 1A , so κ11 is
+     invertible and therefore from the first row above, we see that κ11 κ1j = 0 ⇒ κ1j = 0 for
+     j > 1. This makes the entire first row of κ, except κ11 to be 0. This reduces the case to
+     a (k − 1) × (k − 1) upper triangular matrix satisying the same matrix equality as above.
+     Hence, we can show the rest of the entries are 0 by induction.
+     Now K ∩ A0 ≃ {a ∈ DR | a∗ a = 1DR }⊕k as a topological group. From the discussion of the
+     previous part, it is compact.
+
+
+
+                                                 24
+       One last piece of the puzzle describes something special about Haar measure on G.
+   Proposition 51. The group G is unimodular. That is, a left-invariant Haar measure is also
+   right-invariant.
+
+   Proof. First, observe that the group GLk (DR ) is unimodular.
+       GLk (DR ) is an open subset of Mk (DR ). This is because for any u ∈ GLk (DR ) and u′ ∈
+   Mk (DR ), u + tu′ = u(1 + tu−1 u′ ) is invertible if t ∈ R satisfies |t|2 tr((u−1 u′ )∗ (u−1 u′ )) < 1.
+   Hence, any Lebesgue measure da of Mk (DR ) can be restricted to get a measure da on GLk (DR ).
+   Now set dg = | N(a)|−1 da. This measure is in fact both left and right invariant. Indeed, this
+   is because the deterninant of the left-multiplication of a ∈ Mk (DR ) is the same as that of the
+   right-multiplication, both being equal to | N(a)|.
+       Now on G = SLk (DR ),Swe can induce a Haar measure as follows. For     R any open set U ⊆ G,
+   consider the set (0, 1]U = t∈(0,1] tU ⊆ GLk (DR ) and define µG (U ) = (0,1]U dg. This defines a
+   Haar measure on G that is both left-invariant and right-invariant.
+
+       All this machinery can now be used to show Proposition 8. Here it goes.
+
+   Proof. (of Proposition 8).
+      We use the following classically known lemma. See [14], for a proof.
+   Lemma 52. Let G′ be a Lie group. Let S, T be closed subgroups such that S ∩ T is compact
+   and the multiplication S × T → G′ is an open map whose image is surjective (except possibly a
+   measure 0 subset of G′ ). Let ∆T and ∆G′ denote the modular functions of T and G′ . Then the
+   following is a Haar measure on G′ .
+
+                                      Cc (G′ ) → R
+                                                 Z
+                                                                    ∆T (t)
+                                           f 7→            f (st)           dsdt.
+                                                    S×T             ∆G′ (t)
+
+       We will use this lemma twice. First with (G′ , S, T ) = (G, K, B), which fits due to Corollary
+   48 and Proposition 50, and then (G′ , S, T ) = (B, A0 , N ) which fits because A0 ∩ N = {1G } and
+   (a, n) 7→ an is an open map. Then, we get that the following is a Haar integral for f ∈ Cc (G).
+                 Z                          Z Z                   
+                              ∆B (b)                      ∆B (b)
+                       f (κb)        dκdb =        f (κb)        dκ db
+                   K×B        ∆G (b)         B   K        ∆G (b)
+                                            Z Z Z                         
+                                                                ∆B (an)      ∆N (n)
+                                          =             f (κan)          dκ          dadn
+                                             N A0     K         ∆G (an)       ∆B (n)
+                                            Z Z Z
+                                          =           f (κan)∆B (a)dκdadn.
+                                                N    A0    K
+
+   Here, for the last equality we have used that that G and N are unimodular ∆G , ∆N are trivial.
+   G is unimodular by Lemma 8 and N is unimodular because it is nilpotent7 . Finally, we use the
+   following identity that is classically known and also given in [14].
+
+                                            ∆B (a) = | det AdB (b)|,
+
+   where AdB : B → GL(Te B) is the adjoint representation of B. Identify
+
+                         Te B = {m ∈ Mk (DR ) | tr(m) = 0, m is upper triangular}.
+
+   Then, clearly (ama−1 )ij = aii nij a−1
+                                       jj . Since determinant of right multiplication and left multipli-
+   cation on DR is the same, we get
+                                                          Y N (aii )
+                                            ∆B (a) =                   .
+                                                          i<j
+                                                              N (ajj )
+
+
+7 Alternatively, one can check this through the identity ∆
+                                                               N (n) = | det Ad(n)|
+
+
+
+
+                                                          25
+References
+ [1] Akshay Venkatesh. A note on sphere packings in high dimension. International Mathematics
+     Research Notices, 2013(7):1628–1642, 2013.
+ [2] J. Conway and N.J.A. Sloane. Sphere packings, lattices and groups. Grundlehren der math-
+     ematischen Wissenschaften. Springer New York, 2013.
+ [3] Henry Cohn and Abhinav Kumar. Optimality and uniqueness of the Leech lattice among
+     lattices. Annals of mathematics, pages 1003–1050, 2009.
+ [4] Edmund Hlawka. Zur geometrie der zahlen. Mathematische Zeitschrift, 49(1):285–312, 1943.
+ [5] Keith Ball. A lower bound for the optimal density of lattice packings. International Mathe-
+     matics Research Notices, 1992(10):217–221, 1992.
+ [6] Stephanie Vance. Improved sphere packing lower bounds from Hurwitz lattices. Advances in
+     Mathematics, 227(5):2144–2156, 2011.
+ [7] Shimshon Amitsur. Finite subgroups of division rings. Transactions of the American Math-
+     ematical Society, 80(2):361–386, 1955.
+ [8] Carl Ludwig Siegel. A mean value theorem in geometry of numbers. Annals of Mathematics,
+     pages 340–347, 1945.
+ [9] André Weil. Discontinuous subgroups of classical groups: lectures. University of Chicago,
+     1958.
+[10] Armand Borel and Harish-Chandra. Arithmetic subgroups of algebraic groups. Ann. of Math,
+     75(3):485–535, 1962.
+[11] Dave Witte Morris. Introduction to arithmetic groups. 2001.
+[12] Nathan Jacobson. Finite-dimensional division algebras over fields. Springer Science & Busi-
+     ness Media, 2009.
+[13] Helmut Hasse. Über die dichte der primzahlen p, für die eine vorgegebene ganzrationale zahl
+     a6= 0 von gerader bzw. ungerader ordnung mod. p ist. Mathematische Annalen, 166(1):19–23,
+     1966.
+[14] Anthony W Knapp. Lie groups beyond an introduction, volume 140. Springer Science &
+     Business Media, 2013.
+
+
+
+
+                                              26
+

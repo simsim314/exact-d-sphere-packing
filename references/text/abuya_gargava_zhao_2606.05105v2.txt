@@ -1,0 +1,1220 @@
+                                                       Stochastically evolving ellipsoids with symmetries
+                                                             Elisha B. Abuya              Nihar Gargava             Yufei Zhao
+
+                                                                                       June 3, 2026
+arXiv:2606.05105v2 [math.MG] 4 Jun 2026
+
+
+
+
+                                                                                          Abstract
+                                                  We prove that there is a universal constant c > 0 such that, along an infinite sequence of
+                                               dimensions N , there are lattice sphere packings in RN of density at least cN 2 log log N 2−N ,
+                                               improving the previous best bound due to Klartag by a log log N factor. The proof follows
+                                               Klartag’s stochastic ellipsoid evolution process, subject to the cyclotomic symmetries introduced
+                                               by Venkatesh.
+
+                                          Statement on AI use. The first two authors developed an approach combining Venkatesh’s [38]
+                                          cyclotomic symmetries with Klartag’s [25] stochastic ellipsoid method. They focused on the case of
+                                          modules of rank two over the ring of cyclotomic integers like in Venkatesh’s setup. This seemed to
+                                          obtain a suboptimal lower bound on sphere packings which is in between Venkatesh’s lower bound
+                                          and Klartag’s lower bound. Before moving to high ranks, the authors struggled to conclude if this
+                                          is a miscalculation or a methodological problem in the setup.
+                                              Independently, the third author, inspired by the recent OpenAI announcement of an AI-
+                                          generated disproof of the Erdős unit distance conjecture [1, 30], prompted the GPT-5.5 Pro model to
+                                          extend Venkatesh’s construction to obtain improved lower bounds for high-dimensional sphere pack-
+                                          ings. The model proposed combining Venkatesh’s cyclotomic symmetries with Klartag’s stochastic
+                                          ellipsoid method and, after further prompting to continue pushing on the approach, produced an
+                                          improvement over the previous best bound. The model discovered the idea of letting the rank grow
+                                          and successfully proved the bound given below.
+                                              The third author then contacted the first author, and the three authors joined forces to verify
+                                          the proof and edit the writing, with ChatGPT and Codex used extensively in the process. The
+                                          ancillary files accompanying this paper include a complete log of the ChatGPT conversation that
+                                          led to the proof.
+                                              The first author is choosing to use a pseudonym.
+
+
+                                          1    Introduction
+                                          A lattice sphere packing in RN is a collection of disjoint congruent Euclidean balls whose centers
+                                          form a full-rank lattice. Its density is the proportion of space covered by the balls. Let ∆lat
+                                                                                                                                      N denote
+                                          the supremum of the densities of all lattice sphere packings in R . N
+
+                                              The Minkowski–Hlawka theorem [21] gives the lattice-packing lower bound ∆lat                −N .
+                                                                                                                            N ≥ (2+o(1)) 2
+                                                                                                                    lat        −N
+                                          Rogers [32] proved the first linear improvement to this lower bound, ∆N ≥ cN 2 . Schmidt [35]
+                                          later gave another proof of a linear lower bound for lattice packings. Subsequent work of Davenport
+                                          and Rogers [11], Ball [2], and Vance [37] improved the constant in this lower bound and obtained
+                                          further gains in special dimensions. Using lattices with cyclotomic symmetries, Venkatesh [38]
+                                          obtained a lattice-packing lower bound with an additional factor of order log log N along a sparse
+
+
+                                                                                              1
+sequence of dimensions; Gargava and Viazovska [19] later improved its leading constant. For
+unrestricted sphere packings, Krivelevich, Litsyn, and Vardy [26] used graph-theoretic arguments to
+prove a lower bound of order N 2−N , and Campos, Jenssen, Michelen, and Sahasrabudhe [6] recently
+improved this unrestricted-packing lower bound to (1/2 − o(1))N log N 2−N . Klartag [25] recently
+obtained the lattice-packing lower bound ∆lat          2 −N in every dimension by introducing a
+                                              N ≥ cN 2
+stochastically growing ellipsoid process. The main idea of this paper is to combine Klartag’s
+process with the cyclotomic symmetries in Venkatesh’s construction.
+
+Theorem 1.1. There exists a universal constant c > 0 and an infinite sequence of dimensions N
+for which
+                                                      −N
+                                 ∆lat      2
+                                   N ≥ cN log log N 2    .
+
+    On various occasions, Venkatesh has conjectured the upper bound ∆lat              2      O(1) 2−N .
+                                                                              N ≤ N (log N )
+                                                 N                           2
+This is motivated by the fact that lattices in R have on the order of N degrees of freedom.
+    For comparison, here are the known upper bounds for arbitrary sphere packings. Earlier bounds
+are due to Blichfeldt [4], Rankin [31], Rogers [33], and Levenshtein [27]. Kabatiansky and Leven-
+shtein [22] proved that every sphere packing in RN has density at most 2−(0.5990...+o(1))N . This re-
+mains the best known exponential rate; later work of Cohn and Zhao [10], Sardari and Zargar [34],
+and Zargar [40] gives constant-factor improvements. The Cohn–Elkies [7] linear program is an-
+other central framework for upper-bounding sphere-packing densities; it recovers the Kabatiansky–
+Levenshtein bound [10]. In the opposite direction, Edwin [14] recently proved that the optimal
+Cohn–Elkies bound is at least 41 (e/8)N/2 = 2−(0.77865...)N −2 , matching a statistical-mechanical pre-
+diction by Torquato and Stillinger [36]. This is a limitation on the linear-programming method,
+rather than a known packing construction. For fixed dimensions, the optimal sphere-packing den-
+sity is known exactly only in dimensions 1, 2, 3, 8, and 24; the one-dimensional case is immediate,
+and the remaining cases were established by Fejes Tóth [15], Hales [20], Viazovska [39], and Cohn,
+Kumar, Miller, Radchenko, and Viazovska [8]. By contrast, Cohn and Kumar [9] noted that the
+densest lattices are known in every dimension up to 8 and also in dimension 24, and conjectured
+that lattice packings are suboptimal in all sufficiently high dimensions.
+    Our proof follows the structure of Klartag’s [25] paper quite closely, with additional modifica-
+tions needed to make the cyclotomic symmetries work. We advise the reader to read it first, as the
+same basic mechanism appears there without the complications introduced by the symmetries.
+    Klartag’s [25] bound ∆lat        2 −N is obtained by choosing a random lattice, starting with
+                            N ≥ cN 2
+a Euclidean ball containing no nonzero points of that lattice, and letting it evolve stochastically
+through ellipsoids. Whenever the boundary of the evolving ellipsoid reaches a nonzero lattice point,
+the future motion is constrained to keep that point on the boundary. Here is some intuition for
+this process. One may heuristically regard the lattice points as a Poisson process of intensity one,
+so that each constant amount of newly explored volume should reveal a new lattice point. Each
+new contact imposes only one linear constraint on the quadratic form defining the ellipsoid, while
+an ellipsoid has on the order of N 2 degrees of freedom. The process should therefore have room to
+accumulate on the order of N 2 contact points before it freezes, suggesting that it can reach volume
+on the order of N 2 while its interior remains free of nonzero lattice points. The ellipsoid does not
+grow monotonically: it expands and contracts as it moves. The key point is that the concavity
+of log det produces a favorable determinant drift whose magnitude is governed by the number of
+degrees of freedom that remain after the accumulated contact constraints are imposed. Controlling
+this drift makes the heuristic rigorous and yields the quadratic gain.
+    An earlier construction of Venkatesh [38] supplies a complementary idea, which we combine here
+with Klartag’s process. Related orbit-saving ideas appear in work of Gargava [16], Gargava, Serban
+
+
+                                                  2
+and Viazovska [17], and Gargava and Viazovska [19]. Let us explain below how the cyclotomic
+symmetries interact with the stochastic ellipsoids.
+    The cyclotomic module lattices carry a symmetry group of order m, and every nonzero lattice
+point belongs to an orbit of m points. If the ellipsoid is required to preserve this symmetry,
+then reaching one lattice point means reaching its entire orbit. More importantly, keeping that
+whole orbit on the boundary imposes only the same single condition as keeping one of its points
+there. Thus each new contact gives m lattice points for the price of one. Taking the module
+rank r = ⌈(log φ(m))4 ⌉, the process allows the ellipsoid to grow in volume by a factor of at least
+cmφ(m)r2 . The ambient dimension is N = φ(m)r. Choosing m to be primorial as in Venkatesh’s
+construction [38] gives m ≍ φ(m) log log N , which yields the additional log log N factor in our
+bound.
+    After the appropriate cyclotomic symmetries and module lattices have been set up, the proof
+largely follows Klartag’s argument. Restricting the motion to cyclotomic-invariant ellipsoids leaves
+less randomness than in the original process. Venkatesh’s construction uses modules of rank two,
+whereas here we let the module rank grow to compensate for this loss. See Section 4.2 for this step,
+which is a new feature of this proof compared to earlier works.
+    Throughout the paper c, C, . . . > 0 denote universal constants, whose values may change from
+line to line unless explicitly fixed. Subscripted constants remain fixed once introduced, and all
+implicit constants below are universal unless stated otherwise. As the relevant parameter tends to
+infinity, we write f = O(g) if |f | ≤ Cg, f = o(g) if f /g → 0, and f ∼ g if f /g → 1. For positive
+quantities f and g, we write f ≍ g if cg ≤ f ≤ Cg.
+Remark 1.2 (Relation to lattice-based cryptography). It is a great coincidence that the cyclotomic
+module lattices in our packing construction are closely related to the lattices used widely in lattice-
+based cryptography. In August 2024, the U.S. National Institute of Standards and Technology
+approved its first three standards for post-quantum cryptography; two are module-lattice-based:
+ML-KEM, a key-encapsulation mechanism derived from CRYSTALS-Kyber [3], and ML-DSA, a
+digital-signature scheme derived from CRYSTALS-Dilithium [13]. The security of ML-KEM is
+based on Module Learning With Errors, while that of ML-DSA is based on Module Learning With
+Errors and a variant of Module Short Integer Solution called SelfTargetMSIS [28, 29]. Here the
+“ML” prefix stands for module-lattice. Motivated by cryptographic applications, [23] studies a
+related discretization of the natural invariant measure on random module lattices of fixed rank,
+analogous to the Haar probability measure considered in our paper.
+    In the standardized parameter sets for both schemes, the underlying cyclotomic polynomial has
+degree 256, while the relevant module dimensions are fixed and at most 8 [28, 29]. Questions have
+been posed about the effects of the module rank and cyclotomic degree on lattice reduction [12].
+Our work indicates that the short vectors seem to prefer certain directions more than others. This
+effect is more prominent when the rank is small (cf. Remark 4.3). This is reminiscent of the skewness
+gap studied in [12, §4.4], which measures imbalance among the archimedean embeddings of short
+vectors.
+
+
+2     Cyclotomic lattices
+2.1   Cyclotomic lattices and the mean-value formula
+We begin with the arithmetic parameters used throughout the paper. Let m > 2 be an integer, let
+ζm be a primitive mth root of unity, and set K = Q(ζm ). Thus K is the mth cyclotomic field, of
+
+
+
+                                                  3
+degree φ(m) over Q, where φ is Euler’s totient function. Its group of mth roots of unity is
+
+                                µm = {mth roots of unity} ⊂ K × .
+
+This will be the symmetry group of our construction.
+   We take the growing module rank
+
+                                            r = ⌈(log φ(m))4 ⌉
+
+and work with the free rank-r K-module V = K r . Its realification VR = V ⊗Q R is a real vector
+space of dimension
+                                  N = dimR VR = φ(m)r.
+We write BN = {x ∈ RN : ∥x∥ < 1} for the open Euclidean ball of radius one.
+   Set K∞ = K ⊗Q R, the archimedean real algebra obtained from K by extending scalars from
+Q to R. The field K is totally imaginary, so its complex embeddings come in conjugate pairs. Let
+
+                                                       φ(m)
+                                                 s=         ,
+                                                         2
+and choose embeddings σ1 , . . . , σs , one from each conjugate pair. They give the decompositions
+                                      s                                    s
+                              K∞ ∼                                VR ∼
+                                      Y                                    M
+                                 =          C,        and            =             Cr .
+                                      j=1                                  j=1
+
+We write an element x ∈ VR as x = (x1 , . . . , xs ), where each xj ∈ Cr . Write OK for the ring
+of algebraic integers in K. This ring plays the role of Z inside K, and OK r plays the role of the
+
+standard lattice Zr . Equip each factor Cr with the same scalar multiple of its standard Euclidean
+structure, chosen so that the resulting product Euclidean structure on VR satisfies
+                                               r
+                                        covol(OK ) = vol(BN ).
+
+All norms, Hilbert–Schmidt norms, volumes, and Lebesgue measures below refer to this structure.
+Thus
+                                             Xs
+                                      ∥x∥2 =    ∥xj ∥2 .
+                                                       j=1
+
+This scalar rescaling does not change the block proportions, the orthogonal decompositions used
+below, or the orthogonality of the cyclotomic action.
+    The cyclic group µm ⊂ K × has order m. It acts on K r by coordinatewise scalar multiplication:
+
+                                  ζ · (y1 , . . . , yr ) = (ζy1 , . . . , ζyr ).
+
+Extending this action R-linearly to VR = K r ⊗Q R, and using the block decomposition above, gives
+                                                                                 
+                             ζ · (x1 , . . . , xs ) = σ1 (ζ)x1 , . . . , σs (ζ)xs .
+
+The action is orthogonal for the rescaled Euclidean structure, since |σ(ζ)| = 1 for every complex
+embedding σ and every ζ ∈ µm . It is free away from the origin: if h ∈ µm and h ̸= 1, then h − 1 is
+nonzero in the field K, hence multiplication by h − 1 is invertible on K r and on VR . Thus hx = x
+implies x = 0, and every nonzero µm -orbit has exactly m points.
+
+
+                                                        4
+   The product decomposition of K∞ gives
+                                                             s
+                                        SLr (K∞ ) ∼
+                                                             Y
+                                                  =              SLr (C).
+                                                          j=1
+
+An element g ∈ SLr (K∞ ) can therefore be written as a tuple
+                                         g = (g1 , . . . , gs ),
+                                              ∼ Ls Cr is simply
+where each gj ∈ SLr (C), and its action on VR =       j=1
+
+                                 g · (x1 , . . . , xs ) = (g1 x1 , . . . , gs xs ).
+Thus SLr (K∞ ) is the group of determinant-one K∞ -linear changes of coordinates. Applying such
+                                                r gives a lattice
+a change of coordinates to the standard module OK
+                                                    r
+                                             Λg = gOK ⊂ VR .
+                                                           r , so γO r = O r . Consequently,
+   A matrix γ ∈ SLr (OK ) merely changes the OK -basis of OK        K     K
+                                              r     r
+                                     Λgγ = gγOK = gOK = Λg .
+Thus the map g 7→ Λg factors through the left cosets g SLr (OK ), and the parameter space for these
+lattices is the quotient
+                                     SLr (K∞ )/ SLr (OK ).
+Each coset determines a lattice Λg . By the Borel–Harish-Chandra [5] theorem, this quotient has
+finite SLr (K∞ )-invariant volume; we normalize Haar measure to make it a probability measure,
+denoted µ.
+    Since g is K∞ -linear, it commutes with scalar multiplication by µm , so Λg is µm -stable. More-
+over,
+                                              s
+                                              Y
+                                   detR (g) =    | detC (gj )|2 = 1.
+                                                   j=1
+Thus g preserves covolume, and hence
+                                                    r
+                                covol(Λg ) = covol(OK ) = vol(BN ).
+    For later use we record the number-field Siegel mean formula. Related work on number-field
+module lattices includes higher-moment formulas of Gargava, Serban, and Viazovska [17], as well
+as shortest-vector estimates of Gargava, Serban, Viazovska, and Viglino [18]. The formula below
+appears in the rank-two setting in Venkatesh [38] and in the division-algebra setting in Gargava [16,
+Theorem 16]. The form needed here also follows by taking the first-moment case in Kim [24, the
+corollary following Theorem 1.2 and subsequent discussion]. Kim first states the corresponding
+corollary under a class-number-one assumption and then explains that the same formula holds on
+any fixed Steinitz-class component. We apply this extension to the component containing the free
+module OK r .
+
+Theorem 2.1. Let r ≥ 2. Recall that Λg = gOK        r , and let µ denote the normalized SL (K )-
+                                                                                          r  ∞
+invariant probability measure on SLr (K∞ )/ SLr (OK ). Then, for every nonnegative Borel function
+f : VR → [0, ∞],
+                    Z                                                 Z
+                                          X                    1
+                                            f (v) dµ(g) =         r )     f (x) dx.
+                     SLr (K∞ )/ SLr (OK )                 covol(OK     VR
+                                      0̸=v∈Λg
+
+Here dx is the Lebesgue measure for the Euclidean structure fixed above.
+
+                                                         5
+2.2   Invariant quadratic forms
+We use a space of quadratic forms compatible with the cyclotomic structure. Here Sym VR denotes
+the real vector space of symmetric bilinear forms on VR , identified with self-adjoint matrices using
+the Euclidean structure fixed above. Set
+
+                           QK = {A ∈ Sym VR : A is K∞ -linear}.
+
+Under the decomposition VR ∼
+                             Ls
+                           = j=1 Cr , this is the space of block-diagonal self-adjoint operators
+                                                s
+                                        QK ∼
+                                                M
+                                           =          Herm(Cr ),
+                                                j=1
+
+where Herm(Cr ) denotes the real vector space of Hermitian r × r matrices. In particular,
+
+                                                          φ(m)r2   Nr
+                                 dimR QK = sr2 =                 =    .
+                                                            2      2
+Every A ∈ QK is µm -invariant. Indeed, A commutes with scalar multiplication by ζ ∈ µm , and
+this scalar multiplication is orthogonal. Hence
+
+                         A[ζx] = ⟨Aζx, ζx⟩ = ⟨ζAx, ζx⟩ = ⟨Ax, x⟩ = A[x].
+
+Thus every positive-definite A ∈ QK defines a µm -stable ellipsoid. Also, Id ∈ QK , as required for
+the scalar initial matrix in the stochastic construction. We equip Sym VR with the Hilbert–Schmidt
+inner product
+                                          ⟨A, B⟩HS = Tr(AB).
+   The following arithmetic lattice theorem is the main technical result of the paper. After showing
+that it implies Theorem 1.1, the remainder of the paper is devoted to its proof.
+
+Theorem 2.2 (Arithmetic lattice ellipsoid). There is a universal constant c > 0 such that, for all
+sufficiently large integers m, there exist a µm -stable lattice Λ ⊂ VR of covolume vol(BN ) and an
+ellipsoid E ⊂ VR such that
+
+                        E ∩ Λ = {0}       and         vol(E) ≥ cmN r vol(BN ).
+
+   We explain how this theorem implies the packing bound stated in the introduction.
+
+Proof of Theorem 1.1. Now specialize to
+                                                      Y
+                                             m=             p
+                                                      p≤x
+
+as x → ∞. By Theorem 2.2, and since N = φ(m)r,
+
+                                   vol(E)                  m
+                                           ≥ cmN r = cN 2      .
+                                  covol(Λ)                φ(m)
+
+The Mertens product theorem and the prime number theorem give
+                                       m
+                                           ≍ log x ≍ log log m.
+                                      φ(m)
+
+                                                      6
+Moreover, N = φ(m)⌈(log φ(m))4 ⌉ and m/φ(m) = O(log x) imply that log N ∼ log m. Hence
+log log N ∼ log log m.
+    The translates of E/2 by Λ are disjoint. After an invertible linear change of variables, they
+form a lattice sphere packing of density
+
+                                   vol(E/2)
+                                            ≥ cN 2 log log N 2−N .
+                                   covol(Λ)
+
+This proves the result along the infinite sequence of dimensions obtained by this choice of m.
+
+    It remains to prove Theorem 2.2. We next record the pointwise projection formula used in the
+stochastic estimates.
+    For x ̸= 0, write
+                                                            s
+                                                            M
+                                   x = (x1 , . . . , xs ) ∈   Cr .
+                                                              j=1
+
+For each block, put
+                                                   ∥xj ∥2
+                                            pj =          .
+                                                   ∥x∥2
+       P
+Thus       j pj = 1. Let
+                                        ΠK : Sym VR → QK
+denote Hilbert–Schmidt orthogonal projection.
+
+Lemma 2.3 (Projected rank-one norm). For every nonzero x ∈ VR ,
+                                                              s
+                                                        1X
+                                   ∥ΠK (x ⊗ x)∥2HS =       ∥xj ∥4 .
+                                                        2
+                                                             j=1
+
+Consequently, if
+                                               ∥ΠK (x ⊗ x)∥2HS
+                                     β(x)2 =                   ,
+                                                    ∥x∥4
+then
+                                                        s
+                                                   1X 2
+                                         β(x)2 =     pj .
+                                                   2
+                                                       j=1
+
+Consequently,
+                                          1           1
+                                             ≤ β(x)2 ≤ .
+                                         2s           2
+In particular, β(x) > 0 for every nonzero x.
+
+Proof. On one block Cr , the orthogonal projection of u ⊗ u onto the Hermitian operators is
+                                       1                    
+                                         u ⊗ u + (iu) ⊗ (iu) .
+                                       2
+Indeed, the displayed expression is the average of u ⊗ u under the order-four group generated by
+multiplication by i. Since u ⊥ iu,
+
+                 1                      2   1            1                  1
+                   u ⊗ u + (iu) ⊗ (iu)      = ∥u ⊗ u∥2HS + ∥(iu) ⊗ (iu)∥2HS = ∥u∥4 .
+                 2                       HS  4            4                  2
+
+                                                   7
+Since every operator in QK is block diagonal, the off-diagonal blocks of x ⊗ x are orthogonal to QK
+and hence vanish under ΠK . Summing over the s diagonal blocks gives the claimed identity. The
+bounds on β(x)2 follow from
+                                                s
+                                         1 X 2
+                                           ≤      pj ≤ 1.
+                                         s
+                                                 j=1
+
+
+3      Stochastic ellipsoid evolution
+We continue to use the global notation and Euclidean structure fixed in Section 2. This section
+records the subspace version of the stochastic estimates used later. The pathwise construction is
+the contact-preserving process from [25, Proposition 2.3 and Corollary 2.4], with the full Euclidean
+space of symmetric matrices replaced by QK . The modifications used here are that the Brownian
+motion is constrained inside this space, and the loss of Brownian directions is counted by µm -orbits
+of contact points rather than by individual contact points.
+    In this section Λ ⊂ VR is a fixed µm -stable lattice of covolume vol(BN ). For a positive-definite
+A ∈ QK define the ellipsoid
+                                      EA = {x ∈ VR : A[x] < 1},
+where A[x] = ⟨Ax, x⟩. We say that A is Λ-free if
+
+                                             EA ∩ Λ = {0}.
+
+Lemma 3.1. Let A ∈ Sym VR be positive definite and Λ-free.
+
+    (i) [25, Appendix A, Lemma A.1] |∂EA ∩ Λ| ≤ 2(2N − 1).
+
+ (ii) (Minkowski’s first theorem) vol(EA ) ≤ 2N covol(Λ) = 2N vol(BN ). Equivalently, in our nor-
+      malization, det A ≥ 4−N .
+
+    Following the notation in [25, equation (13)], for A ∈ QK define the contact-preserving, or
+active, direction space
+
+                          FA = {B ∈ QK : B[x] = 0 for every x ∈ ∂EA ∩ Λ}.                         (1)
+
+Thus B ∈ FA precisely when additive perturbations in the direction B keep every current contact
+point on the boundary. Write ΠA : Sym VR → FA for Hilbert–Schmidt orthogonal projection.
+This definition and the arguments below are essentially the same as in [25], except that we restrict
+throughout to QK .
+
+Proposition 3.2 (Invariant-subspace stochastic process). Let a0 > 0 be such that a0 Id is Λ-free,
+and let (Wt )t≥0 be a Brownian motion in QK . There exists a continuous process (At )t≥0 with
+values in QK , adapted to the filtration associated with (Wt )t≥0 and starting at A0 = a0 Id, with the
+following properties.
+
+    (i) For every t ≥ 0, the matrix At is positive definite and Λ-free.
+
+ (ii) Contact points are preserved: if x ∈ ∂EAt ∩ Λ and s ≥ t, then x ∈ ∂EAs ∩ Λ.
+
+(iii) The process satisfies dAt = ΠAt (dWt ) until the first time at which FAt = {0}, after which it
+      is constant.
+
+
+
+                                                   8
+Proof. We apply the construction of [25, Lemmas 2.1 and 2.2, Proposition 2.3, and Corollary 2.4],
+replacing the full symmetric-matrix space by the fixed Euclidean subspace QK . This space contains
+Id, the active space FA in (1) is the intersection with QK of the space in [25], and Lemma 3.1 supplies
+the required bounds on lattice-free ellipsoids. The measurability and stopping-time arguments are
+unchanged, since QK is fixed and finite dimensional and Λ is countable.
+    It remains only to check the Brownian exit argument in [25, Lemma 2.2]. If FA ̸= {0}, choose
+0 ̸= B ∈ FA and then x ∈ VR with B[x] ̸= 0. Since
+
+                                       ⟨B, x ⊗ x⟩HS = B[x] ̸= 0,
+
+the projection ΠA (x⊗x) is nonzero. Hence the corresponding scalar component of Brownian motion
+in FA has lim inf = −∞ almost surely, as required. Klartag’s recursive construction therefore gives
+a continuous, adapted, positive-definite, Λ-free, contact-preserving process driven by Brownian
+motion Wt in QK . It has only finitely many phases, since each nontrivial phase adds a contact
+point and Lemma 3.1 bounds the total number of contacts. The Itô formulation in [25, Corollary 2.4]
+gives dAt = ΠAt (dWt ), completing the proof.
+
+Lemma 3.3 (Dimension loss by orbit contacts). For every t,
+
+                                                  N r |∂EAt ∩ Λ|
+                                      dim FAt ≥      −           .
+                                                   2      m
+Proof. Each contact point x imposes the linear condition B[x] = 0 on B ∈ QK . If h ∈ µm , then
+for all B ∈ QK ,
+                                        B[hx] = B[x],
+because B is µm -invariant and h is orthogonal. Thus all points in the same µm -orbit impose the
+same linear condition.
+    The action is free away from the origin, as observed in Section 2, so every contact orbit has
+exactly m points. The span of the contact conditions therefore has dimension at most |∂EAt ∩
+Λ|/m. Since FAt is their common kernel in the (N r/2)-dimensional space QK , the claimed bound
+follows.
+
+    In the full-space process of [25], each independent contact equation removes one Brownian
+direction. Here all points in a single µm -orbit impose the same equation on invariant quadratic
+forms, so the determinant drift is controlled by the number of contact orbits rather than by the
+number of contact vectors.
+
+3.1   Operator-norm control and determinant drift
+We first need the invariant-subspace analogue of the operator-norm estimate in [25, Lemma 3.1
+and Corollary 3.2]. The same argument applies after restricting the Brownian motion to QK ; we
+record the short direct proof.
+
+Lemma 3.4 (Operator-norm control). There is a universal constant C3.4 > 0 such that, for every
+t > 0,                                          √ 
+                        P ∥At − a0 Id ∥op > C3.4 N t ≤ e−2N .
+
+More quantitatively, for all u > 0,
+
+                          P (∥At − a0 Id ∥op > u) ≤ 2 · 9N exp −u2 /(8t) .
+                                                                        
+                                                                                                   (2)
+
+
+                                                    9
+Moreover, for every 0 < q < ∞ and 0 < T < ∞,
+                                     sup E∥At − a0 Id ∥qop < ∞.
+                                     0≤t≤T
+
+Proof. For a unit vector u ∈ VR , consider the scalar process (Ms )0≤s≤t defined by
+                                       Ms = u · (As − a0 Id)u.
+This is a continuous martingale. Recall that ΠK is orthogonal projection onto QK and that ΠAℓ is
+orthogonal projection onto the active space FAℓ . Thus
+                               Z s
+                       [M ]s ≤     ∥ΠAℓ ΠK (u ⊗ u)∥2HS dℓ ≤ s∥u ⊗ u∥2HS = s.
+                                 0
+For completeness, we spell out the standard scalar martingale tail argument. If r > 0, then the
+exponential supermartingale inequality, applied to Ms and to −Ms , gives
+                                P(|Mt | > r) ≤ 2 exp −r2 /(2t) ,
+                                                              
+
+since M0 = 0 and [M ]t ≤ t. Indeed, for every λ > 0,
+                                  P(Mt > r) ≤ exp −λr + λ2 t/2 ,
+                                                              
+
+and the choice λ = r/t gives the one-sided bound.
+   Now let N be a 1/4-net of the unit sphere in VR with |N | ≤ 9N . For every symmetric operator
+B on VR ,
+                              ∥B∥op = sup |u · Bu| ≤ 2 max |u · Bu|.
+                                           |u|=1                u∈N
+
+Applying this with B = At − a0 Id and taking a union bound over N , we obtain
+                                              X                           u
+                    P (∥At − a0 Id ∥op > u) ≤      P |v · (At − a0 Id)v| >
+                                                                           2
+                                              v∈N
+                                            ≤ 2 · 9N exp −u2 /(8t) ,
+                                                                   
+                                              √
+which is (2). Taking the threshold to be C3.4 N t with C3.4 sufficiently large proves the stated
+exponential-in-N bound. Replacing t by T in (2) and integrating the resulting tail bound gives the
+uniform polynomial moments; the case t = 0 is trivial.
+
+   For the remaining applications, we choose the initial ellipsoid to be the ball of radius 1 − 1/N .
+Thus set
+                                       a0 = (1 − 1/N )−2 ,                                        (3)
+so that Ea0 Id is precisely this ball.
+    We next prove the determinant estimate needed later. The Itô formula for log det At is the same
+calculation as in [25, Lemma 3.3]; after restricting the Brownian motion to QK , the leading drift
+is governed by dimR QK = N r/2. The orbit-count lemma then replaces the contact count there by
+|∂EAt ∩ Λ|/m. The operator-norm error is still controlled at the ambient vector-dimension scale N .
+Proposition 3.5 (Determinant drift). For all sufficiently large integers m and every
+                                                   8 log(mN r)
+                                           0<T ≤               ,
+                                                        Nr
+the process of Proposition 3.2 satisfies
+                                                      Z T
+                                           N rT   1             |∂EAt ∩ Λ|
+                       E log det AT ≤ −         +           E              dt + O(1).
+                                            4     2     0           m
+
+                                                   10
+Proof. View ΠAt as the orthogonal projection from QK onto FAt . The same proof as in [25]
+applies without change in the Euclidean space QK . Indeed, Proposition 3.2 gives dAt = ΠAt (dWt ),
+Lemma 3.1 gives the required determinant lower bound, and Lemma 3.4 gives the required operator-
+norm moments. Moreover, A−1   t   ∈ QK and TrQK (ΠAt ) = dim FAt . In particular, the stochastic
+integral has mean zero, log det AT is integrable, and
+                                                  1 T
+                                                    Z
+                      E log det AT ≤ N log a0 −       E[∥At ∥−2
+                                                             op dim FAt ] dt.                 (4)
+                                                  2 0
+Here N log a0 is bounded by a universal constant, since a0 = (1 − 1/N )−2 .
+   We now follow the good-event estimate in the proof of [25, Proposition 3.4], keeping separate
+the ambient dimension N and the dimension N r/2 of QK . Let
+                                                           √
+                               Gt = {∥At − a0 Id ∥op ≤ C3.4 N t}.
+Recall that r = ⌈(log φ(m))4 ⌉. Since m ≤ 2φ(m)2 for every positive integer m and N = φ(m)r, we
+have log(mN r) = O(log φ(m)). Thus, uniformly for 0 ≤ t ≤ T ,
+                                              8 log(mN r)
+                                 Nt ≤ NT ≤                = o(1).
+                                                    r
+                                    √
+On Gt , we have ∥At ∥op ≤ a0 + C3.4 N t. Using P(Gtc ) ≤ e−2N from Lemma 3.4, a0 = 1 + O(N −1 ),
+and 0 ≤ dim FAt ≤ N r/2, the same good-event argument gives
+                                                                 √          
+                 E[∥At ∥−2
+                        op dim FAt ] ≥ E dim FAt − O N r(N
+                                                            −1
+                                                               + N t + e−2N ) .
+
+Substituting into (4) and integrating gives
+                          1 T
+                            Z                                                       
+         E log det AT ≤ −       E dim FAt dt + O(1) + O rT + N 3/2 rT 3/2 + N rT e−2N .
+                          2 0
+All three error terms are o(1). Indeed,
+                                                       8 log(mN r)
+                                                rT ≤               = o(1).
+                                                            N
+Also,                                                                       !
+                                     3/2        3/2        (log(mN r))3/2
+                                 N         rT         =O        √               = o(1)
+                                                                  r
+since log(mN r) = O(log φ(m)) and r = ⌈(log φ(m))4 ⌉, while
+                                     N rT e−2N ≤ 8 log(mN r)e−2N = o(1).
+Absorbing these errors into the bounded term, we obtain
+                                            1 T
+                                             Z
+                           E log det AT ≤ −     E dim FAt dt + O(1).
+                                            2 0
+Finally, Lemma 3.3 gives
+                                                           N r |∂EAt ∩ Λ|
+                                            dim FAt ≥         −
+                                                            2      m
+for every t. Hence
+                            Z T                                      Z T
+                        1                          N rT   1                     |∂EAt ∩ Λ|
+                      −           E dim FAt dt ≤ −      +                   E              dt.
+                        2    0                      4     2           0             m
+Substituting this bound into the preceding determinant estimate proves the proposition.
+
+                                                            11
+3.2   Fixed-vector contact estimates and orbit-contact localization
+The next estimate is the proof of [25, Proposition 4.1] with the rank-one variance replaced by its
+invariant projection norm. Recall from Lemma 2.3 that, for x ̸= 0,
+
+                                                  ∥ΠK (x ⊗ x)∥2HS
+                                       β(x)2 =                    .
+                                                       ∥x∥4
+
+Lemma 3.6 (Fixed-vector contact estimate). Assume a0 Id is Λ-free. For 0 ̸= x ∈ Λ and t > 0,
+
+                                                a0 − ∥x∥−2
+                                                          
+                            P(x ∈ ∂EAt ) ≤ 2Φ         √      ,
+                                                  β(x) t
+
+where Φ is the standard Gaussian upper-tail function.
+
+Proof. Set Ms = As [x] − 1. As in [25], this is a continuous martingale with
+
+                                        M0 = a0 ∥x∥2 − 1 ≥ 0.
+
+Since FAs ⊆ QK , its quadratic variation satisfies
+                                     Z u
+                             [M ]u =     ∥ΠAs (x ⊗ x)∥2HS ds
+                                         0
+                                     ≤ u∥ΠK (x ⊗ x)∥2HS = uβ(x)2 ∥x∥4 .
+
+The Dambis–Dubins–Schwarz and reflection-principle argument in [25] therefore gives
+
+                                                           a0 − ∥x∥−2
+                                                                    
+                                          M0
+                  P(x ∈ ∂EAt ) ≤ 2Φ            √    = 2Φ         √       .
+                                      β(x)∥x∥2 t             β(x) t
+
+   Following the contact-localization step in [25, Proposition 4.2], we now restrict attention to the
+radial shell
+         √ in which a new contact could occur on the operator-norm good event. For times with
+a0 − C3.4 N t > 0, define
+                                                                       
+                                            1        2          1
+                          Rt = x ∈ VR :        ≤ ∥x∥ ≤             √
+                                           a0           a0 − C3.4 N t
+and define the orbit-contact functional
+                                                    a0 − ∥x∥−2
+                                                              
+                                     1 X
+                            Kt (Λ) =     1Rt (x)Φ         √      .                               (5)
+                                     m                β(x) t
+                                             0̸=x∈Λ
+
+    The summand is µm -invariant, so Kt (Λ) is equivalently the corresponding sum over nonzero
+µm -orbits.
+    The next lemma is the contact-localization estimate from [25] with the all-vector contact count
+replaced by an orbit count.
+
+Lemma 3.7 (Expected orbit contacts). There is a universal √     constant c3.7 > 0 such that, if a0 Id
+is Λ-free, then for all t > 0 in the range where a0 − C3.4 N t > 0,
+
+                                     |∂EAt ∩ Λ|
+                                 E              ≤ 2Kt (Λ) + e−c3.7 N .
+                                         m
+
+
+                                                      12
+Proof. On the good event                                         √
+                                           ∥At − a0 Id ∥op ≤ C3.4 N t,
+any contact point x at time t satisfies At [x] = 1, hence
+                                                 √
+                                      (a0 − C3.4 N t)∥x∥2 ≤ 1.
+
+Because a0 Id is Λ-free, every nonzero lattice point also satisfies a0 ∥x∥2 ≥ 1. Thus any contact
+point at time t lies in the shell Rt .
+    Lemma 3.6 bounds the probability that a lattice vector in Rt is a contact point by twice the
+corresponding Gaussian tail. If one point in an orbit is a contact point, the whole orbit is, because
+both At and Λ are µm -invariant. Summing the vector bounds and dividing by m therefore gives
+the contribution 2Kt (Λ) on the good event.
+    On the bad event, the defining choice of C3.4 gives probability at most e−2N . By Lemma 3.1,
+the number of boundary lattice points is at most 2(2N − 1), hence the number of orbit contacts
+is at most this number. The bad-event contribution is therefore at most 2(2N − 1)e−2N ≤ e−c3.7 N
+after choosing c3.7 > 0 sufficiently small.
+
+
+4     Averaging the orbit-contact functional
+We now average the orbit-contact functional Kt defined in (5). Lemma 3.7 reduces the expected
+number of Brownian contact orbits to this deterministic lattice sum, so it remains to average Kt
+over the arithmetic lattice ensemble.
+
+4.1    Radial shell estimate
+We first prove the radial estimate needed for the averaged orbit-contact bound. Recall that β(ω)
+is the direction-dependent projected-variance factor from Lemma 2.3. The calculation below is
+the
+√ shell-integral calculation
+                         √     from [25, Lemma 4.3], with one modification: for a fixed direction,
+  t is replaced by β(ω) t in the Gaussian tail. The shell cutoff still comes from the ambient
+operator-norm estimate and is unchanged. We record the short calculation to make this distinction
+explicit.
+    Recall the fixed choice a0 = (1 − 1/N )−2 from (3). Let dσ denote probability measure on S N −1 .
+Our polar-coordinate normalization is
+                               Z                 Z       Z ∞
+                          1
+                                   f (x) dx = N              f (ρω)ρN −1 dρ dσ(ω)
+                      vol(BN ) VR                 S N −1  0
+
+for nonnegative Borel f . Fix a direction ω ∈ S N −1 ⊂ VR . Recall that
+                                                                           s
+                                                ∥ΠK (ω ⊗ ω)∥2HS   1X
+                                      β(ω)2 =                   =    ∥ωj ∥4 ,
+                                                     ∥ω∥4         2
+                                                                          j=1
+
+                                 Ls    r
+                                                                                                  √
+where ω = (ω1 , . . . , ωs ) ∈    j=1 C ; see Lemma 2.3. For t > 0 with a0 − C3.4                     N t > 0, define
+                                              √
+                                          Z 1/ a0 −C3.4 √N t
+                                                                       a0 − ρ−2
+                                                                                 
+                            Jt (ω) = N       √
+                                                               Φ            √         ρN −1 dρ.                         (6)
+                                           1/ a0                       β(ω) t
+
+This is the radial contribution in polar coordinates normalized by vol(BN ).
+
+                                                         13
+Lemma 4.1 (Radial bound with angular variance). There are universal constants c, C > 0 such
+that, whenever t > 0 and N t ≤ c,
+                                            √                
+                            Jt (ω) ≤ exp 1 + C N t N 2 β(ω)2 t/8 .
+                                                                                      √
+Proof. Write β = β(ω). By Lemma 2.3, β > 0. The change of variables y = (a0 − ρ−2 )/(β t) gives
+                                √ Z     √
+                             N β t C3.4 N /β            √
+                    Jt (ω) =                 Φ(y)(a0 − β t y)−(N +2)/2 dy.
+                               2    0
+                                   √
+Choose c > 0 small enough that C3.4 N t ≤ 1/2 whenever N t ≤ c. On the interval of integration,
+                                       √
+                                      β ty       √       1
+                                 0≤        ≤ C3.4 N t ≤ .
+                                       a0                2
+Since a0 ≥ 1, (N + 2)/(N a0 ) = (1 + 2/N )(1 − 1/N )2 ≤ 1, and − log(1 − u) = u(1 + O(u))
+                                                                                      √ uniformly
+                                                                                              √
+for 0 ≤ u ≤ 1/2, there is a universal constant C1 > 0 such that the choice b = (1 + C1 N t)N β t/2
+gives                                       √
+                                     (a0 − β t y)−(N +2)/2 ≤ eby .
+After extending the positive integrand beyond its original upper endpoint, integration by parts
+gives
+                               Z ∞             Z ∞
+                                                      1     2
+                    Jt (ω) ≤ b          by
+                                   Φ(y)e dy =       √ e−y /2 (eby − 1) dy
+                                0                     2π
+                                             0
+                                                       √
+                                   2                       N 2β2t 
+                                   b
+                           ≤ exp       = exp 1 + O( N t)               .
+                                    2                            8
+
+4.2   Angular block-mass estimate
+We next average the direction-dependent bound from the preceding subsection. This is the new
+analytic step: it uses concentration of the cyclotomic block masses in place of the full rotational
+symmetry available in the original argument.
+Lemma 4.2 (Angular block-mass moment). There are universal constants r0 , c, C > 0 such that,
+                                  √
+for all r ≥ r0L
+              and all 0 ≤ λ ≤ c r, if ω = (ω1 , . . . , ωs ) is a uniformly random unit vector in
+S N −1 ⊂ VR = sj=1 Cr , with ωj ∈ Cr , then
+                                                    
+                                            s
+                                            X
+                                  E exp λs   ∥ωj ∥4  ≤ Ceλ .
+                                                j=1
+
+Proof. Let g = (g1 , . . . , gs ) be a standard Gaussian vector in VR = sj=1 Cr . Its direction ω = g/∥g∥
+                                                                       L
+
+is uniformly distributed on S N −1 and is independent of ∥g∥. If h is a standard Gaussian vector in
+Rd , then expansion of ∥h∥4 and the identities Eh2i = 1 and Eh4i = 3 give
+
+                                           E∥h∥4 = d(d + 2).
+
+Since gj has real dimension 2r and g has real dimension N = 2sr, it follows that
+
+                                        E∥gj ∥4   2r(2r + 2)    r(r + 1)
+                            E∥ωj ∥4 =         4
+                                                =            =            .
+                                        E∥g∥      N (N + 2)    sr(sr + 1)
+
+                                                   14
+   Put                                                                   1/2
+                                                           s
+                                                           X
+                                            F (ω) = s               ∥ωj ∥4        .
+                                                               j=1
+
+By symmetry,
+                                                  r(r + 1)    s(r + 1)    1
+                                EF (ω)2 = s2                =          ≤1+ .
+                                                 sr(sr + 1)    sr + 1     r
+Moreover, for x, y ∈ S N −1 ,
+                                                                  1/2
+                                                s
+                                        √      X                 2      √
+                   |F (x) − F (y)| ≤         s   ∥xj ∥2 − ∥yj ∥2  ≤ 2 s∥x − y∥.
+                                                 j=1
+                  p
+Let
+p   Y =  (F (ω) −  1 + 1/r)+ . Since N = 2sr, concentration on the sphere and EF ≤ (EF 2 )1/2 ≤
+  1 + 1/r imply that there are universal constants c, C > 0 such that
+                                                                                2
+                                                P(Y > u) ≤ Ce−2cru
+
+for every u ≥ 0. Therefore,
+                         Z ∞                               Z ∞
+               crY 2              cru2                                  2
+            Ee       =1+     2crue     P(Y > u) du ≤ 1 + C     2crue−cru du = O(1).
+                            0                                                       0
+
+For x, y ≥ 0, AM–GM gives                                  √
+                                                    2        r 2
+                                              2xy ≤ √ x2 +    y .
+                                                     r     2
+It follows that                                 √         √
+                            (x + y)2 ≤ (1 + 2/ r)x2 + (1 + r/2)y 2 .
+              √                               p
+For 0 ≤ λ ≤ c r, applying this with x = 1 + 1/r and y = Y gives, after decreasing c > 0 if
+necessary and choosing r0 sufficiently large,
+                         p               2
+                λF 2 ≤ λ    1 + 1/r + Y
+                                √                   √
+                     ≤ λ(1 + 2/ r)(1 + 1/r) + λ(1 + r/2)Y 2
+                                                                        √
+                     ≤ λ + O(1) + crY 2                      since λ ≤ c r.
+
+Together with the preceding moment bound, this yields
+                                 Ps         4              2                            2
+                          Eeλs     j=1 ∥ωj ∥    = EeλF ≤ eλ+O(1) EecrY = O(eλ ).
+
+This proves the lemma.
+
+Remark 4.3. It is useful to note why the module rank r is taken to grow. The Gaussian calculation
+in the proof gives                        
+                                  s
+                                 X             s(r + 1)       1
+                            E s    ∥ωj ∥4  =          = 1 + + o(1).
+                                                sr + 1        r
+                                      j=1
+
+If r were fixed, then Jensen’s inequality shows that the exponential moment arising in the angular
+average is at least
+                                      exp ((1 + 1/r + o(1))λ) .
+
+                                                               15
+Thus, even disregarding the radial error, the best contact bound of this form that one could hope
+for is                                                            
+                                              1       (1 + 1/r)N rt
+                          EΛg Kt (Λg ) = O      exp                    .
+                                              m             8
+At the time T chosen below, we have N rT /2 = 4 log(mN r) + O(1). This bound would therefore
+yield only
+                          1 T
+                            Z                      
+                                      (1 + 1/r)N rt
+                                exp                   dt ≍ (mN r)1/r .
+                          m 0               8
+This is unbounded as m → ∞. For example, when r = 2, the limiting coefficient is 3/2 and the
+integral grows like (mN r)1/2 . To keep the integral bounded, one would instead have to stop at a
+time satisfying
+                                 N rT       4
+                                      ≤          log(mN r) + O(1).
+                                   2     1 + 1/r
+The determinant drift would then give only a volume gain of order
+                                        
+                                    N rT        
+                                                        r/(r+1)
+                                                                
+                              exp          = O (mN r)             ,
+                                      8
+rather than order mN r. Taking r to grow makes the coefficient 1 + 1/r tend to 1 and avoids this
+loss.
+   We shall use the following immediate consequence in the time range needed later. It incorporates
+the radial error.
+Lemma 4.4 (Angular average in the admissible range). There is a universal constant C > 0 such
+that, for all sufficiently large integers m, uniformly for
+                                                8 log(mN r)
+                                        0<t≤                ,
+                                                     Nr
+if ω is a uniformly random unit vector in S N −1 ⊂ VR , then
+                                                            
+                                                        N rt
+                                    EJt (ω) ≤ C exp            .
+                                                         8
+Proof. Write ω = (ω1 , . . . , ωs ), where ωj ∈ Cr . By Lemma 2.3 and N = 2sr,
+                                                         s
+                                    N 2 β(ω)2 t   N rt X
+                                                =     s  ∥ωj ∥4 .
+                                         8         8
+                                                       j=1
+
+Also,
+                                           8 log(mN r)
+                                     Nt ≤              = o(1).
+                                                 r
+Thus Lemma 4.1 applies for all sufficiently large m and gives
+                                                                       
+                                               √     N rt X  s
+                       Jt (ω) ≤ exp  1 + O( N t)          s     ∥ωj ∥4  .
+                                                        8
+                                                                j=1
+
+Since m ≤ 2φ(m)2 for every positive integer m and r = ⌈(log φ(m))4 ⌉, we have
+                                                            √
+                             log(mN r) = O(log φ(m)) = o( r).
+
+                                                 16
+                                                                                  √
+The coefficient of the block-mass sum in the preceding exponential is therefore o( r), so Lemma 4.2
+applies and gives
+                                              √
+                                                 N rt                  
+                                                                          N rt
+                  EJt (ω) = O exp 1 + O( N t)                = O exp               .
+                                                       8                    8
+                                                                                   √
+For the last estimate, the error in the exponent is uniformly O((log(mN r))3/2 / r) = o(1). This
+proves the lemma.
+
+4.3   Averaged contact bound
+Proposition 4.5 (Averaged contact estimate). There is a universal constant C4.5 > 0 such that,
+for all sufficiently large integers m, uniformly for
+                                                   8 log(mN r)
+                                        0<t≤                   ,
+                                                        Nr
+we have                                                                 
+                                                   C4.5           N rt
+                                  EΛg Kt (Λg ) ≤        exp                  .
+                                                    m              8
+Proof. Apply Theorem 2.1 to the nonnegative Borel function given by the summand in (5) on Rt
+and zero outside Rt . By the polar-coordinate formula above,
+                                                        1
+                                      EΛg Kt (Λg ) =      EJt (ω).
+                                                        m
+Lemma 4.4 proves the proposition.
+
+    This proposition is the replacement for the averaged contact estimate in [25]. The structure
+is the same–a fixed-vector contact estimate followed by a Siegel mean formula and a radial shell
+integral–but the result has two new features: the all-vector sum is normalized by the orbit size,
+producing the factor 1/m, and the angular block-mass estimate changes the exponent to N rt/8.
+
+
+5     Selecting a stopping time and a good lattice
+Proposition 4.5 suggests choosing the stopping time so that its averaged contact bound remains
+small while N rT is as large as possible. Increase C4.5 if necessary so that C4.5 ≥ 1, and set
+                                                            
+                                            8         mN r
+                                      T =      log             .                               (7)
+                                           Nr        800C4.5
+For all sufficiently large integers m, this time is positive and lies in the range of Proposition 4.5.
+Moreover,
+                                    1 T
+                                      Z
+                                                               1
+                                          exp(N rt/8) dt ≤          .
+                                    m 0                     100C4.5
+We now select a lattice for which the corresponding integral is small. Apart from the arithmetic
+lattice ensemble, this is the same selection argument used by Klartag [25, proof of Proposition 5.1].
+Proposition 5.1 (Good lattice). For all sufficiently large integers m, there exists a µm -stable
+lattice Λ ⊂ VR of covolume vol(BN ) such that a0 Id is Λ-free and
+                                       Z T
+                                                        1
+                                           Kt (Λ) dt ≤ .
+                                        0               10
+
+                                                   17
+Proof. Proposition 4.5 gives
+                                                    C4.5
+                                    EΛg Kt (Λg ) ≤       exp(N rt/8).
+                                                     m
+This holds for every 0 < t ≤ T . Extend Kt by zero at t = 0. Since Λg = gOK                 r , the map
+
+(g, t) 7→ Kt (Λg ) is nonnegative and Borel: locally after lifting from the quotient to SLr (K∞ ), it is a
+countable sum of nonnegative Borel functions indexed by OK       r \ {0}. Hence Tonelli’s theorem gives
+
+     Z T                Z T
+                                              C4.5 T
+                                                  Z                                         
+                                                             N rt         C4.5 8          N rT        1
+EΛg       Kt (Λg ) dt =     EΛg Kt (Λg ) dt ≤         exp            dt ≤     ·     exp           =      .
+        0                0                     m   0           8           m    N r        8         100
+Thus                                         Z T
+                                                                       1
+                                       EΛg            Kt (Λg ) dt ≤       .                           (8)
+                                                 0                    100
+   By Theorem 2.1,
+
+                     EΛg #{0 ̸= x ∈ Λg : ∥x∥ ≤ 1 − 1/N } = (1 − 1/N )N < e−1 .
+
+Thus the probability that the closed ball of radius 1 − 1/N contains a nonzero lattice point is at
+most e−1 . By Markov’s inequality and (8),
+                                   Z T                   
+                                                        1    1
+                                 P       Kt (Λg ) dt >      ≤ .
+                                      0                10    10
+
+Since e−1 + 1/10 < 1, there exists a µm -stable lattice Λ of covolume vol(BN ) such that
+
+                                  {0 ̸= x ∈ Λ : ∥x∥ ≤ 1 − 1/N } = ∅
+
+and                                       Z T
+                                                                   1
+                                                     Kt (Λ) dt ≤      .                               (9)
+                                             0                     10
+For this lattice, the ball {x : ∥x∥ < 1 − 1/N } is Λ-free. Since a0 = (1 − 1/N )−2 , this ball is Ea0 Id ,
+so a0 Id is Λ-free.
+
+
+   We now complete the proof of the main technical result, Theorem 2.2.
+
+Proof of Theorem 2.2. Let Λ be the lattice selected in Proposition 5.1, and run the process of
+Proposition 3.2 from A0 = a0 Id up to the time T defined in (7). We have
+                                                         
+                                          8        mN r
+                                  N T = log                  = o(1).
+                                          r       800C4.5
+               √
+Thus a0 − C3.4 N T > 0 for all sufficiently large m, so the shell Rt and Lemma 3.7 are valid for
+every 0 < t ≤ T ; the endpoint t = 0 is irrelevant for the time integral.
+   By Lemma 3.7 and (9),
+                      Z T                      Z T
+                            |∂EAt ∩ Λ|
+                          E            dt ≤ 2      Kt (Λ) dt + T e−c3.7 N = O(1).           (10)
+                       0        m               0
+
+   Using (10) in Proposition 3.5, we obtain, for all sufficiently large m,
+                                                              N rT
+                                    E log det AT ≤ −               + O(1).
+                                                               4
+
+                                                         18
+Since                                                  
+                           N rT                mN r
+                                = 4 log                     = 4 log(mN r) + O(1),
+                            2                 800C4.5
+we have
+                               E log det AT ≤ −2 log(mN r) + O(1).
+The random variable log det AT is integrable by the argument in Proposition 3.5. Hence at least
+one Brownian realization satisfies
+
+                                log det AT ≤ −2 log(mN r) + O(1),
+
+and hence
+                                     det AT = O (mN r)−2 .
+                                                        
+                                                                                            (11)
+The ellipsoid
+                                    E = EAT = {x : AT [x] < 1}
+satisfies E ∩ Λ = {0} by construction. The final conversion from a determinant bound to a large
+lattice-free ellipsoid is immediate. Its volume is
+
+                                  vol(E) = det(AT )−1/2 vol(BN ).
+
+By (11),
+                                     vol(E) ≥ cmN r vol(BN ).
+This proves the theorem.
+
+Acknowledgements       N.G. acknowledges support from the Swiss National Science Foundation
+grant 225437.
+
+
+References
+ [1] Noga Alon, Thomas F. Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob
+     Tsimerman, Victor Wang, and Melanie Matchett Wood, Remarks on the disproof of the unit
+     distance conjecture, arXiv:2605.20695.
+
+ [2] Keith Ball, A lower bound for the optimal density of lattice packings, Internat. Math. Res.
+     Notices 1992 (1992), 217–221.
+
+ [3] Joppe Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck,
+     Peter Schwabe, Gregor Seiler, and Damien Stehlé, CRYSTALS-Kyber: a CCA-secure module-
+     lattice-based KEM, 2018 IEEE European Symposium on Security and Privacy (EuroS&P),
+     2018, 353–367.
+
+ [4] H. F. Blichfeldt, The minimum value of quadratic forms, and the closest packing of spheres,
+     Math. Ann. 101 (1929), 605–608.
+
+ [5] Armand Borel and Harish-Chandra, Arithmetic subgroups of algebraic groups, Ann. of Math.
+     75 (1962), 485–535.
+
+ [6] Marcelo Campos, Matthew Jenssen, Marcus Michelen, and Julian Sahasrabudhe, A new lower
+     bound for sphere packing, arXiv:2312.10026.
+
+                                                    19
+ [7] Henry Cohn and Noam Elkies, New upper bounds on sphere packings. I, Ann. of Math. 157
+     (2003), 689–714.
+
+ [8] Henry Cohn, Abhinav Kumar, Stephen D. Miller, Danylo Radchenko, and Maryna Viazovska,
+     The sphere packing problem in dimension 24, Ann. of Math. 185 (2017), 1017–1033.
+
+ [9] Henry Cohn and Abhinav Kumar, Optimality and uniqueness of the Leech lattice among lat-
+     tices, Ann. of Math. 170 (2009), 1003–1050.
+
+[10] Henry Cohn and Yufei Zhao, Sphere packing bounds via spherical codes, Duke Math. J. 163
+     (2014), 1965–2002.
+
+[11] H. Davenport and C. A. Rogers, Hlawka’s theorem in the geometry of numbers, Duke Math.
+     J. 14 (1947), 367–375.
+
+[12] Léo Ducas, Lynn Engelberts, and Paola de Perthuis, Predicting module-lattice reduction, Ad-
+     vances in Cryptology — ASIACRYPT 2025, Lecture Notes in Comput. Sci., Springer, 2025.
+
+[13] Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler,
+     and Damien Stehlé, CRYSTALS-Dilithium: a lattice-based digital signature scheme, IACR
+     Trans. Cryptogr. Hardw. Embed. Syst. 2018 (2018), no. 1, 238–268.
+
+[14] Roni Edwin, Fourier inequalities and sign uncertainty, arXiv:2505.15994.
+
+[15] L. Fejes Tóth, Über einen geometrischen Satz, Math. Z. 46 (1940), 83–85.
+
+[16] Nihar Prakash Gargava, Lattice packings through division algebras, Math. Z. 303 (2023), Paper
+     No. 18.
+
+[17] Nihar Gargava, Vlad Serban, and Maryna Viazovska, Moments of the number of points in a
+     bounded set for number field lattices, arXiv:2308.15275.
+
+[18] Nihar Gargava, Vlad Serban, Maryna Viazovska, and Ilaria Viglino, Module lattices and their
+     shortest vectors, arXiv:2510.12893.
+
+[19] Nihar Gargava and Maryna Viazovska, Mean value for random ideal lattices, arXiv:2411.14973.
+
+[20] Thomas C. Hales, A proof of the Kepler conjecture, Ann. of Math. 162 (2005), 1065–1185.
+
+[21] E. Hlawka, Zur Geometrie der Zahlen, Math. Z. 49 (1943), 285–312.
+
+[22] G. A. Kabatiansky and V. I. Levenshtein, Bounds for packings on the sphere and in space,
+     Problemy Peredachi Informatsii 14 (1978), 3–25; English transl., Problems Inform. Transmis-
+     sion 14 (1978), 1–17.
+
+[23] Koen de Boer, Aurel Page, Radu Toma, and Benjamin Wesolowski, Average hardness of SIVP
+     for module lattices of fixed rank, arXiv:2511.13659.
+
+[24] Seungki Kim, Adelic Rogers integral formula, J. Lond. Math. Soc. (2) 109 (2024), Paper No.
+     e12830, 48 pp.
+
+[25] Boaz Klartag, Lattice packing of spheres in high dimensions using a stochastically evolving
+     ellipsoid, Invent. Math. (2026).
+
+
+
+                                                20
+[26] Michael Krivelevich, Simon Litsyn, and Alexander Vardy, A lower bound on the density of
+     sphere packings via graph theory, Internat. Math. Res. Notices 2004 (2004), 2271–2279.
+[27] V. I. Levenshtein, On bounds for packings in n-dimensional Euclidean space, Dokl. Akad. Nauk
+     SSSR 245 (1979), 1299–1303.
+[28] National Institute of Standards and Technology, Module-lattice-based key-encapsulation mech-
+     anism standard, FIPS Publication 203, U.S. Department of Commerce, August 2024.
+[29] National Institute of Standards and Technology, Module-lattice-based digital signature stan-
+     dard, FIPS Publication 204, U.S. Department of Commerce, August 2024.
+[30] OpenAI, An OpenAI model has disproved a central conjecture in discrete geometry, 20 May
+     2026, openai.com/index/model-disproves-discrete-geometry-conjecture/.
+[31] R. A. Rankin, On the closest packing of spheres in n dimensions, Ann. of Math. 48 (1947),
+     1062–1081.
+[32] C. A. Rogers, Existence theorems in the geometry of numbers, Ann. of Math. 48 (1947), 994–
+     1002.
+[33] C. A. Rogers, The packing of equal spheres, Proc. London Math. Soc. (3) 8 (1958), 609–620.
+[34] Naser Talebizadeh Sardari and Masoud Zargar, New upper bounds for spherical codes and
+     packings, Math. Ann. 389 (2024), 3653–3703.
+[35] Wolfgang M. Schmidt, The measure of the set of admissible lattices, Proc. Amer. Math. Soc.
+     9 (1958), 390–403.
+[36] S. Torquato and F. H. Stillinger, New conjectural lower bounds on the optimal density of sphere
+     packings, Experiment. Math. 15 (2006), 307–331.
+[37] Stephanie Vance, Improved sphere packing lower bounds from Hurwitz lattices, Adv. Math. 227
+     (2011), 2144–2156.
+[38] Akshay Venkatesh, A note on sphere packings in high dimension, Int. Math. Res. Not. IMRN
+     2013 (2013), 1628–1642.
+[39] Maryna S. Viazovska, The sphere packing problem in dimension 8, Ann. of Math. 185 (2017),
+     991–1015.
+[40] Masoud Zargar, Stiefel manifolds and upper bounds for spherical codes and packings,
+     arXiv:2407.10697.
+
+Elisha B. Abuya
+Tel Aviv University, Israel.
+e-mail: ebabuya@tauex.tau.ac.il
+Nihar Gargava
+Université Paris-Saclay, France.
+e-mail: nihar.gargava@universite-paris-saclay.fr
+Yufei Zhao
+Massachusetts Institute of Technology, USA.
+e-mail: yufeiz@mit.edu
+
+                                                21
+

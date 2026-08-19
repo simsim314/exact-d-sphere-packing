@@ -1,0 +1,96 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\calE}{\mathcal E}
+
+\title{Stochastically evolving ellipsoids with symmetries}
+\author{Elisha B. Abuya \and Nihar Gargava \and Yufei Zhao}
+\date{June 3, 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We prove that there is a universal constant $c>0$ such that, along an infinite
+sequence of dimensions $N$, there are lattice sphere packings in $\mathbb R^N$
+of density at least $cN^2\log\log N\,2^{-N}$, improving the previous best bound
+due to Klartag by a $\log\log N$ factor.  The proof follows Klartag's stochastic
+ellipsoid evolution process, subject to the cyclotomic symmetries
+introduced by Venkatesh.
+\end{abstract}
+
+\paragraph*{Statement on AI use.}
+
+The first two authors developed an approach combining
+Venkatesh's~\cite{Venkatesh} cyclotomic symmetries with
+Klartag's~\cite{Klartag} stochastic ellipsoid method.
+They focused on the case
+of modules of rank two over the ring of cyclotomic integers like in Venkatesh's setup.
+This seemed to obtain a suboptimal lower bound on sphere packings which is in between 
+Venkatesh's lower bound and Klartag's lower bound.
+Before moving to high ranks, the authors struggled to conclude if this is a miscalculation or a methodological problem
+in the setup.
+
+
+Independently, the third author, inspired by the recent OpenAI announcement
+of an AI-generated disproof of the Erd\H{o}s unit distance
+conjecture~\cite{ABGLSSTWW, OpenAI}, prompted the
+GPT-5.5 Pro model to extend Venkatesh's construction to obtain improved lower
+bounds for high-dimensional sphere packings.  The model proposed combining
+Venkatesh's cyclotomic symmetries with Klartag's stochastic ellipsoid method
+and, after further prompting to continue pushing on the approach, produced an
+improvement over the previous best bound.  The model discovered the idea of letting the rank grow and successfully
+proved the bound given below.
+
+The third author then contacted the first author, and the three authors
+joined forces to verify the proof and edit the writing, with ChatGPT and Codex
+used extensively in the process.  The ancillary files accompanying this paper
+include a complete log of the ChatGPT conversation that led to the proof.
+
+The first author is choosing to use a pseudonym.
+
+\input{sections/introduction}
+
+\input{sections/cyclotomic-module-lattices}
+
+\input{sections/stochastic-process}
+
+\input{sections/averaging-orbit-contact}
+
+\input{sections/choosing-time-good-lattice}
+
+\input{sections/end-matter}
+
+\input{sections/references}
+
+\input{sections/author-emails}
+
+\end{document}

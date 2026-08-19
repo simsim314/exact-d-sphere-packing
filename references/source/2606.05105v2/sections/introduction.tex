@@ -1,0 +1,168 @@
+\section{Introduction}
+
+A lattice sphere packing in $\mathbb R^N$ is a collection of disjoint
+congruent Euclidean balls whose centers form a full-rank lattice.  Its density
+is the proportion of space covered by the balls.  Let $\Delta_N^{\rm lat}$
+denote the supremum of the densities of all lattice sphere packings in
+$\mathbb R^N$.
+
+The Minkowski--Hlawka theorem~\cite{Hlawka} gives the lattice-packing lower
+bound $\Delta_N^{\rm lat}\ge (2+o(1))\,2^{-N}$.
+Rogers~\cite{Rogers} proved the first linear improvement to this lower bound,
+$\Delta_N^{\rm lat}\ge cN\,2^{-N}$.  Schmidt~\cite{Schmidt} later gave another
+proof of a linear lower bound for lattice packings.  Subsequent work of
+Davenport and Rogers~\cite{DavenportRogers}, Ball~\cite{Ball}, and
+Vance~\cite{Vance} improved the constant in this lower bound and obtained
+further gains in special dimensions.  Using lattices with
+cyclotomic symmetries, Venkatesh~\cite{Venkatesh} obtained a
+lattice-packing lower bound with an
+additional factor of order $\log\log N$ along a sparse sequence of
+dimensions; Gargava and Viazovska~\cite{GargavaViazovska} later improved its
+leading constant.  For unrestricted sphere packings,
+Krivelevich, Litsyn, and Vardy~\cite{KLV} used
+graph-theoretic arguments to prove a lower bound of order $N2^{-N}$, and
+Campos, Jenssen,
+Michelen, and Sahasrabudhe~\cite{CJMS} recently improved this
+unrestricted-packing lower
+bound to
+$(1/2-o(1))N\log N\,2^{-N}$.
+Klartag~\cite{Klartag} recently obtained the lattice-packing lower bound
+$\Delta_N^{\rm lat}\ge cN^2\,2^{-N}$ in every dimension by introducing a
+stochastically growing ellipsoid process.  The main
+idea of this paper is to combine Klartag's process with the cyclotomic
+symmetries in Venkatesh's construction.
+
+\begin{theorem}\label{thm:main}
+There exists a universal constant $c>0$ and an infinite
+sequence of dimensions $N$ for which
+\[
+        \Delta_N^{\rm lat}\ge cN^2\log\log N\,2^{-N}.
+\]
+\end{theorem}
+
+On various occasions, Venkatesh has conjectured the upper bound
+$\Delta_N^{\rm lat}\le N^2(\log N)^{O(1)}\,2^{-N}$.  This is motivated by the
+fact that lattices in $\mathbb R^N$ have on the order of $N^2$ degrees of
+freedom.
+
+For comparison, here are the known upper bounds for arbitrary sphere packings.
+Earlier bounds are due to Blichfeldt~\cite{Blichfeldt},
+Rankin~\cite{Rankin}, Rogers~\cite{RogersPacking}, and
+Levenshtein~\cite{Levenshtein}.
+Kabatiansky and Levenshtein~\cite{KabatianskyLevenshtein}
+proved that every sphere packing in $\mathbb R^N$ has density at most
+$2^{-(0.5990\ldots+o(1))N}$.
+This remains the best known exponential rate; later work of Cohn and
+Zhao~\cite{CohnZhao}, Sardari and Zargar~\cite{SardariZargar}, and
+Zargar~\cite{Zargar} gives constant-factor improvements.
+The Cohn--Elkies~\cite{CohnElkies} linear program is another central framework
+for upper-bounding sphere-packing densities; it recovers the
+Kabatiansky--Levenshtein bound~\cite{CohnZhao}.
+In the opposite direction, Edwin~\cite{Edwin} recently proved
+that the optimal Cohn--Elkies bound is at least
+$\frac14(e/8)^{N/2}=2^{-(0.77865\ldots)N-2}$, matching a statistical-mechanical
+prediction by Torquato and Stillinger~\cite{TorquatoStillinger}.  This is a
+limitation
+on the linear-programming method, rather than a known packing construction.
+For fixed dimensions, the optimal sphere-packing density is known exactly only
+in dimensions $1,2,3,8,$ and $24$; the one-dimensional case is immediate, and
+the remaining cases were established by Fejes T\'oth~\cite{FejesToth},
+Hales~\cite{Hales}, Viazovska~\cite{Viazovska}, and Cohn, Kumar, Miller,
+Radchenko, and Viazovska~\cite{CKMRV}.  By contrast, Cohn and
+Kumar~\cite{CohnKumar} noted that the densest lattices are known in every
+dimension up to $8$ and also in dimension $24$, and conjectured that lattice
+packings are suboptimal in all sufficiently high dimensions.
+
+Our proof follows the structure of Klartag's~\cite{Klartag} paper quite
+closely, with additional modifications needed to make the cyclotomic symmetries
+work.  We advise the reader to read it first, as the same basic mechanism
+appears there without the complications introduced by the symmetries.
+
+Klartag's~\cite{Klartag} bound $\Delta_N^{\rm lat}\ge cN^2\,2^{-N}$
+is obtained by choosing a random lattice, starting with a Euclidean ball
+containing no nonzero points of that lattice, and letting it evolve
+stochastically through ellipsoids.  Whenever the boundary of the evolving
+ellipsoid reaches a nonzero lattice point, the future motion is constrained to
+keep that point on the boundary.  Here is some intuition for this process.  One
+may heuristically regard the lattice points as a Poisson process of intensity
+one, so that each constant amount of newly explored volume should reveal a new
+lattice point.
+Each new contact imposes only one linear constraint on the quadratic form
+defining the ellipsoid, while an ellipsoid has on the order of $N^2$ degrees
+of freedom.  The process should therefore have room to accumulate on the order
+of $N^2$ contact points before it freezes, suggesting that it can reach volume
+on the order of $N^2$ while its interior remains free of nonzero lattice
+points.  The ellipsoid does not grow monotonically: it expands and contracts
+as it moves.  The key point is that the concavity of $\log\det$ produces a
+favorable determinant drift whose magnitude is governed by the number of
+degrees of freedom that remain after the accumulated contact constraints are
+imposed.  Controlling this drift makes the heuristic rigorous and yields the
+quadratic gain.
+
+An earlier construction of Venkatesh~\cite{Venkatesh} supplies a complementary
+idea, which we combine here with Klartag's process.
+Related orbit-saving ideas appear
+in work of Gargava~\cite{Gargava}, Gargava, Serban and Viazovska~\cite{GSV}, and
+Gargava and
+Viazovska~\cite{GargavaViazovska}.
+Let us explain below how the cyclotomic symmetries interact with the stochastic ellipsoids.
+
+The
+cyclotomic module lattices carry a symmetry group of order $m$, and every
+nonzero lattice point belongs to an orbit of $m$ points.  If the ellipsoid is
+required to preserve this symmetry, then reaching one lattice point means
+reaching its entire orbit.  More importantly, keeping that whole orbit on the
+boundary imposes only the same single condition as keeping one of its points
+there.
+Thus each new contact gives $m$ lattice points for the price of one.  Taking
+the module rank $r=\lceil(\log\varphi(m))^4\rceil$, the process allows the
+ellipsoid to grow in volume by a factor of at least $cm\varphi(m)r^2$.  The
+ambient dimension is $N=\varphi(m)r$.  Choosing $m$ to be primorial as in
+Venkatesh's construction~\cite{Venkatesh} gives
+$m\asymp\varphi(m)\log\log N$, which yields the additional $\log\log N$
+factor in our bound.
+
+After the appropriate cyclotomic symmetries and module lattices have been set
+up, the proof largely follows Klartag's argument.  Restricting the motion to
+cyclotomic-invariant ellipsoids leaves
+less randomness than in the original process.  Venkatesh's construction uses
+modules of rank two, whereas here we let the module rank grow to compensate
+for this loss.  See Section~\ref{subsec:angular-block-mass} for this step,
+which is a new feature of this proof compared to earlier works.
+
+Throughout the paper $c,C,\ldots>0$ denote universal constants,
+whose values may change from line to line unless explicitly fixed.  Subscripted
+constants remain fixed once introduced, and all implicit constants below are
+universal unless stated otherwise.  As the relevant parameter tends to
+infinity, we write $f=O(g)$ if $|f|\le Cg$, $f=o(g)$ if $f/g\to0$, and
+$f\sim g$ if $f/g\to1$.  For positive quantities $f$ and $g$, we write
+$f\asymp g$ if $cg\le f\le Cg$.
+
+
+\begin{remark}[Relation to lattice-based cryptography]
+
+It is a great coincidence that the cyclotomic module lattices in our packing
+construction are closely related to the lattices used widely in
+lattice-based cryptography.  In August 2024, the U.S.\ National Institute of
+Standards and Technology approved its first three standards for post-quantum
+cryptography; two are module-lattice-based: ML-KEM, a key-encapsulation
+mechanism derived from CRYSTALS-Kyber~\cite{BDKLLSSSS}, and ML-DSA, a
+digital-signature scheme derived from CRYSTALS-Dilithium~\cite{DKLLSSS}.  The
+security of ML-KEM is based on Module Learning With Errors, while that of
+ML-DSA is based on Module Learning With Errors and a variant of Module Short
+Integer Solution called SelfTargetMSIS~\cite{Nat24a,Nat24b}.  Here the ``ML''
+prefix stands for module-lattice.  Motivated by cryptographic applications,
+\cite{BPTW} studies a related discretization of the natural invariant
+measure on random module lattices of fixed rank, analogous to the Haar
+probability measure considered in our paper.
+
+In the standardized parameter sets for both schemes, the underlying cyclotomic
+polynomial has degree $256$, while the relevant module dimensions are fixed and
+at most $8$~\cite{Nat24a,Nat24b}.  Questions have been posed about the effects
+of the module rank and cyclotomic degree on lattice
+reduction~\cite{DEP}.  Our work indicates that the short vectors seem
+to prefer certain directions more than others.  This effect is more prominent
+when the rank is small (cf.\ Remark~\ref{re:effect_of_rank}).  This is
+reminiscent of the skewness gap studied in~\cite[\S 4.4]{DEP}, which
+measures imbalance among the archimedean embeddings of short vectors.
+\end{remark}

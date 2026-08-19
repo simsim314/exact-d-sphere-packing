@@ -1,0 +1,323 @@
+\section{Averaging the orbit-contact functional}
+
+We now average the orbit-contact functional $K_t$ defined in
+\eqref{eq:Kt}.  Lemma~\ref{lem:contact-vs-K} reduces the expected number of
+Brownian contact orbits to this deterministic lattice sum, so it remains to
+average $K_t$ over the arithmetic lattice ensemble.
+
+\subsection{Radial shell estimate}
+
+We first prove the radial estimate needed for the averaged orbit-contact
+bound.  Recall that $\beta(\omega)$ is the direction-dependent
+projected-variance factor from Lemma~\ref{lem:projection}.  The calculation
+below is the shell-integral calculation from~\cite[Lemma~4.3]{Klartag}, with
+one modification: for a fixed direction, $\sqrt t$ is replaced by
+$\beta(\omega)\sqrt t$ in the Gaussian tail.  The shell cutoff still comes
+from the ambient operator-norm estimate and is unchanged.  We record the
+short calculation to make this distinction explicit.
+
+Recall the fixed choice $a_0=(1-1/N)^{-2}$ from
+\eqref{eq:a0}.  Let $d\sigma$ denote probability measure on
+$S^{N-1}$.  Our polar-coordinate normalization is
+\[
+        \frac1{\vol(B_N)}\int_{V_\R} f(x)\,dx
+        =N\int_{S^{N-1}}\int_0^\infty f(\rho\omega)\rho^{N-1}\,d\rho\,d\sigma(\omega)
+\]
+for nonnegative Borel $f$.  Fix a direction $\omega\in S^{N-1}\subset V_\R$.
+Recall that
+\[
+        \beta(\omega)^2
+        =\frac{\|\Pi_K(\omega\otimes\omega)\|_{\HS}^2}{\|\omega\|^4}
+        =\frac12\sum_{j=1}^s\|\omega_j\|^4,
+\]
+where $\omega=(\omega_1,\dots,\omega_s)\in\bigoplus_{j=1}^s\C^r$; see
+Lemma~\ref{lem:projection}.  For $t>0$ with
+$a_0-C_{\ref{lem:opnorm}}\sqrt{Nt}>0$, define
+\begin{equation}
+        J_t(\omega)
+        =N\int_{1/\sqrt{a_0}}^{1/\sqrt{a_0-C_{\ref{lem:opnorm}}\sqrt{Nt}}}
+        \Phi\left(
+        \frac{a_0-\rho^{-2}}{\beta(\omega)\sqrt t}
+        \right)
+        \rho^{N-1}\,d\rho.
+\label{eq:Jt}
+\end{equation}
+This is the radial contribution in polar coordinates normalized by
+$\vol(B_N)$.
+
+\begin{lemma}[Radial bound with angular variance]\label{lem:radial}
+There are universal constants $c,C>0$ such that, whenever $t>0$ and $Nt\le c$,
+\[
+        J_t(\omega)
+        \le \exp\left(
+        \left(1+C\sqrt{Nt}\right)
+        N^2\beta(\omega)^2t/8
+        \right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\beta=\beta(\omega)$.  By Lemma~\ref{lem:projection}, $\beta>0$.
+The change of variables $y=(a_0-\rho^{-2})/(\beta\sqrt t)$ gives
+\[
+        J_t(\omega)
+        =\frac{N\beta\sqrt t}{2}
+        \int_0^{C_{\ref{lem:opnorm}}\sqrt N/\beta}
+        \Phi(y)(a_0-\beta\sqrt t\,y)^{-(N+2)/2}\,dy.
+\]
+Choose $c>0$ small enough that
+$C_{\ref{lem:opnorm}}\sqrt{Nt}\le1/2$ whenever $Nt\le c$.  On the interval of
+integration,
+\[
+        0\le\frac{\beta\sqrt t\,y}{a_0}
+        \le C_{\ref{lem:opnorm}}\sqrt{Nt}\le\frac12.
+\]
+Since $a_0\ge1$,
+$(N+2)/(Na_0)=(1+2/N)(1-1/N)^2\le1$, and
+$-\log(1-u)=u(1+O(u))$ uniformly for $0\le u\le1/2$, there is a universal
+constant $C_1>0$ such that the choice
+$b=(1+C_1\sqrt{Nt})N\beta\sqrt t/2$ gives
+\[
+        (a_0-\beta\sqrt t\,y)^{-(N+2)/2}\le e^{by}.
+\]
+After extending the positive integrand beyond its original upper endpoint,
+integration by parts gives
+\begin{align*}
+        J_t(\omega)
+        &\le b\int_0^\infty\Phi(y)e^{by}\,dy
+        =\int_0^\infty \frac1{\sqrt{2\pi}}e^{-y^2/2}(e^{by}-1)\,dy
+        \\
+        &\le \exp\left(\frac{b^2}{2}\right)
+        =\exp\left(
+        \left(1+O(\sqrt{Nt})\right)\frac{N^2\beta^2t}{8}
+        \right).\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Angular block-mass estimate}\label{subsec:angular-block-mass}
+
+We next average the direction-dependent bound from the preceding subsection.
+This is the new analytic step: it uses concentration of the cyclotomic block
+masses in place of the full rotational symmetry available in the original
+argument.
+
+\begin{lemma}[Angular block-mass moment]\label{lem:angular-moment}
+There are universal constants $r_0,c,C>0$ such that, for all $r\ge r_0$ and all
+$0\le\lambda\le c\sqrt r$, if
+$\omega=(\omega_1,\dots,\omega_s)$ is a uniformly random unit vector in
+$S^{N-1}\subset V_\R=\bigoplus_{j=1}^s\C^r$, with $\omega_j\in\C^r$, then
+\[
+        \E\exp\left(\lambda s\sum_{j=1}^s\|\omega_j\|^4\right)
+        \le Ce^\lambda.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g=(g_1,\dots,g_s)$ be a standard Gaussian vector in
+$V_\R=\bigoplus_{j=1}^s\C^r$.  Its direction
+$\omega=g/\|g\|$ is uniformly distributed on $S^{N-1}$ and is independent of
+$\|g\|$.  If $h$ is a standard Gaussian vector in $\R^d$, then expansion of
+$\|h\|^4$ and the identities $\E h_i^2=1$ and $\E h_i^4=3$ give
+\[
+        \E\|h\|^4=d(d+2).
+\]
+Since $g_j$ has real dimension $2r$ and $g$ has real dimension $N=2sr$, it
+follows that
+\[
+        \E\|\omega_j\|^4
+        =\frac{\E\|g_j\|^4}{\E\|g\|^4}
+        =\frac{2r(2r+2)}{N(N+2)}
+        =\frac{r(r+1)}{sr(sr+1)}.
+\]
+
+Put
+\[
+        F(\omega)=\left(s\sum_{j=1}^s\|\omega_j\|^4\right)^{1/2}.
+\]
+By symmetry,
+\[
+        \E F(\omega)^2
+        =s^2\frac{r(r+1)}{sr(sr+1)}
+        =\frac{s(r+1)}{sr+1}
+        \le1+\frac1r.
+\]
+Moreover, for $x,y\in S^{N-1}$,
+\[
+        |F(x)-F(y)|
+        \le \sqrt{s}\left(\sum_{j=1}^s
+        \bigl|\|x_j\|^2-\|y_j\|^2\bigr|^2\right)^{1/2}
+        \le2\sqrt{s}\|x-y\|.
+\]
+Let $Y=(F(\omega)-\sqrt{1+1/r})_+$.  Since $N=2sr$, concentration on the sphere and
+$\E F\le(\E F^2)^{1/2}\le\sqrt{1+1/r}$ imply that there are universal
+constants $c,C>0$ such that
+\[
+        \Prob(Y>u)\le C e^{-2cru^2}
+\]
+for every $u\ge0$.
+Therefore,
+\[
+        \E e^{crY^2}
+        =1+\int_0^\infty 2cru e^{cru^2}\Prob(Y>u)\,du
+        \le1+C\int_0^\infty 2cru e^{-cru^2}\,du=O(1).
+\]
+For $x,y\ge0$, AM--GM gives
+\[
+        2xy\le\frac{2}{\sqrt r}x^2+\frac{\sqrt r}{2}y^2.
+\]
+It follows that
+\[
+        (x+y)^2\le(1+2/\sqrt r)x^2+(1+\sqrt r/2)y^2.
+\]
+For $0\le\lambda\le c\sqrt r$, applying this with
+$x=\sqrt{1+1/r}$ and $y=Y$ gives, after decreasing
+$c>0$ if necessary and choosing $r_0$ sufficiently
+large,
+\[
+\begin{aligned}
+        \lambda F^2
+        &\le\lambda\left(\sqrt{1+1/r}+Y\right)^2 \\
+        &\le\lambda(1+2/\sqrt r)(1+1/r)
+        +\lambda(1+\sqrt r/2)Y^2 \\
+        &\le\lambda+O(1)+crY^2
+        && \text{since $\lambda\le c\sqrt r$}.
+\end{aligned}
+\]
+Together with the preceding moment bound, this yields
+\[
+        \E e^{\lambda s\sum_{j=1}^s\|\omega_j\|^4}
+        =\E e^{\lambda F^2}
+        \le e^{\lambda+O(1)}\E e^{crY^2}
+        =O(e^\lambda).
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{remark}
+\label{re:effect_of_rank}
+It is useful to note why the module rank $r$ is taken to grow.  The Gaussian
+calculation in the proof gives
+\[
+        \E\left[s\sum_{j=1}^s\|\omega_j\|^4\right]
+        =\frac{s(r+1)}{sr+1}=1+\frac1r+o(1).
+\]
+If $r$ were fixed, then Jensen's inequality shows that the exponential moment
+arising in the angular average is at least
+\[
+        \exp\left((1+1/r+o(1))\lambda\right).
+\]
+Thus, even disregarding the radial error, the best contact bound of this form
+that one could hope for is
+\[
+        \E_{\Lambda_g}K_t(\Lambda_g)
+        =O\left(\frac1m
+        \exp\left(\frac{(1+1/r)Nrt}{8}\right)\right).
+\]
+At the time $T$ chosen below, we have
+$NrT/2=4\log(mNr)+O(1)$.  This bound would therefore yield only
+\[
+        \frac1m\int_0^T
+        \exp\left(\frac{(1+1/r)Nrt}{8}\right)dt
+        \asymp(mNr)^{1/r}.
+\]
+This is unbounded as $m\to\infty$.
+For example, when $r=2$, the limiting coefficient is $3/2$ and the integral
+grows like $(mNr)^{1/2}$.  To keep the integral bounded, one would instead have
+to stop at a time satisfying
+\[
+        \frac{NrT}{2}\le\frac{4}{1+1/r}\log(mNr)+O(1).
+\]
+The determinant drift would then give only a volume gain of order
+\[
+        \exp\left(\frac{NrT}{8}\right)=O\left((mNr)^{r/(r+1)}\right),
+\]
+rather than order $mNr$.  Taking $r$ to grow makes the coefficient $1+1/r$
+tend to $1$ and avoids this loss.
+\end{remark}
+
+We shall use the following immediate consequence in the time range needed
+later.  It incorporates the radial error.
+
+
+\begin{lemma}[Angular average in the admissible range]\label{lem:angular-radial}
+There is a universal constant $C>0$ such that, for all sufficiently large
+integers $m$, uniformly for
+\[
+        0<t\le\frac{8\log(mNr)}{Nr},
+\]
+if $\omega$ is a uniformly random unit vector in $S^{N-1}\subset V_\R$, then
+\[
+        \E J_t(\omega)
+        \le C\exp\left(\frac{Nrt}{8}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\omega=(\omega_1,\dots,\omega_s)$, where $\omega_j\in\C^r$.  By
+Lemma~\ref{lem:projection} and $N=2sr$,
+\[
+        \frac{N^2\beta(\omega)^2t}{8}
+        =\frac{Nrt}{8}s\sum_{j=1}^s\|\omega_j\|^4.
+\]
+Also,
+\[
+        Nt\le\frac{8\log(mNr)}r=o(1).
+\]
+Thus Lemma~\ref{lem:radial} applies for all sufficiently large $m$ and gives
+\[
+        J_t(\omega)\le \exp\left(
+        \left(1+O(\sqrt{Nt})\right)
+        \frac{Nrt}{8}s\sum_{j=1}^s\|\omega_j\|^4\right).
+\]
+Since $m\le2\varphi(m)^2$ for every positive integer $m$ and
+$r=\lceil(\log\varphi(m))^4\rceil$, we have
+\[
+        \log(mNr)=O(\log\varphi(m))=o(\sqrt r).
+\]
+The coefficient of the block-mass sum in the preceding exponential is
+therefore $o(\sqrt r)$, so Lemma~\ref{lem:angular-moment} applies and gives
+\[
+        \E J_t(\omega)
+        =O\left(\exp\left(
+        \left(1+O(\sqrt{Nt})\right)\frac{Nrt}{8}\right)\right)
+        =O\left(\exp\left(\frac{Nrt}{8}\right)\right).
+\]
+For the last estimate, the error in the exponent is uniformly
+$O((\log(mNr))^{3/2}/\sqrt r)=o(1)$.  This proves the lemma.
+\end{proof}
+
+
+
+\subsection{Averaged contact bound}
+
+\begin{proposition}[Averaged contact estimate]\label{prop:avgK}
+There is a universal constant $C_{\ref{prop:avgK}}>0$ such that, for all
+sufficiently large integers $m$, uniformly for
+\[
+        0<t\le\frac{8\log(mNr)}{Nr},
+\]
+we have
+\[
+        \E_{\Lambda_g}K_t(\Lambda_g)
+        \le \frac{C_{\ref{prop:avgK}}}{m}\exp\left(\frac{Nrt}{8}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:siegel} to the nonnegative Borel function given by the
+summand in~\eqref{eq:Kt} on $R_t$ and zero outside $R_t$.  By the
+polar-coordinate formula above,
+\[
+        \E_{\Lambda_g}K_t(\Lambda_g)
+        =\frac1m\E J_t(\omega).
+\]
+Lemma~\ref{lem:angular-radial} proves the proposition.
+\end{proof}
+
+This proposition is the replacement for the averaged contact estimate
+in~\cite{Klartag}.  The structure is
+the same--a fixed-vector contact estimate
+followed by a Siegel mean formula and a radial shell integral--but the result
+has two new features: the all-vector sum is normalized by the orbit size,
+producing the factor $1/m$, and the angular block-mass estimate changes the
+exponent to $Nrt/8$.

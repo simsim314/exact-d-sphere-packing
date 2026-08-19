@@ -1,0 +1,1541 @@
+                                           AUTOMORPHISMS WITH EIGENVALUES IN S 1 OF A
+                                            Z-LATTICE WITH CYCLIC FINITE MONODROMY
+arXiv:1801.07924v1 [math.NT] 24 Jan 2018
+
+
+
+
+                                                                         CLAUS HERTLING
+
+                                                  Abstract. For any finite set M ⊂ Z≥1 of positive integers, there
+                                                  is up to isomorphism a unique Z-lattice HM with a cyclic auto-
+                                                  morphism hM : HM → HM whose eigenvalues are the unit roots
+                                                  with orders in M and have multiplicity 1. The paper studies the
+                                                  automorphisms of the pair (HM , hM ) which have eigenvalues in S 1 .
+                                                  The main result are necessary and sufficient conditions on the set
+                                                  M such that the only such automorphisms are ±hkM , k ∈ Z. The
+                                                  proof uses resultants and cyclotomic polynomials. It is elementary,
+                                                  but involved. Special cases of the main result have been applied
+                                                  to the study of the automorphisms of Milnor lattices of isolated
+                                                  hypersurface singularities.
+
+
+
+
+                                                                             Contents
+                                             1.  Introduction and main result                                             1
+                                             2.  Resultants of unitary polynomials in Z[x]                                6
+                                             3.  Some tie between cyclotomic polynomials                                 13
+                                             4.  Necessity of the conditions in the main result in the
+                                                 connected case                                                          18
+                                             5. Sufficiency of the conditions in the main result in the
+                                                 connected case                                                          23
+                                             6. The proof of the main result in the disconnected case                    29
+                                             References                                                                  33
+
+
+
+                                                            1. Introduction and main result
+                                           In the study of the Milnor lattices of isolated hypersurface singularities,
+                                           triples (HM , hM , S) with the following properties arise (e.g. [He11]).
+
+                                             Date: January 24, 2018.
+                                             2010 Mathematics Subject Classification. 15B36, 13F20, 15A27, 32S40.
+                                             Key words and phrases. resultants, cyclotomic polynomials, cyclic monodromy,
+                                           automorphisms respecting monodromy and bilinear form, Milnor lattice.
+                                             This work was supported by the DFG grant He2287/4-1 (SISYPH).
+                                                                                   1
+2                           CLAUS HERTLING
+
+   HM is a Z-lattice of a finite rank n ∈ Z≥1 . It comes with an auto-
+morphism hM : HM → HM , which is called monodromy, and with an
+hM -invariant bilinear form S. The monodromy is quasiunipotent, i.e.
+its eigenvalues are unit roots, all eigenvalues have multiplicity 1, and
+HM has a cyclic generator with respect to hM , i.e. an element e1 ∈ HM
+with
+                              Mn
+                       HM =       Z · hi−1
+                                       M (e1 ).                     (1.1)
+                              i=1
+                                               L
+The restriction of the bilinear form to the sum λ6=±1 Hλ is nondegen-
+erate. Here HC := HM ⊗Z C and Hλ := ker(hM − λ id : HC → HC ) is
+the eigenspace with eigenvalue λ.
+  The pair (HM , hM ) up to isomorphism is determined by the set
+          M := {m ∈ Z≥1 | e2πi/m is an eigenvalue of hM }.           (1.2)
+                                 Q
+The characteristic polynomial is m∈M Φm . Here Φm is the cyclotomic
+polynomial whose zeros are the unit roots of order m. In the singularity
+case, the bilinear form may be the intersection form or the Seifert form.
+For the following problem, the precise form of the bilinear form S does
+not matter, only the properties above. Lemma 4.1 will show
+         Aut(HM , hM , S) = {a ∈ Aut(HM , hM ) |                     (1.3)
+                            all eigenvalues of a are in S 1 }.
+   The problem is to determine the conditions on the eigenvalues of hM
+such that Aut(HM , hM , S) = {±hkM | k ∈ Z}. Theorem 1.2 gives the
+complete answer. The conditions are involved and are given as prop-
+erties of a graph G(M). The graph and the conditions are formulated
+in the following definition.
+Definition 1.1. Let M ⊂ Z≥1 be a finite set of positive integers.
+   (a) A graph G(M) = (M, E(M)) is associated to it as follows. M
+itself is the set of vertices. The edges in E(M) are directed. The set
+E(m) is defined as follows. From a vertex m1 ∈ M to a vertex m2 ∈ M
+there is no edge if at least one of the following two conditions holds:
+      (i) m1 /m2 is not a power of a prime number.
+      (ii) An m3 ∈ M − {m1 , m2 } with m2 |m3 |m1 exists.
+If m1 /m2 is a power pk with k ∈ Z≥1 of a prime number p and if no
+m3 ∈ M − {m1 , m2 } with m2 |m3 |m1 exists, then there is a directed
+edge from m1 to m2 , which is additionally labelled with p. It is called
+a p-edge. Together such edges form the set E(M) of all edges.
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY 3
+
+   (b) For any prime number p the components of the graph
+(M, E(M) − {p-edges}) which is obtained by deleting all p-edges, are
+called the p-planes of the graph. A p-plane is called a highest p-plane
+if no p-edge ends at a vertex of the p-plane. A p-edge from m1 to m2
+is called a highest p-edge if no p-edge ends at m1 .
+  (c) A property (Tp ) for a prime number p and a property (S2 ) for
+the prime number 2:
+       (Tp ) : The graph G(M) has only one highest p-plane.           (1.4)
+       (S2 ) : The graph (M, E(M) − {highest 2-edges})
+               has only 1 or 2 components.                            (1.5)
+  (d) The least common multiple of the numbers in M is denoted
+lcm(M) ∈ Z≥1 . For any prime number p denote
+    l(m, p) := max(l ∈ Z≥0 | pl divides m) for any m ∈ Z≥1 ,
+    l(M, p) := max(l(m, p) | m ∈ M) = l(lcm(M), p).
+          Q
+Then m = p prime number pl(m,p) .
+  The conditions will be discussed after theorem 1.2 in the remarks
+1.3. Examples will be given in 1.4. The following theorem is the main
+result of this paper.
+Theorem 1.2. Let M ⊂ Z≥1 be a finite set of positive integers, and
+let (HM , hM , S) be a triple as above such that M is the set of orders of
+the eigenvalues of hM . Then
+                 Aut(HM , hM , S) = {±hkM | k ∈ Z}                    (1.6)
+holds if and only if the graph G(M) satisfies one of the following two
+properties.
+       (I) G(M) is connected. It satisfies (S2 ). It satisfies (Tp ) for any
+        prime number p ≥ 3.
+       (II) G(M) has two components M1 and M2 . The graphs G(M1 )
+        and G(M2 ) are 2-planes of G(M) and satisfy (Tp ) for any prime
+        number p ≥ 3. Furthermore
+             gcd(lcm(M1 ), lcm(M2 )) ∈ {1; 2},                        (1.7)
+                             l(M1 , 2) > l(M2 , 2) ∈ {0; 1}.          (1.8)
+  The theorem will be proved in the sections 4, 5 and 6.
+Remarks 1.3. Let M and G(M) be as in definition 1.1.
+ (i) For any l ∈ Z≥1 and any prime number p, the set {m ∈
+M | l(m, p) = l} consists of finitely many p-planes.
+4                                           CLAUS HERTLING
+
+   (ii) From G(M) and a prime number p, one obtains a smaller graph
+G(M)(p) as follows. Its vertices are the p-planes of G(M). There is a
+directed edge from a p-plane E1 to a p-plane E2 if E(M) contains a
+p-edge from a vertex in E1 to a vertex in E2 .
+   (iii) The condition (Tp ) is equivalent to the condition that there is a
+vertex in G(M)(p) from which one can reach all other vertices in G(M)(p)
+if one follows some directed edges. Especially, (Tp ) implies that G(M)
+is connected.
+   (iv) Any highest 2-plane is a component of the graph (M, E(M) −
+{highest 2-edges}). Therefore, if (S2 ) holds and G(M) is connected,
+also (T2 ) holds. If (S2 ) holds and G(M) is not connected, then G(M)
+has 2 components and each of them is a 2-plane (and thus there are no
+2-edges).
+
+Examples 1.4. (i) The graph G(M) for M := {12, 6, 4, 3, 2} has the
+
+    2-edges: (12, 6), (6, 3), (4, 2), 2-planes: {12, 4}, {6, 2}, {3},
+    3-edges: (12, 4), (6, 2),         3-planes: {12, 6, 3}, {4, 2}.
+
+For all prime numbers p ≥ 5, M itself is the only p-plane, and there
+are no p-edges. Case (I) of theorem 1.2 holds. The highest 2-edges are
+(12, 6), (12, 3), (4, 2), and all 3-edges are highest 3-edges. The graphs
+G(M)(2) and G(M)(3) are just directed chains with 3 respectively 2
+vertices.
+
+                    M in (i)                                  M in (ii)
+                                12 ❅
+                               ⑦⑦        ❅❅
+                             ⑦⑦            ❅❅
+                            ⑦                ❅
+                                          3 ❅❅
+                        ⑦⑦ 2
+                           ⑦
+                                               
+                       6❅                          4   26 ❆        37            58
+                         ❅❅                                  ❆❆              ⑥
+             2 ✁✁
+                   ✁
+                           ❅❅                 ⑦⑦               ❆❆          ⑥⑥
+                                            ⑦⑦                   ❆❆ 3 ⑥⑥⑥
+              ✁✁             ❅
+                          3 ❅❅
+                                           ⑦                  2    ❆  ~⑥⑥ 5
+                                        ⑦ 2
+                                          ⑦
+            ✁✁                         ⑦
+        3                           2                               1
+
+ (ii) Case (I) of theorem 1.2 holds also for the graph G(M) of the set
+M = {26 , 37 , 58, 1}. The graph has the
+
+                   2-edge: (26 , 1), 2-planes: {26 }, {37, 58 , 1},
+                   3-edge: (37 , 1), 3-planes: {37 }, {26, 58 , 1},
+                   5-edge: (58 , 1), 5-planes: {58 }, {26, 37 , 1}.
+
+  For all prime numbers p ≥ 7 M itself is the only p-plane, and there
+are no p-edges. For any p ∈ {2, 3, 5}, the p-edge is a highest p-edge.
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY 5
+
+ (iii) Case (II) of theorem 1.2 holds for the graph G(M) of the set
+M = {45, 15, 14, 5, 3, 2} with M1 = {14, 2} and M2 = {45, 15, 5, 3}.
+               M in (iii)                                  M in (iv)
+     14         45 ❇                                                        24
+                      ❇❇
+                        ❇❇3
+           7              ❇❇
+                           ❇!
+                                                           5
+      2                          15 ❅              20          /4                       2
+                            ⑤       ❅❅
+                       5 ⑤⑤⑤          ❅❅3
+                        ⑤               ❅❅                     2
+                       ⑤                  ❅                                   
+                     ~⑤
+                     ⑤                                                  3
+                 3                             5   2               2o           6
+                                                                            2
+                                                                                   
+                                                       5                        3
+  (iv) The graph G(M) of the set M = {24, 20, 6, 5, 4, 3, 2} is connected
+and satisfies (T3 ) and (T5 ), but not (T2 ) and thus not (S2 ). It has the
+                2-planes: {24}, {20, 4}, {6, 2}, {5}, {3}
+                3-planes: {24, 6, 3}, {20, 5, 4, 2},
+                5-planes: {20, 5}, {24, 6, 4, 3, 2}.
+The 2-planes {24} and {20, 4} are both highest 2-planes. Theorem 1.2
+says Aut(HM , hM , S) % {±hkM | k ∈ Z}.
+  (v) The graph G(M) of the set M = {26 , 37 , 58 } has 3 components.
+Theorem 1.2 says Aut(HM , hM , S) % {±hkM | k ∈ Z}.
+   (vi) Lemma 8.2 in [He11] gives the following sufficient condition for
+Aut(HM , hM , S) = {±hkM | k ∈ Z}. It is a special case of case (I) in
+theorem 1.2. M contains a largest number m1 such that G(M) is a
+directed graph with root m1 . This implies (Tp ) for any p. Additionally,
+a chain of 2-edges exists which connects all 2-planes. This implies (S2 ).
+The more special case where M is a 2-plane and a directed graph with
+root m1 , was considered and applied in the proof of [He98, proposition
+6.3].
+   The special case [He11, lemma 8.2] of theorem 1.2 was applied in
+[He98], [He11], [GH16] and [GH17] in order to study automorphism
+groups of Milnor lattices of isolated hypersurface singularities. Though
+often not the full Milnor lattice is a triple (HM , hM , S) as above, but
+it contains sublattices which are such triples. In this form, [He11,
+lemma 8.2] applies also to some singularities whose monodromy is not
+semisimple (the Tpqr in [GH16]). But we expect that for other singu-
+larities the more general conditions in theorem 1.2 will be needed, and
+6                           CLAUS HERTLING
+
+we hope that they will be satisfied. Conjecture 1.4 in [HZ18] makes
+our expectations for quasihomogeneous singularities precise.
+
+
+   The paper is organized as follows. Section 2 studies the resultant
+of unitary polynomials f and g with coefficients in Z[x] and its rela-
+tion to the sublattices (f, g) ∩ Z[x]≤k of the lattices Z[x]≤k := {a ∈
+Z[x] | deg a ≤ k} for k ∈ Z≥0 . Lemma 2.3 gives fundamental proper-
+ties, the lemmata 2.4 and 2.5 give statements which will be applied in
+the proof of theorem 1.2. Section 3 recalls in theorem 3.1 basic prop-
+erties of the cyclotomic polynomials Φm , including the values Φm (1)
+and Apostol’s formulas for the resultant of two cyclotomic polynomials
+[Ap70]. Theorem 3.4 gives a tie between different cyclotomic polyno-
+mials which is crucial for the proof of the sufficiency of the conditions
+in theorem 1.2. It was stated before as lemma 6.5 in [He98]. Section 4
+proves the necessity of the conditions in theorem 1.2 in the case when
+G(M) is connected. Section 5 proves the sufficiency of the conditions
+in this case. Section 6 proves theorem 1.2 in the case when G(M) is
+not connected.
+
+Notations 1.5. For any polynomial f ∈ C[x] − {0}, the coefficients
+are denoted f0 , ..., fdeg f ∈ C. If f = 0, then f0 := 0 and deg f := −∞.
+  The empty product has value 1. The empty sum has value 0.
+  λ will always denote a unit root in S 1 ⊂ C, and ord(λ) will be its
+order, i.e. the minimal k ∈ Z≥1 with λk = 1.
+  e(z) for z ∈ C will denote e2πiz ∈ C, so for example e(r) for r ∈ Q is
+a unit root.
+  For m ∈ Z≥1 denote Z/mZ =: Zm , and for a ∈ Z denote its class in
+Zm by [a]m .
+
+
+
+
+        2. Resultants of unitary polynomials in Z[x]
+The resultant of two polynomials is a very classical object. One refer-
+ence for the following definition is [vW71, §34].
+                                                      Pm       i
+Definition 2.1. The resultant
+                     Pn        of two polynomials f =  i=0 fi x ∈
+                               j
+C[x] − {0} and g =     j=0 gj x ∈ C[x] − {0} of degrees deg f =
+m, deg g = n with m + n ≥ 1 is R(f, g) := det A(f, g) ∈ C where
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY 7
+
+A(f, g) ∈ M((m + n) × (m + n), C) is the matrix
+                                                         
+                    f0 0 . . . 0 g0 0 . . . 0
+                            ..      .           ..     .
+                   f1 f0        . .. g1 g0         . .. 
+                   .        ..         ..       ..    .
+                   .. f         . 0     . g1       . .. 
+                         1                               
+                   . .      .         .   .     .        
+                   ..   . . . . f0 ..       . . . . g0 
+        A(f, g) = 
+                      .     .             .     .
+                                                          
+                                                                                 (2.1)
+                  fm . . . . f1 gn . . . . g1 
+                                                      .. 
+                   0 . . . . . . ...  0
+                                           .. ..
+                                               .    .   .
+                                                         
+                   . .                               .. 
+                   ..   . . . . . ... .. . . . .
+                                        .      .    . .
+                    0 . . . 0 fm 0 . . . 0 gn
+whose first n columns contain the coefficients of f and whose last m
+columns contain the coefficients of g. In other words, it is the matrix
+with
+   (f, xf, ..., xn−1 f, g, xg, ..., xm−1 g) = (1, x, ..., xm+n−1 ) · A(f, g). (2.2)
+In the case m + n = 0 one defines R(f, g) := 1.
+   The basic properties of the resultant are well known.
+Proposition 2.2. (a) Let f and g ∈ C[x] be as in definition 2.1. Let
+a1 , ..., am ∈ C and b1 , ..., bn ∈ C be the zeros of f and g, so
+                           Ym                     Yn
+                  f = f0 (x − ai ), g = g0 (x − bj ).
+                                    i=1                          j=1
+
+Then
+                                                              m Y
+                                                              Y n
+                         R(f, g)            =     f0n g0m ·       (ai − bj )      (2.3)
+                                                          i=1 j=1
+                                                        m·n
+                                            =     (−1) R(g, f ),                  (2.4)
+                   R(f, g) 6= 0            ⇐⇒     gcd(f, g)C[x] = 1.              (2.5)
+   (b) If f, g, h ∈ C[x] − {0} then
+                             R(f, gh) = R(f, g) · R(f, h).                        (2.6)
+If f (1) , ..., f (r) , g (1) , ..., g (s) ∈ C[x] − {0} then
+                       r
+                       Y             s
+                                     Y            r Y
+                                                  Y s
+                              (i)          (j)
+                  R(         f ,           g )=               R(f (i) , g (j)).   (2.7)
+                       i=1           j=1          i=1 j=1
+
+   (2.3) is proved for example in [vW71, §35], (2.4), (2.5) and (2.6)
+follow from (2.3), and (2.7) follows from (2.6) and (2.4)
+8                                    CLAUS HERTLING
+
+  We are mainly interested in R(f, g) where f and g are unitary poly-
+nomials (i.e. fdeg f = 1, gdeg g = 1) in Z[x]. We denote for k ∈ Z≥−1
+                    C[x]≤k := {h ∈ C[x] |, deg h ≤ k},                                 (2.8)
+                    Z[x]≤k := C[x]≤k ∩ Z[x]
+(so that C[x]≤−1 = Z[x]≤−1 = {0}).
+Lemma 2.3. Let f, g ∈ Z[x] be unitary polynomials of degrees m =
+deg f, n = deg g. They generate an ideal (f, g) ⊂ Z[x] (here Z[x] is
+also considered as an ideal).
+   (a)
+           Z[x]≤n−1 · f + Z[x]≤m−1 · g = (f, g) ∩ Z[x]≤m+n−1 .                         (2.9)
+  (b) The Z-lattice in (2.9) has rank m + n if and only if R(f, g) 6= 0,
+and then
+                                 Z[x]≤m+n−1
+              |R(f, g)| = |                     | ∈ Z>0 .         (2.10)
+                            (f, g) ∩ Z[x]≤m+n−1
+  (c) Suppose that R(f, g)             6=    0.      Then polynomials
+ (0)   (1)    (m+n−1)
+h , h , ..., h          ∈ Z[x] with the properties in (2.11)–(2.14)
+exist:
+                                                 m+n−1
+                                                  M
+                         (f, g) ∩ Z[x]≤m+n−1 =         Z · h(i) , (2.11)
+                                                                      i=0
+                                                               (i)
+                                                       deg h         = i for any i,   (2.12)
+           (i)                        (i+1)     (i)
+          hi > 0 for any i,          hi+1 |hi for any i < m + n − 1,                  (2.13)
+                               (i)
+                              hi = 1 for all i ≥ min(deg f, deg g).                   (2.14)
+                       (0)     (1)            (m+n−1)
+    The coefficients h0 , h1 , ..., hm+n−1 are unique.
+                                               m+n−1
+                                                Y        (i)
+                             |R(f, g)| =                hi .                          (2.15)
+                                                 i=0
+
+    (d)
+                    |R(f, g)| = 1 ⇐⇒ (f, g) = Z[x].                                   (2.16)
+   Proof: In the case m = n = 0 f = g = 1 and all statements are
+trivial. So we restrict to the case m + n ≥ 1.
+   (a) The ideal is (f, g) = Z[x] · f + Z[x] · g. ⊂ is obvious.
+   ⊃: For any h ∈ (f, g) ∩ Z≤m+n−1 let a, b ∈ Z[x] be such that
+                                     h= a·f +b·g
+and such max(m + deg a, n + deg b) is minimal. We have to show
+max(m + deg a, n + deg b) < m + n. Suppose that max(m + deg a, n +
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY 9
+
+deg b) ≥ m + n for some h ∈ (f, g) ∩ Z[x]≤m+n−1 . As deg h ≤ m + n − 1
+and f and g are unitary, m + deg a = n + deg b and adeg a + bdeg b = 0.
+Therefore
+    h = (a − adeg a · xdeg a−n · g) · f + (b − bdeg b · xdeg b−m · f ) · g.
+Obviously deg(a − adeg a · xdeg a−n · g) < deg a and deg(b − bdeg b · xdeg b−m ·
+f ) < deg b. This is a contradiction to the minimality of max(m +
+deg a, n + deg b). Thus max(m + deg a, n + deg b) < m + n.
+  (b) This follows immediately from (2.9), (2.2) and R(f, g) =
+det A(f, g).
+   (c) R(f, g) 6= 0 implies gcdC[x] (f, g) = 1. Thus (f, g) ∩ Z % {0} and
+(f, g) ∩ Z[x]≤k is a Z-lattice of rank k + 1 for any k ∈ Z[x]≥0 . For
+i = 0, 1, ..., m + n − 1, let h(i) be an element of (f, g) ∩ Z[x]≤i − Z[x]≤i−1
+                                                     (i)
+(respectively (f, g) ∩ Z if i = 0) such that hi ∈ Z is positive and
+minimal.
+   We show inductively for i = 0, 1, ..., m + n − 1, that h(0) , ..., h(i) is a
+Z-basis of (f, g) ∩ Z[x]≤i . The case i = 0 is clear. Suppose it is true
+for some i < m + n − 1. Let a ∈ (f, g) ∩ Z[x]≤i+1 . We have to show
+a ∈ (f, g) ∩ Z[x]≤i ⊕ Z · h(i+1) . The case deg a ≤ i is trivial, so suppose
+                                        (i+1)         (i+1)
+deg a = i + 1. The minimality of hi+1 shows hi+1 |ai+1 . Thus
+                           ai+1
+                     a − (i+1) · h(i+1) ∈ (f, g) ∩ Z[x]≤i .
+                          hi+1
+This finishes the inductive proof. The case i = m + n − 1 is (2.11).
+               (i)
+   (2.12) and hi > 0 hold by definition of h(i) . Observe deg(x · h(i) ) =
+                                     (i+1)        (i+1) (i)
+i + 1. This and the minimality of hi+1 show hi+1 |hi . (2.14) holds
+because of f, g ∈ (f, g) and because they are unitary. The equations
+       i
+       Y      (j)          Z[x]≤i
+             hj = |                   |         for i = 0, ..., m + n − 1     (2.17)
+       j=0
+                      (f, g) ∩ Z[x]≤i
+
+hold because h(0) , ..., h(i) is a Z-basis of (f, g) ∩ Z[x]≤i and because the
+matrix which expresses them as linear combinations of x0 , x1 , ..., xi , is
+                                                          (0)  (1)   (m+n−1)
+triangular. Together they show the uniqueness of h0 , h1 , ..., hm+n−1 .
+The case i = m + n − 1 and (2.10) give (2.15).
+  (d) By (2.15) and (2.13),
+                                          (0)
+              |R(f, g)| = 1 ⇐⇒ h0 = 1 ⇐⇒ (f, g) = Z[x]
+                                                                                  
+10                                CLAUS HERTLING
+
+   Lemma 2.4, lemma 2.5 and lemma 3.2 will be used in section 4 in
+order to show that the condition (S2 ) is necessary in case (I) in theorem
+1.2. So, there only the case p = 2 will be used. Though lemma 2.4 is
+fairly interesting in its own right.
+Lemma 2.4. Let f, g ∈ Z[x] be unitary polynomials of degrees m =
+deg f , n = deg g. Suppose m ≥ n. Let p be a prime number. Consider
+the following four conditions.
+       (1) |R(f, g)| = pn .
+       (2) (f, g) = (p, g).
+       (3) p ∈ (f, g).
+       (4) f ∈ (p, g).
+Then
+              (2) ⇐⇒ (3)&(4) ⇐⇒ (1)&(3) ⇐⇒ (1)&(4).                          (2.18)
+  Proof: In the case m = n = 0 f = g = 1 and (1)–(4) hold trivially.
+So we restrict to the case m + n ≥ 1.
+  First we show
+             Z[x]≤n−1 · p ⊕ Z[x]≤m−1 · g = (p, g) ∩ Z[x]≤m+n−1 .             (2.19)
+⊂ is trivial. The proof of ⊃ is similar to the one of ⊃ in (2.9): For any
+h ∈ (p, g) ∩ Z[x]≤m+n−1 let a, b ∈ Z[x] be such that
+                                   h = a·p+b·g
+and such that deg a is minimal. We will show deg a ≤ n − 1. Suppose
+deg a ≥ n. Then
+       h = (a − adeg a · xdeg a−n · g) · p + (b + adeg a · p · xdeg a−n ) · g,
+and deg(a − adeg a · xdeg a−n · g) < deg a, a contradiction. Thus deg a ≤
+n − 1. But now deg h ≤ m + n − 1 and deg g = n imply immediately
+deg b ≤ m − 1. This shows (2.19).
+  (2.19) implies
+                                 Z[x]≤m+n−1
+                        |                       | = pn .                     (2.20)
+                            (p, g) ∩ Z[x]≤m+n−1
+   Now the equivalences in (2.18) will be proved. (2) ⇐⇒ (3)&(4) is
+trivial.
+   If (1) holds, then by (2.10) and (2.20)
+                  Z[x]≤m+n−1                     Z[x]≤m+n−1
+         |                       | = pn = |                     |.           (2.21)
+             (f, g) ∩ Z[x]≤m+n−1            (p, g) ∩ Z[x]≤m+n−1
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY11
+
+Therefore, if (1) holds and if one of the two sets (f, g) ∩ Z[x]≤m+n−1
+and (p, g) ∩ Z[x]≤m+n−1 is a subset of the other, they are equal. This
+shows (1)&(3) ⇐⇒ (1)&(4) ⇒ (2).
+  Finally, if (2) holds, then (2.10) and (2.20) imply (1).          
+ Lemma 2.5 will be used in the case p = 2 in section 4 for the treat-
+ment of the condition (S2 ).
+Lemma                2.5. Let p be a prime number,                                   and let
+f (1) , ..., f (a) , ..., f (a+b) , g (1) , ..., g (a) , ..., g (a+c) ∈ Z[x] (with a ≥ 1, b ≥
+0, c ≥ 0) be unitary polynomials. For i ∈ {1, ..., a} define polynomials
+h(i) by
+                                    (i)
+                           (i)          f         if deg f (i) < deg g (i) ,
+                        h :=              (i)
+                                        g         if deg f (i) ≥ deg g (i) .
+Suppose
+  |R(f (i) , g (j) )| = 1                    for any i 6= j and for i = j ≥ a + 1, (2.22)
+          (i)    (i)                   (i)
+       (f , g ) = (p, h )                          for i ∈ {1, ..., a}.                                (2.23)
+Then
+                            a+b
+                            Y                a+c
+                                             Y                  a
+                                                                Y
+                                     (i)            (j)
+                        (         f ,              g ) = (p,          h(i) ).                          (2.24)
+                            i=1              j=1                i=1
+
+  Proof: First we consider the special case b = c = 0 and h(i) = g (i) .
+Define                   a                a
+                        Y                Y
+                             (i)
+                   f :=    f ,      g :=     g (j).
+                                           i=1                    j=1
+                               (i)                 (i)
+Because of (2.23), f and g                                satisfy all conditions in lemma 2.4,
+especially condition (1):
+                                                                      (i)
+                                     |R(f (i) , g (i) )| = pdeg g .
+This and (2.22) and (2.7) imply
+                                       |R(f, g)| = pdeg g ,
+which is condition (1) in lemma 2.4 for f and g. Because f (i) and g (i)
+satisfy all conditions in lemma 2.4, and because of (2.19), there exist
+polynomials q (i) ∈ Z[x]≤m−1 and r (i) ∈ Z[x]≤deg g(i) −1 with
+                                     f (i) = q (i) · g (i) + p · r (i) .
+Therefore
+                       a                                           a
+                                                                                    !
+                       Y                                           Y
+                f =          (q (i) · g (i) + p · r (i) ) =                 q (i)       · g + p · re
+                       i=1                                         i=1
+12                                         CLAUS HERTLING
+
+for some polynomial re ∈ Z[x]≤deg g−1 . This is condition (4) in lemma
+2.4 for f and g. Therefore f and g satisfy all conditions in lemma 2.4.
+Condition (2) is (2.24) in the special case.
+   Now we consider the general case. We can suppose that the polyno-
+mials are numbered such that
+                              g (i) = h(i) for 1 ≤ i ≤ d ≤ a,
+                              f (i) = h(i) for d + 1 ≤ i ≤ a.
+Define
+                        d
+                        Y                               a
+                                                        Y                                b
+                                                                                         Y
+         (1)                    (i)        (2)                  (i)         (3)
+       a         :=           f ,      a         :=            f ,      a         :=             f (i) ,
+                        i=1                            i=d+1                            i=a+1
+                        d
+                        Y                              a
+                                                       Y                                c
+                                                                                        Y
+         (1)                   (i)      (2)                    (i)       (3)
+         b       :=           g ,      b         :=            g ,      b      :=               g (i) ,
+                        i=1                            i=d+1                            i=a+1
+                        Ya
+             h :=             h(i) ,          thus        h = b(1) · a(2) .
+                        i=1
+
+(2.22), (2.7) and (2.16) tell
+                   (a(3) , b(3) ) = Z[x]               and      (b(1) , a(2) ) = Z[x].
+The special case above tells
+               (a(1) , b(1) ) = (p, b(1) )             and      (a(2) , b(2) ) = (p, a(2) ).
+The product of the three ideals (a(i) , b(i) ) for i = 1, 2, 3 is
+                           (a(1) , b(1) ) · (a(2) , b(2) ) · (a(3) , b(3) )
+                      = (a(1) , b(1) ) · (a(2) , b(2) )
+                      = (p, b(1) ) · (p, a(2) ) = (p2 , p · b(1) , p · a(2) , h)
+                      = (p, h)              ( this used (b(1) , a(2) ) = Z[x]).
+The left hand side contains the ideal (a(1) a(2) a(3) , b(1) b(2) b(3) ), thus
+                          (a(1) a(2) a(3) , b(1) b(2) b(3) ) ⊂ (p, h).                                     (2.25)
+The special case above also tells
+                                                 (1)                                              (2)
+               |R(a(1) , b(1) )| = pdeg b ,                  |R(a(2) , b(2) )| = pdeg a .
+Together with (2.22) and (2.7) this implies
+                                                                (1)               (2)
+         |R(a(1) a(2) a(3) , b(1) b(2) b(3) )| = pdeg b               · pdeg a          = pdeg h .         (2.26)
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY13
+
+(2.19) with g = h, n = deg g = deg h and m such that
+                                     3
+                                     X
+                        m+n=               (deg a(i) + deg b(i) )
+                                     i=1
+
+shows
+                             Z[x]≤m+n−1
+                    |                       | = pdeg h .                        (2.27)
+                        (p, h) ∩ Z[x]≤m+n−1
+Comparison with (2.26) and (2.10) shows
+           Z[x]≤m+n−1                       Z[x]≤m+n−1
+  |                       | = | (1) (2) (3) (1) (2) (3)      |(2.28)
+      (p, h) ∩ Z[x]≤m+n−1      (a a a , b b b ) ∩ Z[x]≤m+n−1
+Together with (2.25) this gives
+                        (p, h) = (a(1) a(2) a(3) , b(1) b(2) b(3) ),
+which is (2.24).                                                                    
+
+          3. Some tie between cyclotomic polynomials
+Recall from the notations 1.5 that λ denotes always a unit root in
+S 1 ⊂ C and that its order is ord(λ) ∈ Z≥1 .
+   For m ∈ Z≥1 , the cyclotomic polynomial Φm is the polynomial
+                                  Y
+                    Φm (x) :=          (x − λ),                 (3.1)
+                                      λ: ord λ=m
+
+whose zeros are the m-th primitive unit roots. It is a unitary and
+irreducible polynomial in Z[x] of degree deg Φm = ϕ(m) ∈ Z≥1 , where
+ϕ : Z≥1 → Z≥1 is the Euler phi-function (see e.g. [Wa82, Ch 1,2]).
+Except for the irreducibility, this follows easily inductively from the
+formula
+                                    Y
+                         xm − 1 =       Φk .                       (3.2)
+                                              k|m
+
+Using this formula, one can compute the Φk inductively. For example
+for p a prime number and k, m ∈ Z≥1 with p 6 | m
+                                            k−1                        Φm (xp )
+  Φpk+1 m (x) = Φpk m (xp ) = Φpm (xp             ) and Φpm (x) =               . (3.3)
+                                                                       Φm (x)
+Recall (see e.g. [Wa82, Ch 1,2]) that Z[e( m1 )] is the ring of the algebraic
+integers within Q[e( m1 )] and that
+                          1                k
+                   Z[e(     )] ∩ S 1 = {±e( ) | k ∈ Z}.                          (3.4)
+                          m                m
+14                           CLAUS HERTLING
+
+We will also use the norm
+                     1                        1             Y
+      Normm : Z[e( )] → Z,             g(e(     )) 7→                  g(λ).        (3.5)
+                    m                         m
+                                                         λ: ord(λ)=m
+
+An element of Z[e( m1 )] has norm in {±1} if and only if it is a unit in
+Z[e( m1 )].
+  Part (c) of the following theorem is the main result of [Ap70]. It
+gives the resultants of the cyclotomic polynomials. The proof here is
+much shorter than that in [Ap70].
+Theorem 3.1. (a) Φm (1) = 1 if m ≥ 2 and m is not a power of a
+prime number. Φpk (1) = p if p is a prime number and k ∈ Z≥1 .
+  (b) 1 − λ is a unit in Z[λ] if and only if ord(λ) is not a power of a
+prime number and not equal to 1.
+  (c) [Ap70] For m, n ∈ Z≥1 ,
+        R(Φm , Φn ) = 0      if m = n.                                              (3.6)
+                                      m     n
+        R(Φm , Φn ) = 1    if neither   nor
+                                      n     m
+                        is a power of a prime number.                               (3.7)
+      R(Φpk n , Φn ) = R(Φn , Φpk n ) = pϕ(n) if p is a prime number
+                         and k ∈ Z≥1 and (p, k, n) 6= (2, 1, 1).    (3.8)
+          R(1, 2) = −R(2, 1) = 2.                                   (3.9)
+     Proof: (a) If p is a prime number and k ∈ Z≥1 then
+                                 k−1               k−1                k−1
+             Φpk (x) = x(p−1)p         + x(p−2)p         + ... + xp         + 1,   (3.10)
+          so Φpk (1) = p.                                                          (3.11)
+If one divides both sides of (3.2) by Φ1 = (x − 1) and then puts x = 1,
+then one obtains
+                                 Y
+                        m=            Φk (1).                    (3.12)
+                              k: k|m,k6=1
+
+This and (3.11) and induction show Φm (1) = 1 for any m ∈ Z≥2 which
+is not a power of a prime number.
+     (b) Let λ be a unit root with order ord(λ) = m.
+                                  Y
+              Normm (1 − λ) =           (1 − µ) = Φm (1).                          (3.13)
+                               µ: ord(µ)=m
+
+This and part (a) show that 1 − λ is a unit in Z[λ] if and only if m is
+not a power of a prime number and not equal to 1.
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY15
+
+  (c) (2.3) for any m, n ∈ Z≥1 gives
+                            Y        Y
+         R(Φm , Φn ) =                               (λ − µ)
+                           λ: ord(λ)=m µ: ord(µ)=n
+                                Y         Y                           
+                       =                              λ · (1 − λ−1 · µ) .   (3.14)
+                           λ: ord(λ)=m µ: ord(µ)=n
+
+(3.6) and (3.9) follow immediately. For m and n as in (3.7), λ−1 µ is a
+unit root whose order is not a power of a prime number. Then by (b)
+all factors in the product above are units in Z[λ, µ], so the product is
+                                                              −1
+a unit in Z, so it is in {±1}. As (1 − λ−1 · µ) · (1 − λ · µ) > 0, the
+product is positive, thus it is +1. This shows (3.7).
+   For m = pk n with p, k, n as in (3.8), write λ−1 = e( pkan ) and µ = e( nb )
+with a ∈ {1, ..., pk n}, b ∈ {1, ..., n} with gcd(a, pk n) = 1, gcd(b, n) = 1,
+so that
+                                  a       b      a + pk b
+                     λ−1 µ = e( k + ) = e( k              ).
+                                 p n n             p n
+Write n = pl · c with gcd(p, c) = 1, l ∈ Z≥0 . As gcd(a + pk b, p) =
+gcd(a, p) = 1, the order of λ−1 µ is pk+l · c/ gcd(a + pk b, c). It is a power
+of a prime number (namely pk+l ) if and only if [a + pk b]c = 0. How
+often does this hold?
+   If a runs through {e  a | 1 ≤ a ≤ pk n, gcd(ea, pk n) = 1}, then [a]c runs
+with multiplicity ϕ(pk n)/ϕ(c) through all units in Zc . If b runs through
+{eb | 1 ≤ b ≤ n, gcd(b, n) = 1}, then [b]c and [pk b]c run with multiplicity
+ϕ(n)/ϕ(c) through all units in Zc . Thus the sum [a]c +[pk b]c = [a+pk b]c
+vanishes in
+                   ϕ(pk n) ϕ(n)
+                             ·       · ϕ(c) = ϕ(pk+l ) · ϕ(n)
+                     ϕ(c)      ϕ(c)
+cases. Therefore the product in (3.14) contains ϕ(pk+l ) · ϕ(n) factors
+(1−λ−1µ) with ord(λ−1 µ) a power of a prime number, and this power is
+pk+l . Together with (3.13) for pk+l instead of m and with Φpk+l (1) = p
+(part (a)) this shows that these factors give pϕ(n) . The other factors
+together give ±1. The same argument as above with the complex
+conjugate unit roots shows R(Φpk n , Φn ) > 0 if (p, k, n) 6= (2, 1, 1). This
+proves (3.8).                                                               
+
+ Lemma 3.2 will be used in the case p = 2 in section 4 for the treat-
+ment of the condition (S2 ).
+Lemma 3.2. Let p be a prime number, let m ∈ Z≥1 with p 6 | m, and
+let k, l1 , ..., lr ∈ Z≥0 with k > l1 > ... > lr for some r ∈ Z≥1 . Define
+                 f := Φpk m ,   g := Φpl1 m · ... · Φplr m .
+16                                 CLAUS HERTLING
+
+Then f and g satisfy all properties (1)–(4) in lemma 2.4, especially
+(f, g) = (p, g).
+  Proof: Because of lemma 2.4, it will be sufficient to show deg f ≥
+deg g and the properties (1) and (3) in lemma 2.4.
+  deg f ≥ deg g:
+         deg f = ϕ(pk m) = ϕ(pk ) · ϕ(m) = (p − 1)pk−1 · ϕ(m),
+         deg g ≤ deg(Φpk−1 m · Φpk−2 m · ... · Φp0 m )
+                    = ((p − 1)(pk−2 + pk−3 + ... + 1) + 1) · ϕ(m)
+                    = pk−1 · ϕ(m) ≤ deg f.
+  Property (1), |R(f, g)| = pdeg g : This uses (3.8) and possibly (3.9) (if
+p = 2 and m = 1).
+                   r
+                   Y                        r
+                                            Y     l
+       |R(f, g)| =    |R(Φpk m , Φpli m | =   pϕ(p i m) = pdeg g .
+                        i=1                            i=1
+
+     Property (3), p ∈ (f, g): f divides
+           Y             k
+                       xp m − 1            k−1         k−1
+      e
+      f :=    Φpk a = pk−1 m      = x(p−1)p m + x(p−2)p m + ... + 1,
+                      x       −1
+           a|m
+
+and g divides                       Y                  k−1 m
+                          ge :=              Φb = xp           − 1,
+                                  b|pk−1 m
+
+thus (f, g) ⊃ (fe, e
+                   g ). Observe
+                                  fe ≡ p mod (e
+                                              g ),
+       g ) = (fe, e
+so (p, e          g ) ⊂ (f, g). This shows (3).                          
+
+     Lemma 3.3 will be used in the proof of theorem 3.4.
+Lemma 3.3. (a) Let p be a prime number and k, m ∈ Z≥1 . Then
+                               1
+                      Φpk m (e( )) = p · unit.                (3.15)
+                               m
+Here and in the proof unit means an invertible element in Z[λ] for a
+suitable unit root λ.
+  (b) Let λ be a unit root and m = ord(λ) its order. The set
+{Normm (1 − λk ) | k ∈ Z} is the union of the set {0}, the set
+             ϕ(m)
+          {p ϕ(pl ) | l ≥ 1 and p a prime number such that pl |m},
+and, if and only if m is not a power of a prime number, the set {1}.
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY17
+
+     Proof: (a) If pi are different prime numbers and ki ≥ 1, then
+                                                  k1 −1       k −1
+                                                          ...pl l
+                   Φpk1 ...pkl (x) = Φp1 ...pl (xp1                  ).          (3.16)
+                      1    l
+
+Hence (3.15) can be reduced to the statement
+                                     1
+                    Φp1 ...pl (e(          )) = p1 · unit.         (3.17)
+                                  p2 ...pl
+If p, q are prime numbers and if they and m ∈ Z≥1 are such that p 6= q
+and p and q do not divide m, then
+          1        Y              1              ϕ(pm)     Y         −1
+Φpm (e(     )) =           (e(        −λ) = e(          )·   (1−λ·e(    ))
+         qm                     qm                 qm                qm
+                  ord(λ)=pm                                         ord(λ)=pm
+                                        −1
+is a unit, because the order ord(λ · e( qm )) is not a power of a prime
+                      q
+number. Using Φpm (x ) = Φpqm (x)Φpm (x), we get
+                          1               1
+                            )) = Φpm (e( )) · unit.
+                     Φpqm (e(
+                         qm              m
+Thus (3.17) can be reduced to the trivial case Φp (1) = p.
+  (b) If ord(λk ) is not a power of a prime number, then Normm (1 −
+λ ) = 1 because Φord(λk ) (1) = 1. If ord(λk ) = pl then
+ k
+
+                                                      ϕ(m)                ϕ(m)
+                   Normm (1 − λk ) = (Φpl (1)) ϕ(pl ) = p ϕ(pl ) .
+                                                                                     
+
+   Theorem 3.4 gives a tie between different cyclotomic polynomials.
+It will be crucial for the proof in section 5 of the sufficiency of the
+conditions in case (I) in theorem 1.2. It was stated before as lemma
+6.5 in [He98].
+Theorem 3.4. Let p be a prime number, k, m ∈ Z≥1 , c(x) ∈ Z[x] such
+that c(e( pk1m )) = 1 and |c(e( m1 ))| = 1.
+         (a) If p ≥ 3 then c(e( m1 )) = 1.
+         (b) If p = 2 then c(e( m1 )) = ±1.
+         (c) If p = 2 and c(e( pl1m )) = 1 for some l 6= k then c(e( m1 )) = 1.
+  Proof: (a) Let p, k, m, c(x) be as in the theorem, with p ≥ 3. There
+exists a polynomial r(x) ∈ Z[x] such that 1 − c(x) = Φpk m (x) · r(x).
+Then
+                 1                            1                  1
+  Normm (1 − c(e( ))) = Normm (Φpk m (e( ))) · Normm (r(e( )))
+                 m                            m                 m
+                                                       1
+                        = (±1) · pϕ(m) · Normm (r(e( ))).
+                                                      m
+18                           CLAUS HERTLING
+
+The second equality uses lemma 3.3 (a). From (3.4) and |c(e( m1 ))| = 1
+we obtain
+                         1          l
+                    c(e( )) ∈ {±e( ) | l ∈ Z}.
+                        m          m
+  Case 1, m is odd: Then Z[e( m1 )] = Z[e( 2m  1
+                                                 )], Normm = Norm2m ,
+       l                   l
+{±e( m ) | l ∈ Z} = {e( 2m ) | l ∈ Z}. Because of lemma 3.3 (b) and
+                                                            l
+ϕ(pl ) > 1 for l ≥ 1, the only number in {Normm (1 − e( 2m    )) | l ∈ Z},
+which is divisible by pϕ(2m) = pϕ(m) , is 0. Thus Normm (1−c(e( m1 ))) = 0
+and c(e( m1 )) = 1.
+   Case 2, m is even: Then {±e( ml ) | l ∈ Z} = {e( ml ) | l ∈ Z}.
+Because of lemma 3.3 (b) and ϕ(pl ) > 1 for l ≥ 1, the only number
+in {Normm (1 − e( ml )) | l ∈ Z}, which is divisible by pϕ(m) , is 0. Thus
+Normm (1 − c(e( m1 ))) = 0 and c(e( m1 )) = 1.
+   This proves part (a).
+   (b) Let p, k, m, c(x) be as in the theorem, with p = 2. The proof pro-
+ceeds as the proof of part (a). Only the statement ϕ(pl ) > 1 becomes
+                                        l
+wrong if l = 1. Then Normm (1 − e( 2m     )) = 2ϕ(m) in case 1 respectively
+Normm (1 − e( ml )) = 2ϕ(m) in case 2 is possible, but only in the case
+    l
+e( 2m ) = −1 in case 1 respectively e( ml ) = −1 in case 2, as the proof of
+lemma 3.3 (b) shows.
+   (c) Let p, k, m, c(x) be as in the theorem, with p = 2 and c(e( pl1m )) =
+1 for some l 6= k. There exists a polynomial r(x) ∈ Z[x] such that
+                  1 − c(x) = Φpk m (x) · Φpl m (x) · r(x).
+Then
+                         1
+       Normm (1 − c(e(     )))
+                        m
+                         1                      1                   1
+   = Normm (Φpk m (e( ))) · Normm (Φpl m (e( ))) · Normm (r(e( )))
+                        m                      m                    m
+                                                1
+   = (±1) · pϕ(m) · (±1) · pϕ(m) · Normm (r(e( ))).
+                                               m
+The last equality uses lemma 3.3 (a). Now one has again to go through
+the two cases and apply lemma 3.3 (b). As 2ϕ(m) is bigger than
+ϕ(m)/ϕ(pl ) in any case, Normm (1 − c(e( m1 ))) = 0 and c(e( m1 )) = 1. 
+
+ 4. Necessity of the conditions in the main result in the
+                      connected case
+Let (HM , hM , S) be a triple as in the introduction and let M be the set
+of orders of the eigenvalues of hM . The main point in this section is the
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY19
+
+proof that the conditions in case (I) in theorem 1.2 are necessary for
+Aut(HM , hM , S) = {±hkM | k ∈ Z} if G(M) is connected. But before,
+the next lemma shows that the precise form of the bilinear
+                                                     Q      form S in
+the triple (HM , hM , S) is unimportant. Recall
+                                           Q    that   m∈M m is the
+                                                            Φ
+characteristic polynomial of hM and that ( m∈M Φm ) denotes its ideal
+in Z[x].
+Lemma 4.1.
+         End(HM , hM ) = {c(hM ) | c(x) ∈ Z[x]},                (4.1)
+       Aut(HM , hM , S) = {c(hM ) | c(x) ∈ Z[x] with |c(λ)| = 1 (4.2)
+                                for any eigenvalue λ of hM },
+Thus
+              Aut(HM , hM , S) = {±hkM | k ∈ Z}
+       ⇐⇒     {c(x) ∈ Z[x] | |c(λ)| = 1 for any eigenvalue λ of M}
+                                    Y
+              = {±xk | k ∈ Z} + (        Φm ).                     (4.3)
+                                   m∈M
+
+   Proof: Due to (1.1), for any B ∈ End(HM , hM ) a unique polynomial
+          Pn−1 i                             Pn−1 i
+b(x) =      i=0 bi x ∈ Z[x] with B(e1 ) =     i=0 bi hM (e1 ) exists. The
+commutativity hM ◦ B = B ◦ hM implies B = b(hM ). This proves (4.1).
+   Any eigenspace Hλ of hM is 1-dimensional by hypothesis. Two
+eigenspaces Hλ and Hµ are orthogonal with respect to S if µ 6= λ,
+because S is hM -invariant. By hypothesis, the restriction of S :
+Hλ × Hλ → C is nondegenerate if λ ∈   / {±1}.
+   Now consider an automorphism b(hM ) ∈ Aut(HM , hM , S) for some
+b(x) ∈ Z[x]. The space Hλ is also an eigenspace of b(hM ), and it
+has eigenvalue b(λ) on Hλ . As b(hM ) is an automorphism of HM , its
+eigenvalue on H1 if H1 6= {0} and itsLeigenvalue on H−1 if H−1 6= {0}
+must be in {±1}. It respects S on λ6=±1 Hλ if and only if |b(λ)| = 1
+for any eigenvalue λ 6= ±1. Therefore |b(λ)| = 1 for any eigenvalue.
+   Vice versa, suppose that b(hM ) ∈ End(HM , hM ) for some b(x) ∈ Z[x]
+with |b(λ)| = 1 for any eigenvalue λ of hM . Then b(hM ) respects S, and
+det b(hM ) ∈ {±1}, and thus b(hM ) ∈ Aut(HM , hM , S). This completes
+the proof of (4.2).
+   (4.3) is an immediate consequence of (4.2)                          
+  Suppose now that G(M) is connected. We will show % in (4.3) if
+(Tp ) does not hold for some prime number p ≥ 3 (1st case) or if (S2 )
+does not hold (2nd case).
+  1st case, (Tp ) does not hold for some prime number p ≥ 3: Let
+E1 , ..., Er with r ≥ 2 be the highest p-planes. Let F1 ⊂ M be the union
+20                            CLAUS HERTLING
+
+of all p-planes which can be reached within the graph G(M)(p) (whose
+vertices are all the p-planes in G(M), see remark 1.3(ii)) by starting
+at E1 and following some directed edges. Let F2 be the union of all
+p-planes which can be reached within the graph G(M)(p) by starting
+at one of the points E2 , ..., Er and following some directed edges. As
+E1 , ..., Er are all highest p-planes, F1 ∪ F2 = M. As G(M) is connected,
+F1 ∩ F2 6= ∅. Define
+       G1 := F1 − F1 ∩ F2 , G2 := F2 − F1 ∩ F2 , G3 := F1 ∩ F2 ,
+           ˙ 2 ∪G
+so that G1 ∪G  ˙ 3 = M. Also
+      (F1 ∩ F2 ) ∩ E1 = ∅ and (F1 ∩ F2 ) ∩ (E2 ∪ ... ∪ Er ) = ∅
+are obvious, and they imply
+         l(G3 , p) < l(E1 , p) = l(F1 , p) = l(G1 , p),                    (4.4)
+         l(G3 , p) < l(E2 ∪ ... ∪ Er , p) = l(F2 , p) = l(G2 , p).
+   By definition of G1 and G2 , there are no edges at all between vertices
+in G1 and vertices in G2 . With (3.7) and (2.7), the resultant of the
+following polynomials is in {±1},
+                        Y         Y
+                     R(     Φm ,       Φm ) = ±1.
+                       m∈G1        m∈G2
+
+By (2.16), there exist a1 , a2 ∈ Z[x] with
+                                Y             Y
+                  1 = a1 ·          Φm + a2 ·   Φm .
+                               m∈G1               m∈G2
+
+Write d := lcm(G3 ) (so that l(G3 , p) = l(d, p)). Then
+                                Y                          Y
+     xd − 1 = a1 · (xd − 1) ·         Φm + a2 · (xd − 1) ·   Φm
+                                   m∈G1                           m∈G2
+                         Y                      Y
+              = b1 ·              Φm + b2 ·              Φm
+                       m∈G1 ∪G3               m∈G2 ∪G3
+
+for some b1 , b2 ∈ Z[x]. Define
+                         Y                          Y
+     c(x) := xd − b1 ·         Φm = 1 + b2 ·                  Φm ∈ Z[x].   (4.5)
+                     m∈G1 ∪G3                    m∈G2 ∪G3
+
+We want to show that there do not exist ε ∈ {±1} and k ∈ Z≥0 with
+                                      Y
+                c(x) ≡ ε · xk mod (       Φm ).               (4.6)
+                                          m∈M
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY21
+
+We suppose that ε ∈ {±1} and k ∈ Z with (4.6) exist. We want to
+arrive at a contradiction. (4.5) and (4.6) give
+              d         1           k
+         e(     ) = c(e( )) = ε · e( )          for m ∈ G1 ∪ G3 ,
+              m         m           m
+                        1           k
+                1 = c(e( )) = ε · e( )          for m ∈ G2 ∪ G3 ,
+                        m           m
+thus
+                    m
+         d ≡          · δ−1,ε + k mod mZ        for m ∈ G1 ∪ G3 ,
+                    2
+                    m
+            0 ≡       · δ−1,ε + k mod mZ        for m ∈ G2 ∪ G3 .
+                    2
+Q ε = −1 this l(m,q)
+If                  shows that m ∈ G1 ∪ G2 ∪ G3 is even. Recall m =
+   q prime number q     . In any case, whether ε = −1 or ε = 1,
+
+               d ≡ k     mod pl(m,p) Z      for m ∈ G1 ∪ G3 ,
+               0 ≡ k     mod pl(m,p) Z      for m ∈ G2 ∪ G3 ,
+
+
+as p ≥ 3, so
+                         d ≡ k       mod pl(G1 ,p) Z
+                         0 ≡ k       mod pl(G2 ,p) Z
+As l(G1 , p) > l(G3 , p) = l(d, p) and l(G2 , p) > l(G3 , p) by (4.4),
+                      d ≡ k ≡ 0 mod pl(d,p)+1 .
+But this is impossible, as it contradicts the definition of l(d, p).
+Therefore ε ∈ {±1} and k ∈ Z with (4.6) do not exist. Thus
+c(hM ) ∈/ {±hkM | k ∈ Z}. On the other hand, (4.5) and lemma 4.1
+tell c(hM ) ∈ Aut(HM , hM , S). This proves the necessity of (Tp ) for
+p ≥ 3 in theorem 1.2 in the case when G(M) is connected.
+  2nd case, (S2 ) does not hold: Let E1 , ..., Er with r ≥ 3 be the
+components of the graph (M, E(M) − {highest 2-edges}). As G(M)
+has at least one highest 2-plane, by remark 1.3 (iv) we can suppose
+that E1 is a highest 2-plane and that l(E1 , 2) = l(M, 2). As G(M) is
+connected, we can also suppose that E2 is a component such that there
+exists a highest 2-edge from a vertex in E1 to a vertex in E2 . Define
+F1 := E1 ∪ E2 6= ∅ and F2 := E3 ∪ ... ∪ Er 6= ∅. Then M = F1 ∪F  ˙ 2.
+Consider for any odd a ∈ Z≥1 the sets
+    Ba := {2k a | k ∈ Z≥0 },      B1,a := Ba ∩ F1 ,    B2,a := Ba ∩ F2 .
+22                               CLAUS HERTLING
+
+The construction of E1 , ..., Er and of F1 and F2 tells
+           B1,a 6= ∅ and B2,a 6= ∅
+           
+             either B1,a = {m1 } and                   m1 > m ∀ m ∈ B2,a
+         ⇒                                                                 (4.7)
+             or      B2,a = {m1 } and                  m1 > m ∀ m ∈ B1,a .
+Define
+              A12 := {a ∈ Z≥1 | a odd, B1,a 6= ∅, B2,a 6= ∅},
+              A1 := {a ∈ Z≥1 | a odd, B1,a 6= ∅, B2,a = ∅},
+              A2 := {a ∈ Z≥1 | a odd, B1,a = ∅, B2,a 6= ∅}.
+Define
+                                 Y
+                    fa :=               Φm     for a ∈ A12 ∪ A1 ,
+                               m∈B1,a
+                                 Y
+                    ga :=               Φm     for a ∈ A12 ∪ A2 .
+                               m∈B2,a
+
+If a ∈ A12 , then either the pair (fa , ga ) or the pair (ga , fa ) satisfies
+the properties of the pair (f, g) in lemma 3.2 with p = 2, because of
+(4.7). Furthermore, observe that the sets of vertices F1 and F2 are
+connected only by some highest 2-edges and not by any other edges.
+This implies |R(fa1 , ga2 )| = 1 for a1 6= a2 by (3.7). Therefore the
+polynomials fa , a ∈ A12 ∪ A1 , and the polynomials ga , a ∈ A12 ∪ A2 ,
+satisfy all properties of the polynomials f (1) , ..., f (a+b) , g (1) , ..., g (a+c) in
+lemma 2.5, with the obvious differences in the notations. (2.24) in
+lemma 2.5 tells that there exist polynomials b1 , b2 ∈ Z[x] with
+                               Y                   Y
+                 2 = b1 ·           fa + b2 ·               ga
+                                 a∈A12 ∪A1             a∈A12 ∪A2
+                                  Y                 Y
+                        = b1 ·          Φm + b2 ·          Φm .
+                                 m∈F1               m∈F2
+
+Now define
+                                     Y                            Y
+              c(x) := 1 − b1 ·               Φm = −1 + b2 ·              Φm .     (4.8)
+                                     m∈F1                         m∈F2
+
+The rest of the argument is similar to the 1st case. We want to show
+that there do not exist ε ∈ {±1} and k ∈ Z≥0 with
+                                       Y
+                  c(x) ≡ ε · xk mod (      Φm ).                (4.9)
+                                                 m∈M
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY23
+
+We suppose that ε ∈ {±1} and k ∈ Z with (4.9) exist. We want to
+arrive at a contradiction. (4.8) and (4.9) give
+                       1            k
+                1 = c(e( )) = ε · e( )              for m ∈ F1 ,
+                       m            m
+                       1            k
+              −1 = c(e( )) = ε · e( )               for m ∈ F2 ,
+                       m            m
+thus
+                   m
+             0 ≡     · δ−1,ε + k mod mZ        for m ∈ F1 ,
+                   2
+           m       m
+               ≡     · δ−1,ε + k mod mZ        for m ∈ F2 .
+            2      2
+If ε = −1 then any m ∈ F1 is even so l(m, 2) ≥ 1. In any case, whether
+ε = −1 or ε = 1,
+       0 ≡ 2l(m,2)−1 · δ−1,ε + k    mod 2l(m,2) Z      for m ∈ F1 .   (4.10)
+Observe that F1 contains elements m1 ∈ E1 and m2 ∈ E2 with
+l(m1 , 2) > l(m2 , 2) as there is a highest 2-edge from E1 to E2 . This
+and (4.10) show ε = 1. Now
+                      0 ≡ k        mod 2l(m,2) Z     for m ∈ F1
+               l(m,2)−1
+             2          ≡ k        mod 2l(m,2) Z     for m ∈ F2
+follows. With l(F1 , 2) = l(M, 2), the first congruence says 2l(M,2) |k,
+the second congruence contradicts this, a contradiction. Therefore ε ∈
+{±1} and k ∈ Z with (4.9) do not exist. One concludes as in the
+1st case. (S2 ) is necessary in theorem 1.2 in the case when G(M) is
+connected.
+
+5. Sufficiency of the conditions in the main result in the
+                       connected case
+The aim of this section is to show that the conditions in case (I) in
+theorem 1.2 are sufficient for (1.6) if G(M) is connected.
+  Let (HM , hM , S) be a triple as in the introduction and let M be the
+set of orders of hM . Suppose that G(M) is connected and satisfies (S2 )
+and (Tp ) for any prime number p ≥ 3. Let c(x) ∈ Z[x] be a polynomial
+with |c(λ)| = 1 for any eigenvalue λ of hM . We want to show that
+ε ∈ {±1} and k ∈ Z≥0 with
+                                          Y
+                   c(x) ≡ ε · xk mod (        Φm ).               (5.1)
+                                            m∈M
+
+exist. With lemma 4.1 this implies (1.6).
+24                                CLAUS HERTLING
+
+  First, a sign α(m) ∈ {±1} and a number a(m) ∈ {0, 1, ..., m − 1} are
+associated to any m ∈ M be requiring
+                                       1                a(m)
+                                   c(e(  )) = α(m) · e(      )       (5.2)
+                                       m                 m
+             and additionally         α(m) = 1 if m is even.         (5.3)
+They exist and are unique by (3.4).
+   Now we have to apply theorem 3.4 in order to link the pairs
+(α(m), a(m)) for different m and for varying prime numbers p. This
+will prepare the choice of ε ∈ {±1} and k ∈ Z such that (5.1) holds.
+We consider the same cases as in theorem 3.4. Lemma 5.1 is a straight-
+forward application of it.
+Lemma 5.1. (a) Let p ≥ 3 be a prime number. Suppose that a p-edge
+goes from m1 ∈ M to m2 ∈ M. Then
+                          α(m1 ) = α(m2 ),                           (5.4)
+                          a(m1 ) ≡ a(m2 ) mod m2 Z.                  (5.5)
+  (b) Suppose that a 2-edge goes from m1 ∈ M to m2 ∈ M. Then
+α(m1 ) = 1 (by definition) and
+                    m2
+        a(m1 ) ≡        · δ−1,β(m1 ,m2 ) + a(m2 ) mod m2 Z     (5.6)
+                      2
+                    for some β(m1 , m2 ) ∈ {±1} if m2 is even,
+        a(m1 ) ≡ a(m2 ) mod m2 Z if m2 is odd.                 (5.7)
+  (c) Let m1 , m2 , m3 ∈ M be such that a 2-edge goes from m1 to m2
+and a 2-edge goes from m2 to m3 . Then α(m1 ) = α(m2 ) = 1 (by
+definition) and
+          β(m1 , m2 ) = β(m1 , m3 ) = β(m2 , m3 ) if m3 is even,     (5.8)
+          β(m1 , m2 ) = α(m3 )      if m3 is odd.                    (5.9)
+     Proof: (a) Define
+                     c2 (x) := α(m1 ) · xm1 −a(m1 ) · c(x) ∈ Z[x].
+Then
+                  1
+            c2 (e(   )) = 1,
+                  m1
+                  1                       −a(m1 ) + a(m2 )
+            c2 (e( )) = α(m1 )α(m2 ) · e(                  )
+                  m2                           m2
+                        = 1   (by theorem 3.4 (a)).
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY25
+
+If m1 and m2 are even then α(m1 ) = α(m2 ) = 1 by definition. If m1
+and m2 are odd then α(m1 )α(m2 ) = 1 because −1 ∈/ {e( mk2 ) | k ∈ Z}.
+In any case (5.4) and (5.5) hold.
+  (b) m1 is even, thus α(m1 ) = 1. Define
+                     c3 (x) := xm1 −a(m1 ) · c(x) ∈ Z[x].
+Then
+        1
+  c3 (e(   )) = 1,
+        m1
+        1                 −a(m1 ) + a(m2 )
+  c3 (e( )) = α(m2 ) · e(                  )
+        m2                     m2
+              = β for some β ∈ {±1}          (by theorem 3.4 (b)).
+If m2 is even, then α(m2 ) = 1 and
+                       m2
+              a(m1 ) ≡     · δ−1,β + a(m2 ) mod m2 Z.
+                       2
+                                         / {e( mk2 ) | k ∈ Z}, and then
+If m2 is odd, then α(m2 ) = β because −1 ∈
+                     a(m1 ) ≡ a(m2 )      mod m2 Z.
+
+  (c) m1 and m2 are even, thus α(m1 ) = α(m2 ) = 1. Define
+           c4 (x) := β(m1 , m2 ) · x(7+β(m1 ,m2 ))·m1 /4−a(m1 ) · c(x).
+Then
+        1
+  c4 (e(   )) = 1,
+        m1
+        1                      −a(m1 ) + a(m2 )
+  c4 (e( )) = β(m1 , m2 ) · e(                  )=1                  (by 5.6),
+        m2                           m2
+        1                            −a(m1 ) + a(m3 )
+  c4 (e( )) = β(m1 , m2 )α(m3 ) · e(                  )
+        m3                                 m3
+              = 1   (by theorem 3.4 (c)).
+If m3 is even then α(m3 ) = 1 and (5.6) for m1 and m3 gives β(m1 , m2 ) =
+β(m1 , m3 ). If m3 is odd then (5.7) for m1 and m3 gives β(m1 , m2 ) =
+α(m3 ).
+   As m3 | m22 , (5.6) also says a(m1 ) ≡ a(m2 ) mod m3 Z. This shows
+β(m1 , m3 ) = β(m2 , m3 ) if m3 is even.                                
+Corollary 5.2. Let p and q be prime numbers with q ≥ 3 (here p = q
+as well as p 6= q are possible). Suppose that a p-edge goes from m1 ∈ M
+26                                 CLAUS HERTLING
+
+to m2 ∈ M. Then
+      a(m1 ) ≡ a(m2 )          mod q l(m2 ,q) Z,                             (5.10)
+                                       l(m2 ,2)
+      a(m1 ) ≡ a(m2 )          mod 2              Z   if p ≥ 3,              (5.11)
+      a(m1 ) ≡ a(m2 )          mod 2l(m2 ,2) Z        if p = 2 and m2 is odd,(5.12)
+                      l(m2 ,2)−1
+      a(m1 ) ≡ 2         · δ−1,β(m1 ,m2 ) + a(m2 ) mod 2l(m2 ,2) Z (5.13)
+               if p = 2 and m2 is even.
+   Proof: If p ≥ 3 (5.10) and (5.11) follow from (5.5). If p = 2 (5.10)
+follows from (5.6) and (5.7). (5.12) follows from (5.7). (5.13) follows
+from (5.6).                                                          
+
+   By hypothesis, G(M) is connected and satisfies (S2 ) and (Tp ) for any
+prime number p ≥ 3. Therefore (M, E(M) − {highest 2-edges}) has
+either 1 or 2 components. (S2 ) and remark 1.3 (iv) say about the two
+cases the following.
+  Case (1), there is only 1 component M: It is a single 2-plane. Then
+        (2)
+choose m1 ∈ M arbitrary.
+  Case (2), there are 2 components: One of them is the unique highest
+2-plane E1 , and the other component E2 satisfies l(E2 , 2) < l(E1 , 2).
+                                                           (2)
+Furthermore, there is a highest 2-edge from a vertex m1 ∈ E1 to a
+          (2)                              (2)
+vertex m2 ∈ E2 . Observe also that l(m1 , 2) = l(E1 , 2) = l(M, 2) as
+l(m, 2) is constant for all vertices m within one 2-plane.
+                                                                              (q)
+  In both cases, choose for any prime number q ≥ 3 a vertex m1 in
+                                      (q)
+the unique highest q-plane. Then l(m1 , q) = l(M, q). Now we define
+candidates ε and k which shall satisfy (5.1). Define
+           
+                  (2)
+           
+            α(m1 )          ∈ {±1} in case (1),
+                  (2)   (2)                          (2)
+    ε :=      β(m1 , m2 ) ∈ {±1} in case (2) if m2 is even,(5.14)
+           
+            α(m(2) )                                (2)
+                  2          ∈ {±1} in case (2) if m2 is odd,
+    k ∈ Z≥0 such that
+                (q)
+     k ≡ a(m1 ) mod q l(M,q) for any prime number q ≥ 3, (5.15)
+         (
+                (2)
+           a(m1 ) mod 2l(M,2)                       in case (1),
+     k ≡     l(M,2)−1              (2)       l(M,2)
+                                                               (5.16)
+           2          · δ−1,ε + a(m1 ) mod 2        in case (2),
+                                                           (p)
+Here observe that for any prime number p l(m1 , p) = l(M, p) because
+  (p)
+m1 is in the unique highest p-plane. k ∈ Z can be chosen as in (5.15)
+and (5.16) because of the chinese remainder theorem. We want to show
+that these ε and k satisfy (5.1).
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY27
+
+  Case (1): Then M is a single 2-plane, there are no 2-edges, and
+l(m, 2) = l(M, 2) for any m ∈ M. As G(M) is connected, (5.16) and
+(5.11) imply
+            k ≡ a(m)     mod 2l(m,2)     for any m ∈ M.          (5.17)
+As G(M) is connected, (5.14) and (5.4) imply
+                    ε = α(m)       for any m ∈ M.                (5.18)
+Let q ≥ 3 be a prime number. As G(M) is connected and satisfies (Tq )
+(compare the remarks 1.3 (ii) and (iii)), (5.15) and (5.10) imply
+            k ≡ a(m)     mod q l(m,q)    for any m ∈ M.          (5.19)
+Together (5.17) and (5.19) give
+              k ≡ a(m)     mod m        for any m ∈ M.           (5.20)
+Together (5.18) and (5.20) and (5.2) say
+                  1            k
+             c(e(   )) = ε · e( ).      for any m ∈ M.           (5.21)
+                 m             m
+This implies (5.1).
+  Case (2): As G(M) is connected and satisfies (Tq ) for any prime
+number q ≥ 3 (compare the remarks 1.3 (ii) and (iii)), (5.15) and (5.10)
+imply for any prime number q ≥ 3
+            k ≡ a(m)     mod q l(m,q)    for any m ∈ M.          (5.22)
+Below we will show inductively
+   k ≡ 2l(m,2)−1 · δ−1,ε + a(m)    mod 2l(m,2) for even m ∈ M, (5.23)
+                                              
+                k ≡ a(m)          mod 2l(m,2)
+                                                for odd m ∈ M. (5.24)
+                ε = α(m)
+Together (5.22), (5.23) and (5.24) give
+             m
+       k≡       · δ−1,ε + a(m) mod m for even m ∈ M,             (5.25)
+             2                        
+               k ≡ a(m) mod m
+                                        for odd m ∈ M.           (5.26)
+               ε = α(m)
+Together (5.25), (5.26) and (5.2) say
+                  1            k
+             c(e(   )) = ε · e( ).      for any m ∈ M.           (5.27)
+                 m             m
+This implies (5.1).
+28                            CLAUS HERTLING
+
+  Therefore it rests for the proof in case (2) to show (5.23) and (5.24).
+The proof of (5.23) and (5.24) will consist of two inductions. The first
+induction will show the following slightly weaker statements:
+
+      k ≡ 2l(m,2)−1 · δ−1,γ(m) + a(m)     mod 2l(m,2) for even m, (5.28)
+      k ≡ a(m)       mod 2l(m,2)      for odd m ∈ M,               (5.29)
+
+with a unique γ(m) ∈ {±1} for even m ∈ M. The second induction
+will show γ(m) = ε for even m ∈ M and α(m) = ε for odd m ∈ M.
+This and (5.28) and (5.29) give (5.23) and (5.24).
+
+  The first induction: (S2 ) and G(M) connected imply (T2 ), see
+                                          (2)
+remark 1.3 (iv). Therefore starting at m1 , one can reach any m ∈ M
+going through a chain of edges, in correct direction through 2-edges
+                                                        (2)
+and in any direction through p-edges for p ≥ 3. m1 satisfies (5.28)
+           (2)
+with γ(m1 ) = ε by (5.16).
+  If a p-edge for some p ≥ 3 goes from m1 to m2 and one of them
+satisfies (5.28) or (5.29), then the other satisfies (5.28) or (5.29) too,
+and γ(m1 ) = γ(m2 ). This follows from (5.11) and l(m1 , 2) = l(m2 , 2).
+  If a 2-edge goes from m1 to m2 and m1 satisfies (5.28), then m2
+satisfies (5.29) if m2 is odd, because of (5.12). It satisfies (5.28) with
+γ(m2 ) = β(m1 , m2 ) if m2 is even, because of (5.13).
+  This finishes the inductive proof of (5.28) and (5.29), and it gives
+some additional information on γ(m): All elements m in one 2-plane
+have the same value γ(m) if they are even. If m2 is even and is at the
+end of a 2-edge which starts at m1 then γ(m2 ) = β(m1 , m2 ).
+
+                                                     (2)
+   The second induction: We saw already γ(m1 ) = ε. Therefore
+                                                           (2)  (2)
+γ(m) = ε for all m in the 2-plane E1 . (5.14) gives ε = β(m1 , m2 ) =
+     (2)     (2)                   (2)     (2)
+γ(m2 ) if m2 is even and ε = α(m2 ) if m2 is odd. (S2 ) says that all
+2-planes in E2 are connected by 2-edges which are not highest 2-edges.
+If there is a 2-edge from m1 to m2 and a 2-edge from m2 to m3 then
+(5.8) and (5.9) show:
+
+             If m3 is even:     γ(m2 ) = ε ⇐⇒ γ(m3 ) = ε.
+              If m3 is odd:     γ(m2 ) = ε ⇐⇒ α(m3 ) = ε.
+
+Therefore γ(m) = ε for all even m ∈ M and α(m) = ε for all odd
+m ∈ M. This finishes the second induction and the proof of (5.23) and
+(5.24) and the discussion of case (2).                              
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY29
+
+6. The proof of the main result in the disconnected case
+The aim of this section is to prove theorem 1.2 in the case when G(M)
+is not connected. But before, we consider a more general situation and
+state a lemma.
+   For any unitary polynomial f ∈ C[x] of degree deg f ≥ 1, let
+               Hf := Z[x]/(f ) ∼  = Zdeg f                        (6.1)
+                  hf := multiplication by x : Hf → Hf .
+Then (Hf , hf ) is a Z-lattice Hf of rank deg f with a cyclic automor-
+phism hf , i.e.
+                                  n−1
+                                  M
+                           Hf =          Z · hif (e1 )                (6.2)
+                                   i=0
+
+for some e1 ∈ Hf . In fact, here one can choose e1 = 1.
+   Part (b) of the following lemma is a kind of chinese remainder theo-
+rem for such pairs.
+Lemma 6.1. Let f, g ∈ Z[x] be unitary polynomials of degrees ≥ 1.
+  (a) Hf g contains a unique primitive sublattice which is hf g -invariant
+and such that the characteristic polynomial of hf g on it is f . It is
+(g)/(f g) ⊂ Hf g , and ((g)/(f g), hf g ) ∼ = (Hf , hf ).
+  (b)
+        (Hf g , hf g ) ∼
+                       = (Hf , hf ) × (Hg , hg ) ⇐⇒ |R(f, g)| = 1.   (6.3)
+If this holds then
+             Aut(Hf g , hf g ) ∼
+                               = Aut(Hf , hf ) × Aut(Hg , hg ).       (6.4)
+  Proof: (a) Over Q instead of Z, the equality
+      (ker f (hf g ) : Hf g ⊗Z Q → Hf g ⊗Z Q) = (g)/(f g) ⊗Z Q
+is obvious. Of course, there is a unique primitive sublattice U of Hf g
+with U ⊗Z Q = (g)/(f g) ⊗Z Q. It is U = ((g)/(f g) ⊗Z Q) ∩ Hf g .
+   Consider the isomorphism of Z-lattices
+       Φ : Z[x]≤deg(f g)−1 → Hf g ,       a(x) 7→ a(x)   mod (f g).   (6.5)
+        −1
+Then Φ ((g)/(f g)) = Z[x]≤degf −1 · g is a primitive sublattice of
+Z[x]≤deg(f g)−1 , as
+             Z[x]≤deg(f g)−1 = Z[x]≤deg f −1 · g ⊕ Z[x]≤deg g−1 .
+Therefore (g)/(f g) is a primitive sublattice of Hf g . The monodromy
+hf g on it is cyclic with generator g mod (f g). This shows the isomor-
+phism ((g)/(f g), hf g ) ∼
+                         = (Hf , hf ).
+30                             CLAUS HERTLING
+
+   (b) In (Hf , hf )×(Hg , hg ) = (Hf ×Hg , hf ×hg ), (Hf , hf ) and (Hg , hg )
+are primitive hf × hg -invariant sublattices such that the characteristic
+polynomial of hf × hg on them is f respectively g. Together they
+generate the full Z-lattice Hf × Hg .
+   In (Hf g , hf g ), the sum of the primitive sublattices (g)/(f g) and
+(f )/(f g) is (f, g)/(f g). It is a sublattice of Hf g of full rank deg(f g) if
+and only if R(f, g) 6= 0 by lemma 2.3 (b). Then it is a direct sum of
+the sublattices (g)/(f g) and (f )/(f g), and then it is of index |R(f, g)|
+in Hf g by (2.10).
+   Therefore (Hf g , hf g ) ∼
+                            = (Hf ×Hg , hf ×hg ) if and only if |R(f, g)| = 1.
+   (6.4) is an immediate consequence of (6.3).                              
+
+  Now we return to the situation in section 1. The following elementary
+observations will be useful.
+Remarks 6.2. Let M ⊂ Z≥1 be a finite set of positive integers. Let
+(HM , hM , S) be a triple as in section 1 such that M is the set of orders
+of the eigenvalues of hM .
+     − id ∈ {hkM | k ∈ Z} ⇐⇒ ∃ l ∈ Z≥1 mit ∀ m ∈ M l(m, 2) = l. (6.6)
+                         
+                          lcm(M) if ∃ l ∈ Z≥1 with ∀ m ∈ M
+     |{±hkM | k ∈ Z}| =             l(m, 2) = l,                (6.7)
+                         
+                           2 lcm(M) else.
+   Necessity of the conditions in case (II) in theorem 1.2. Let
+M ⊂ Z≥1 be a finite set of positive integers, and let (HM , hM , S) be a
+triple as in section 1 such that M is the set of orders of the eigenvalues of
+hM . Suppose that G(M) is not connected and that Aut(HM , hM , S) =
+{±hkM | k ∈ Z}. We will show that all conditions in case (II) in theorem
+1.2 hold.
+   Let M1 , ..., Mr with r ≥ 2 be the components of G(M). Define
+                             Y
+                      fj :=      Φm for j = 1, ..., r.
+                              m∈Mj
+
+As there are no edges between different components, (3.6) gives for the
+resultants
+         |(R(fi , fj )| = 1 for i 6= j,
+               Y                     Y
+       |R(f1 ,    fj )| = 1, |R(f2 ,   fj )| = 1, ..., |R(fr−1 , fr )| = 1.
+              j≥2                     j≥3
+
+One applies r − 1 times lemma 6.1 and obtains
+           (HM , hM ) ∼
+                      = (HM , hM ) × ... × (HM , hM ).
+                                 1     1              r     r
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY31
+
+As all eigenspaces are one-dimensional and S is hM -invariant, it is clear
+that S and the automorphisms decompose accordingly,
+      (HM , hM , S) ∼= (HM1 , hM1 , S1 ) × ... × (HMr , hMr , Sr ),
+  Aut(HM , hM , S) ∼ = Aut(HM , hM , S1 ) × ... × Aut(HM , hM , Sr ).
+                                   1      1                    r      r
+
+Recall
+   Aut(HM , hM , S)      =     {±hkM | k ∈ Z}        by hypothesis,
+ Aut(HMj , hMj , Sj )    ⊃     {±hkMj | k ∈ Z},
+                               
+                                   lcm(Mj ) if (∗j) holds,
+   |{±hkMj | k ∈ Z}|     =
+                                   2 lcm(Mj ) else,
+                  (∗j)    :    − id ∈ {hkMj | k ∈ Z}
+                         ⇐⇒    ∃ lj ∈ Z≥1 with ∀ m ∈ Mj l(m, 2) = lj ,
+                         ⇐⇒    Mj is a 2-plane with l(Mj , 2) ≥ 1.
+The last equivalence holds because Mj is a connected subgraph of
+G(M).
+  First case, ∃ l ∈ Z≥1 with ∀ m ∈ M l(m, 2) = l: Then all Mj are
+2-planes with l(Mj , 2) = l ≥ 1, so (∗j) holds. Thus
+           | Aut(HM , hM , S)| = lcm(M) = lcm(lcm(M1 ), ..., lcm(Mr )),
+         | Aut(HMj , hMj , Sj )| ≥ |{±hkMj | k ∈ Z}| = lcm(Mj ),
+                                   r
+                                   Y
+lcm(lcm(M1 ), ..., lcm(Mr )) ≥           lcm(Mj ).
+                                   j=1
+
+But 2| lcm(Mj ) for all j. This is a contradiction. The first case is
+impossible.
+  Second case, 6 ∃ l ∈ Z≥1 with ∀ m ∈ M l(m, 2) = l: Then
+             | Aut(HM , hM , S)| = 2 lcm(M)
+                                  = 2 lcm(lcm(M1 ), ..., lcm(Mr )),
+                                    
+                                        lcm(Mj ) if (∗j) holds,
+          | Aut(HMj , hMj , Sj )| ≥
+                                        2 lcm(Mj ) else,
+                                    Yr                             
+                                            lcm(Mj ) if (∗j) holds
+  2 lcm(lcm(M1 ), ..., lcm(Mr )) ≥
+                                            2 lcm(Mj ) else
+                                         j=1
+
+Therefore |{j | (∗j) holds}| = r − 1 (case (i)) or = r (case (ii)). In
+the case (i) gcd(lcm(Mi ), lcm(Mj )) = 1 for all i 6= j, which implies
+r = 2. We can suppose that (∗1) holds. Then M1 is a 2-plane with
+l(M1 , 2) ≥ 1. As l(M2 , 2) = 0, also M2 is a 2-plane.
+32                           CLAUS HERTLING
+
+   In case (ii) gcd(lcm(Mi ), lcm(Mj )) = 1 for all pairs (i, j) with i < j
+except for one pair which may satisfy gcd(lcm(Mi ), lcm(Mj )) = 2. This
+also implies r = 2. M1 and M2 are 2-planes with l(Mi , 2) ≥ 1 and
+gcd(lcm(M1 ), lcm(M2 )) = 2. As we are in the second case, l(M1 , 2) 6=
+l(M2 , 2). We can suppose l(M1 , 2) > l(M2 , 2) = 1.
+   In case (i) as well as in case (ii), the inequalities above are equalities,
+and thus
+                  | Aut(HM , hM , S)| = |{±hkM | k ∈ Z}|
+and thus Aut(HM , hM , S) = {±hkM | k ∈ Z}. Case (I) in theorem 1.2
+says that the graphs G(M1 ) and G(M2 ) satisfy (Tp ) for any prime num-
+ber p ≥ 3. This completes the proof of the necessity of the conditions
+in case (II) in theorem 1.2.
+
+   Sufficiency of the conditions in case (II) in theorem 1.2. Let
+M ⊂ Z≥1 be a finite set of positive integers, and let (HM , hM , S) be a
+triple as in section 1 such that M is the set of orders of the eigenvalues
+of hM . Suppose that G(M) has two components M1 and M2 whose
+graphs are 2-planes and satisfy (Tp ) for any prime number p ≥ 3.
+Suppose also (1.7) and (1.8), which are
+             gcd(lcm(M1 ), lcm(M2 )) ∈ {1; 2},
+                             l(M1 , 2) > l(M2 , 2) ∈ {0; 1}.
+We want to show Aut(HM , hM , S) = {±hkM | k ∈ Z}.
+ As there are no edges between M1 and M2 in the graph G(M),
+                      Y        Y
+                  |R(     Φm ,     Φm )| = 1.
+                         m∈M1      m∈M2
+
+Lemma 6.1 applies and says
+               (HM , hM ) ∼
+                          = (HM1 , hM1 ) × (HM2 , hM2 ).
+As all eigenspaces are one-dimensional and S is hM -invariant, S and
+the automorphisms decompose accordingly,
+        (HM , hM , S)   ∼
+                        = (HM1 , hM1 , S1 ) × (HM2 , hM2 , S2 ),
+     Aut(HM , hM , S)   ∼
+                        = Aut(HM1 , hM1 , S1 ) × Aut(HM2 , hM2 , S2 ).
+As G(M1 ) and G(M2 ) satisfy (Tp ) for any prime number p ≥ 3, case (I)
+of theorem 1.2 applies and gives
+         Aut(HMi , hMi , Si ) = {±hkMi | k ∈ Z} for i = 1, 2.
+ AUTOMORPHISMS OF A Z-LATTICE WITH CYCLIC FINITE MONODROMY33
+
+M1 and M2 are 2-planes with l(M1 , 2) ≥ 1 and l(M2 , 2) ∈ {0; 1}, thus
+        | Aut(HM1 , hM1 , S1 )| = lcm(M1 ),
+                                  
+                                     lcm(M1 ) if l(M2 , 2) = 1,
+        | Aut(HM2 , hM2 , S2 )| =
+                                     2 lcm(M1 ) if l(M2 , 2) = 0.
+Therefore
+                 | Aut(HM , hM , S)|
+               = | Aut(HM1 , hM1 , S1 )| · | Aut(HM2 , hM2 , S2 )|
+                 
+                    lcm(M1 ) · lcm(M2 ) if l(M2 , 2) = 1,
+               =
+                    lcm(M1 ) · 2 lcm(M2 ) if l(M2 , 2) = 0,
+               = 2 · lcm(M) = |{±hkM | k ∈ Z}|,
+thus
+                    Aut(HM , hM , S) = {±hkM | k ∈ Z}.
+                                                                               
+
+                                 References
+[Ap70] T. Apostol:      Resultants of cyclotomic polynomials. Proc. A.M.S. 24
+    (1970), 457–462.
+[GH16] F. Gauß, C. Hertling: µ-constant monodromy groups and Torelli results
+    for marked singularities, for the unimodal and some bimodal singularities. In:
+    Singularities and Computer Algebra, Festschrift for Gert-Martin Greuel on
+    the Occasion of his 70th Birthday (W. Decker, G. Pfister, M. Schulze, eds.).
+    Springer International Publishing 2017, 109-146.
+[GH17] F. Gauß, C. Hertling: µ-constant monodromy groups and Torelli results
+    for the quadrangle singularities and the bimodal series. arXiv:1710.03507v1,
+    125 pages, 10.10.2017.
+[He98] C. Hertling:    Brieskorn lattices and Torelli type theorems for cubics in
+    P3 and for Brieskorn-Pham singularities with coprime exponents. In: Sin-
+    gularities, the Brieskorn anniversary volume. Progress in Mathematics 162.
+    Birkhäuser Verlag, Basel-Boston-Berlin 1998, pp. 167–194.
+[He11] C. Hertling:     µ-constant monodromy groups and marked singularities.
+    Ann. Inst. Fourier, Grenoble 61.7 (2011), 2643–2680.
+[HZ18] C. Hertling, Ph. Zilke: Seven combinatorial problems around quasihomo-
+    geneous singularities. Manuskript, January 2018, 36 pages.
+[Or72] P. Orlik:    On the homology of weighted homogeneous polynomials. In:
+    Lecture Notes in Math. 298, Springer, Berlin, 1972.
+[vW71] B.L. van der Waerden:         Algebra I, Springer, Berlin, Heidelberg, New
+    York, 8. Auflage, 1971.
+[Wa82] L.C. Washington: Introduction to cyclotomic fields. Springer, New York,
+    1982.
+
+  Claus Hertling, Universität Mannheim, Lehrstuhl für Mathematik
+VI, Seminargebäude A 5, 6, 68131 Mannheim, Germany
+  E-mail address: hertling@math.uni-mannheim.de
+

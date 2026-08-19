@@ -1,0 +1,1503 @@
+                                                   Lattice packing of spheres in high dimensions
+                                                      using a stochastically evolving ellipsoid
+arXiv:2504.05042v2 [math.MG] 25 Jan 2026
+
+
+
+
+                                                                                       Boaz Klartag
+
+                                                                                           Abstract
+                                                     We prove that in any dimension n there exists an origin-symmetric ellipsoid E ⊂ Rn of
+                                                 volume cn2 that contains no points of Zn other than the origin, where c > 0 is a universal
+                                                 constant. Equivalently, there exists a lattice sphere packing in Rn whose density is at least
+                                                 cn2 · 2−n . Previously known constructions of sphere packings in Rn yielded densities of at
+                                                 most Cn log n · 2−n . Our proof utilizes a stochastically evolving ellipsoid that accumulates
+                                                 at least cn2 lattice points on its boundary, while containing no lattice points in its interior
+                                                 except for the origin.
+
+
+                                           1    Introduction
+                                           Let n ≥ 2. A sphere packing in Rn is a collection of disjoint Euclidean balls of the same radius.
+                                           A lattice in Rn is the image of Zn under an invertible, linear transformation T : Rn → Rn .
+                                           Thus, by a lattice in Rn we always mean a lattice of full rank. The covolume of the lattice
+                                           L = T (Zn ) ⊂ Rn is
+                                                                            Voln (Rn /L) := | det(T )|.
+                                           A lattice sphere packing is a collection of disjoint Euclidean balls, all of the same radius, whose
+                                           centers form a lattice in Rn . The density of a lattice sphere packing is the proportion of space
+                                           covered by the disjoint Euclidean balls of which it consists. Equivalently, if the lattice sphere
+                                           packing consists of balls of radius r whose centers form the lattice L, then its density equals
+                                                                                         Voln (rB n )
+                                                                                                      ,
+                                                                                         Voln (Rn /L)
+                                           where Voln stands for n-dimensional volume in Rn , where B n ⊂ Rn is the open Euclidean ball
+                                           of radius 1 centered at the origin, and where rA = {rx ; x ∈ A} for A ⊂ Rn . We write δn for
+                                           the supremum of all densities of lattice sphere packings in Rn . The Minkowski-Hlawka theorem
+                                           (see, e.g., Gruber and Lekkerkerker [11, Chapter 3]) implies that
+
+                                                                           δn ≥ 2ζ(n) · 2−n = (2 + o(1)) · 2−n ,                                   (1)
+                                                          P∞ −n
+                                           where ζ(n) =      k=1 k and where o(1) denotes a quantity that tends to zero as n → ∞.
+                                           The proof of the Minkowski-Hlawka theorem is probabilistic, and Problem X on Sarnak’s list
+
+                                                                                               1
+of open problems from the year 2000 asks for an explicit construction [26]. The bound (1) was
+asymptotically improved in 1947 by Rogers [22], who showed that
+
+                                           δn ≥ cn · 2−n                                        (2)
+
+for a universal constant c > 0. In his proof, Rogers used the Minkowski second theorem, as well
+as the concept of a random lattice and the Siegel summation formula, which we recall in Section
+5 below.
+    The universal constant c that Rogers’ proof of (2) yields satisfies c ≥ 2/e. This was subse-
+quently improved by Davenport and Rogers [8], who obtained (2) with c ≈ 1.67. Ball [2] used
+Bang’s solution of Tarski’s plank problem, and proved (2) with c = 2 − o(1). A plank is the
+region in space between two parallel hyperplanes, and the problem was to show that the sum
+of the widths of planks covering a convex body, is at least the body’s minimal width. Vance
+[30] obtained c ≥ 6/e in dimensions divisible by 4, by using random lattices with quaternionic
+symmetries. Her approach was further developed by Venkatesh [31], who used random lattices
+with sophisticated algebraic symmetries in order to show that
+                                                    δn           1
+                                 lim sup                     −n
+                                                                ≥ .                             (3)
+                                   n→∞     n · log log n · 2     2
+
+Venkatesh [31] also showed that c ≥ 2 sinh2 (πe)/(π 2 e3 ) − o(1) ≈ 65963.8 − o(1). The con-
+stant 1/2 on the right-hand side of (3) was improved to 1 by Gargava and Viazovska [10]. Cam-
+pos, Jenssen, Michelen and Sahasrabudhe [4] used graph-theoretic methods to prove the exis-
+tence of a non-lattice sphere packing in Rn of density
+                                             
+                                      1
+                                        − o(1) n log n · 2−n .
+                                      2
+
+Graph theory was used earlier by Krivelevich, Litsyn and Vardy [16] for the construction of a
+non-lattice sphere packing of density cn · 2−n in Rn . Schmidt [27] proved (2) by considering ran-
+dom lattices and by analyzing large hole events; these are rare events that occur with a probability
+of only exp(−c̃n). His analysis fits well with the theme that random lattices may sometimes be
+approximated by a Poisson process. The Poisson heuristic, which we recall below, was hinted at
+already in Rogers [23].
+    To summarize, up to logarithmic factors, several papers which are based on quite different
+ideas have essentially arrived at the same bound (2) over the years. This bound has represented
+the state of the art on sphere packing in high dimensions – again, up to logarithmic factors – until
+now. We improve it as follows:
+
+Theorem 1.1. For any n ≥ 2,
+                                           δn ≥ cn2 · 2−n ,
+where c > 0 is a universal constant.
+
+
+
+                                                  2
+    The universal constant c arising from our proof of Theorem 1.1 can probably be computed
+numerically to a reasonable degree of accuracy; see Remark 5.3 below. Venkatesh [31] conjec-
+tures that 2n δn grows at most polynomially in n. It is not entirely unlikely that Theorem 1.1 is
+tight, up to a logarithmic correction. As for known upper bounds for δn , in a short 1929 paper,
+Blichfeldt [3] proved that
+                                             n + 2 −n/2
+                                       δn ≤        ·2     .
+                                               2
+See also Rankin [21] and Rogers [24]. Kabatjanskiı̆ and Levenšteı̆n [14] improved the bound to
+roughly δn ≲ (0.66)n , a result subsequently sharpened by constant factors by Cohn and Zhao [7]
+and by Sardari and Zargar [25]. These upper bounds also apply to non-lattice sphere packings.
+There is still a large gap between the known lower bound and the known upper bound for the
+optimal density of a sphere packing in high dimension. The precise optimal density is currently
+known in dimensions 2, 3, 8 and 24, see Cohn [6] and references therein.
+    By considering the lattice sphere packing x + K/2 (x ∈ L), Theorem 1.1 is easily seen to
+be equivalent to the following:
+
+Theorem 1.2. Let n ≥ 2 and let K ⊂ Rn be a Euclidean ball centered at the origin of volume
+
+                                         Voln (K) = cn2 .                                       (4)
+
+Then there exists a lattice L ⊂ Rn of covolume one with L ∩ K = {0}. Here, c > 0 is a universal
+constant.
+
+    An origin-symmetric ellipsoid in Rn is the image of the unit ball B n under an invertible,
+linear map T : Rn → Rn . Consider the lattice L and the Euclidean ball K from Theorem 1.2.
+Since L may be represented as L = T (Zn ) for a linear map T : Rn → Rn with | det(T )| = 1,
+we conclude from Theorem 1.2 that the origin-symmetric ellipsoid
+
+                                       E = T −1 (K) ⊂ Rn
+
+has volume cn2 , yet it contains no points from Zn other than the origin. This implies the statement
+in the abstract of this paper. We conjecture that the conclusion of Theorem 1.2 holds true for any
+origin-symmetric convex body K ⊂ Rn satisfying (4), and not only for Euclidean balls and
+ellipsoids. See Schmidt [28, 29] for a proof under the weaker assumption that Voln (K) ≤ cn.
+    Before presenting the main ideas of the proof of Theorem 1.2, let us briefly discuss the proof
+of (2) from Rogers [22]. Consider a random lattice L ⊂ Rn satisfying Voln (Rn /L) = Voln (B n ).
+By using the Siegel summation formula, it is shown that with positive probability,
+                                           n
+                                           Y
+                                                  λi ≥ cn
+                                            i=1
+
+where 0 < λ1 ≤ λ2 ≤ . . . ≤ λn are the successive minima of the lattice L. Minkowski’s  second
+theorem is then used in order to find a linear map T : Rn → Rn with | det(T )| ≥ i λi such that
+                                                                                Q
+
+
+                                                   3
+T (B n ) ∩ L = {0}. Intuitively, the ellipsoid T (B n ) constructed this way only “interacts” with n
+vectors from the lattice – the ones corresponding to the successive minima.
+    In contrast, an ellipsoid in Rn is determined by n(n + 1)/2 parameters, and it is reasonable
+to expect it to “interact” with roughly n2 lattice points. In fact, it is not too difficult to show that
+there exists an origin-symmetric ellipsoid E ⊂ Rn with E ∩ Zn = {0} such that
+
+                                       |∂E ∩ Zn | ≥ n(n + 1).                                       (5)
+
+Here, |A| is the cardinality of the set A ⊂ Rn , and ∂E is the boundary of the ellipsoid E. See
+Theorem VIII in Cassels [5, Section V.8] or Remark 3.5 below for a proof of (5).
+    Our construction of the ellipsoid E ⊂ Rn begins with a random lattice L ⊂ Rn satisfying
+Voln (Rn /L) = Voln (B n ). Consider a relatively large Euclidean ball disjoint from L\{0}, and let
+us run a Brownian-type stochastic motion in the space of ellipsoids, starting from this Euclidean
+ball. The crucial property of our stochastic process is that whenever the evolving ellipsoid
+
+                                    Et = {x ∈ Rn ; At x · x < 1}
+
+hits a non-zero lattice point, it keeps it on its boundary at all later times. In other words, if the
+ellipsoid hits the point 0 ̸= x0 ∈ L at time t0 , then we make sure that for t > t0 ,
+
+                                            At x0 · x0 = 1.                                         (6)
+
+Equation (6) imposes a one-dimensional linear constraint on the matrix At , and the stochastic
+evolution of At may be continued in the linear subspace of matrices obeying this constraint. The
+vector space of all real symmetric n × n matrices, denoted by
+
+                                                Rn×n
+                                                 sym ,
+
+has dimension n(n + 1)/2. Hence our evolving ellipsoid freezes only when it has accumulated
+n(n + 1) lattice points on its boundary; note that these contact points come in pairs: x0 ∈ L and
+−x0 ∈ L. We remark that similar ideas were used in different contexts in constructions described
+in Lovett and Meka [13] as well as in [15].
+   Intuitively, the random lattice L behaves somewhat like a Poisson process in Rn of intensity
+
+                                             1/Voln (B n ).
+
+Thus, one might expect the ellipsoid to cover a total volume of about cn2 · Voln (B n ) during its
+evolution, since it manages to find n(n + 1) lattice points. Our evolving ellipsoid expands and
+contracts in a random fashion, and its volume is not monotone. Nevertheless, we hope to define
+an appropriate stochastic motion such that the evolving ellipsoid does not recede significantly
+from regions near the accumulated contact points. In this case, the evolving ellipsoid is expected
+to reach a volume of cn2 · Voln (B n ) while remaining L-free.
+   In our construction, we let the matrix At evolve as a Brownian motion in the space of sym-
+metric matrices (“Dyson Brownian motion”), subject to linear constraints of the form (6). These
+
+                                                   4
+constraints also ensure that the process never leaves the cone of symmetric, positive-definite ma-
+trices. The volume of the ellipsoid Et is determined by det At . Fortunately, log det is a concave
+function on the cone of positive-definite matrices, and since At is a martingale, the function
+
+                                           t 7→ E log det At
+
+is non-increasing. In fact, the change in the quadratic variation of At is determined by the linear
+subspace of matrices satisfying the constraints at any given time, and hence the time derivative
+of E log det At is related to the number of contact points. By analyzing the rate at which the el-
+lipsoid Et accumulates lattice points, we may therefore control the growth rate of E log Voln (Et ).
+This enables us to show that at a certain fixed time T > 0, with positive probability, the ellipsoid
+ET has a large volume while containing no lattice points in its interior.
+    In the remainder of this paper we transform these vague heuristics into a mathematical proof.
+In Section 2 we construct the stochastically evolving ellipsoid for a given lattice (or a lattice-like
+set). In Section 3 we study the volume growth of the evolving ellipsoid, and in Section 4 we
+analyze the rate at which it accumulates lattice points. In Section 5 we discuss random lattices,
+and complete the proof of Theorem 1.2.
+    The linear space Rn×n
+                      sym is a Euclidean space equipped with the scalar product
+
+                          ⟨A, B⟩ = Tr[AB]                      (A, B ∈ Rn×n
+                                                                        sym ),
+
+where Tr[A] is the trace of the matrix A ∈ Rn×n . We denote the collection of positive-definite,
+symmetric n × n matrices by
+                                        Rn×n
+                                          +  ⊂ Rn×n
+                                                  sym .
+
+We write that A ≥ B (respectively, A > B) for two matrices A, B ∈ Rn×n           sym if A − B is positive
+semi-definite (respectively, positive-definite). We writepId
+                                                           Pfor 2the identity matrix.      The Euclidean
+                                 n                                                     n
+Pn of x = (x1 , . . . , xn ) ∈ R is denoted by |x| =
+norm                                                          i xi . For x, y ∈ R we write x · y =
+                                                                                      n×n
+      x y
+  i=1 i i for  their standard scalar product,  and x ⊗ y  =  (x i yj )i,j=1,...,n ∈ R     for their tensor
+                                                                                 n
+product. The natural logarithm is denoted by log. A subset A ⊂ R is origin-symmetric if
+A = −A. All ellipsoids are assumed to be open and origin-symmetric. A random variable X is
+centered when EX = 0.
+    Throughout this paper, we write c, C, C̃, c′ , Ĉ, C̄ etc. for various positive universal constants
+whose value may change from one line to the next. We write C0 , C1 , c0 etc. – that is, the letters
+C or c with numerical subscripts – for positive universal constants that remain fixed throughout
+the paper. In proving Theorem 1.2, we may assume that the dimension n is sufficiently large;
+this is our standing assumption throughout the text.
+   Acknowledgement. I am grateful to Barak Weiss for interesting discussions and for his en-
+couragement. Supported by a grant from the Israel Science Foundation (ISF).
+
+
+
+
+                                                    5
+2    Constructing a stochastically evolving ellipsoid
+Let L ⊂ Rn be a discrete subset of Rn such that for any origin-symmetric ellipsoid E ⊂ Rn with
+E ∩ L ⊆ {0}, we have
+
+                           Voln (E) ≤ CL       and      |∂E ∩ L| ≤ C̃L ,                        (7)
+
+for some constants CL , C̃L > 0 depending only on L. We refer to such a discrete set L as a
+lattice-like set. The most important case is when L ⊂ Rn is a lattice; in this case the inequalities
+in (7) hold true with CL = 2n · Voln (Rn /L), by Minkowski’s first theorem, and with
+
+                                        C̃L = 2 · (2n − 1)                                      (8)
+
+by an elementary argument which we reproduce in the Appendix below. For a symmetric matrix
+A ∈ Rn×n
+       sym we consider the open set
+
+                                  EA = {x ∈ Rn ; Ax · x < 1} .                                  (9)
+
+Its boundary ∂EA is the collection of all x ∈ Rn with Ax · x = 1. The matrix A ∈ Rn×n
+                                                                                  sym is
+positive-definite if and only if the set EA is an ellipsoid, in which case
+
+                               Voln (EA ) = det(A)−1/2 · Voln (B n ).                          (10)
+
+When A is not positive-definite, necessarily Voln (EA ) = ∞. We say that an open subset E ⊆ Rn
+is L-free if E ∩ L ⊆ {0}. When we write that the matrix A ∈ Rn×nsym is L-free, we mean that the
+open set EA is L-free. It follows from (7) that the volume of an L-free ellipsoid is at most CL ,
+and that it contains at most C̃L points on its boundary.
+    A point belonging both to the boundary ∂EA and to the discrete set L is referred to as a
+contact point. The following lemma describes a continuous deformation of an L-free ellipsoid
+that keeps all of its contact points. We defer the standard proof to the Appendix.
+
+Lemma 2.1. Let Mt ∈ Rn×n   sym (t ≥ 0) be a family of matrices depending continuously on t ≥ 0,
+such that not all of the matrices are positive-definite. Assume that the matrix M0 ∈ Rn×nsym is
+positive-definite and L-free, and that for all t ≥ 0,
+
+                                     ∂EM0 ∩ L ⊆ ∂EMt ∩ L.                                      (11)
+
+Then the following hold:
+
+ (A) Denote
+
+            τ := sup { t ≥ 0 ; Ms is L-free with ∂EMs ∩ L = ∂EM0 ∩ L for all s ∈ [0, t] } .
+
+      Then 0 < τ < ∞.
+
+ (B) The symmetric matrix Mt is positive-definite and L-free for all 0 ≤ t ≤ τ .
+
+                                                 6
+ (C) We gained at least one additional contact point at time τ . That is,
+
+                                              ∂EM0 ∩ L ⊊ ∂EMτ ∩ L.                           (12)
+
+
+   We recall that the standard Brownian motion in a finite-dimensional, real, inner product
+space V is a centered, continuous, Gaussian process (Wt )t≥0 attaining values in V , with W0 = 0,
+and with independent increments1 , such that for all t > s ≥ 0 and a linear functional f : V → R,
+
+                                E|f (Wt − Ws )|2 = (t − s)∥f ∥2 .
+                                              p
+Here, ∥f ∥ = sup0̸=v∈V |f (v)|/∥v∥ and ∥v∥ = ⟨v, v⟩. We refer the reader e.g. to Le Gall [12],
+Øksendal [18] or Revuz and Yor [19] for background on Brownian motion and stochastic analy-
+sis.
+      The Dyson Brownian motion is a standard Brownian motion (Wt )t≥0 in the Euclidean space
+Rn×n            n×n
+ sym . For A ∈ Rsym consider the subspace
+
+
+                             FA = B ∈ Rn×n
+                                 
+                                       sym ; ∀x ∈ ∂EA ∩ L, Bx · x = 0 ,                      (13)
+
+where EA is defined in (9). We write πA : Rn×n      n×n
+                                           sym → Rsym for the orthogonal projection operator
+onto the subspace FA . The following lemma explains how to randomly evolve an L-free ellipsoid
+until we gain an additional contact point.
+
+Lemma 2.2. Let M0 ∈ Rn×n  +   be an L-free matrix with FM0 ̸= {0}. Let (Wt )t≥0 be a Dyson
+Brownian motion in Rn×n
+                    sym . For t ≥ 0 denote
+
+                                           Mt = M0 + πM0 (Wt ).                              (14)
+
+Then, with probability one, the random variable
+
+            τ := sup{ t ≥ 0 ; Ms is L-free with ∂EMs ∩ L = ∂EM0 ∩ L for all s ∈ [0, t] },
+
+is non-zero and finite. Moreover, almost surely, for 0 ≤ t ≤ τ the set EMt is an L-free ellipsoid,
+and
+                                    ∂EM0 ∩ L ⊊ ∂EMτ ∩ L.                                      (15)
+
+
+Proof. Since FM0 ̸= {0}, the linear projection πM0 : Rn×n            n×n
+                                                           sym → Rsym is not identically zero.
+Hence there exists x0 ∈ Rn such that πM0 (x0 ⊗ x0 ) ̸= 0. Almost surely, a Brownian motion in R
+does not remain bounded from below indefinitely. Therefore, almost surely
+
+                     lim inf πM0 (Wt )x0 · x0 = lim inf ⟨Wt , πM0 (x0 ⊗ x0 )⟩ = −∞.          (16)
+                       t→∞                           t→∞
+
+  1
+      i.e., Wt − Ws is independent of Ws − Wr for all 0 ≤ r < s < t.
+
+
+                                                        7
+It follows from (14) and (16) that almost surely, (Mt )t≥0 is not a family of positive-definite
+matrices. In order to verify all of the other assumptions of Lemma 2.1, we note that if x ∈
+∂EM0 ∩ L then by (13),
+
+                            Bx · x = 0                 for all B ∈ FM0 .                        (17)
+
+Recall that πM0 (Wt ) ∈ FM0 . Thus, by (17), for all t ≥ 0 and x ∈ ∂EM0 ∩ L,
+
+                       Mt x · x = M0 x · x + πM0 (Wt )x · x = M0 x · x = 1.
+
+Hence x ∈ ∂EMt ∩ L for all t ≥ 0. We have thus shown that almost surely, for all t ≥ 0,
+
+                                      ∂EM0 ∩ L ⊆ ∂EMt ∩ L.
+
+We have verified all of the assumptions of Lemma 2.1. We may therefore apply the lemma, and
+conclude that almost surely the random variable τ is finite and non-zero. From conclusion (B)
+of Lemma 2.1 we learn that almost surely, for all 0 ≤ t ≤ τ the set EMt is an L-free ellipsoid.
+Conclusion (C) of Lemma 2.1 implies (15).
+
+    Recall that the (completed) filtration associated with the Brownian motion (Wt )t≥0 is (Ft )t≥0 ,
+where Ft is the σ-algebra generated by the random variables (Ws )0≤s≤t , as well as by all sub-
+sets of all measurable null sets, see e.g. Le Gall [12, Chapter 3]. A stochastic process (At )t≥0
+is adapted to this filtration if for any fixed t ≥ 0, the random variable At is measurable with
+respect to Ft . It is a martingale if E[At |Fs ] = As for all t ≥ s ≥ 0. A stopping time τ is a
+random variable attaining values in [0, ∞) such that for any fixed t ≥ 0, the event {τ ≤ t} is
+measurable with respect to Ft . For example, the random variable τ from Lemma 2.2 is a stop-
+ping time. The following proposition describes our construction of the stochastically evolving
+ellipsoid associated with the lattice-like set L ⊂ Rn .
+
+Proposition 2.3. Let a0 > 0 be such that the matrix a0 · Id ∈ Rn×n is L-free. Let (Wt )t≥0 be
+a Dyson Brownian motion in Rn×nsym . Then there exists a continuous stochastic process (At )t≥0 ,
+                     n×n
+attaining values in Rsym and adapted to the filtration associated with (Wt )t≥0 , with the following
+properties:
+
+ (A) Abbreviate πt = πAt . Then there exist a bounded, integer-valued random variable M ≥ 0
+     and stopping times 0 = τ0 < τ1 < τ2 < . . . for which the following hold: for any fixed
+     i ≥ 1 and t > 0, if i ≤ M and t ∈ [τi−1 , τi ) then πt = πτi−1 and
+                                                                   
+                                 At = Aτi−1 + πt Wt − Wτi−1 .                           (18)
+
+ (B) For t ≥ τM we have At = AτM and πt = 0. Moreover, A0 = a0 · Id.
+
+ (C) Almost surely, for all t ≥ 0 the matrix At is positive-definite and L-free.
+
+ (D) Set Et := EAt . Then almost surely, ∂Es ∩ L ⊆ ∂Et ∩ L for all 0 ≤ s ≤ t.
+
+                                                 8
+ (E) Denote Ft := FAt . Then almost surely,
+
+                                       τ∗ := inf{t ≥ 0 ; Ft = {0}}                              (19)
+
+      is finite, and τ∗ = τM .
+
+Proof. We will recursively iterate the construction of Lemma 2.2. Set
+
+                                            A0 = a0 · Id,
+
+and τ0 = 0. We will inductively construct stopping times
+
+                                       0 = τ0 < τ1 < τ2 < . . .                                 (20)
+
+and symmetric matrices (Aτi )i≥1 such that almost surely, the random variable τi is finite and the
+matrix Aτi is a positive-definite, L-free matrix for all i. For the base of the induction, we note
+that the matrix Aτ0 is positive-definite and L-free, by assumption.
+     Let i ≥ 1 and suppose that τi−1 and Aτi−1 have been constructed such that almost surely τi−1
+is finite, and Aτi−1 is positive-definite and L-free. Let us construct τi and Aτi . If
+
+                                            Fτi−1 = {0}                                         (21)
+
+then we simply set At := Aτi−1 for t > τi−1 . We also define M := i − 1 and τM +j := τM + j for
+j ≥ 1, and end the recursive construction. By the induction hypothesis, Aτj is a positive-definite,
+L-free matrix for all j ≥ i. This completes the description of the recursion step in the case where
+(21) holds true. Suppose now that
+                                          Fτi−1 ̸= {0}.                                        (22)
+Define
+                                 (i)
+                            Wt := Wt+τi−1 − Wτi−1                 (t ≥ 0),                      (23)
+which is a standard Brownian motion in Rn×n
+                                        sym , or in other words, a Dyson Brownian motion. Set
+
+                                            M0 = Aτi−1 ,                                        (24)
+
+which is positive-definite and L-free by the induction hypothesis. We know that FM0 ̸= {0},
+thanks to (22). Denote
+                                                        (i)
+                                    Mt = M0 + πM0 (Wt ),                               (25)
+and apply Lemma 2.2. From the conclusion of the lemma, almost surely the stopping time
+
+   τi := τi−1 + sup{t ≥ 0 ; Ms is L-free with ∂EMs ∩ L = ∂EM0 ∩ L for all s ∈ [0, t]},          (26)
+
+is finite with τi > τi−1 . Moreover, almost surely EMt is an L-free ellipsoid for 0 ≤ t ≤ τi − τi−1 .
+Therefore, setting
+                            At := Mt−τi−1                for t ∈ (τi−1 , τi ]                  (27)
+
+                                                  9
+we see that At is positive-definite and L-free for t ∈ [τi−1 , τi ]. Almost surely, the matrix At
+depends continuously on t ∈ [τi−1 , τi ]. Furthermore, from conclusion (15) of Lemma 2.2 we
+learn that almost surely,
+                                   ∂EAτi−1 ∩ L ⊊ ∂EAτi ∩ L.                                  (28)
+This completes the description of the recursive construction of τi and Aτi for all i ≥ 0. It follows
+from (20) that along the way we defined the random matrix At for all 0 < t ≤ τM , via formula
+(27). For completeness, set
+                                   At = AτM       for t > τM .                                   (29)
+Thus, almost surely the stochastic process (At )t≥0 is well-defined and continuous. Let us discuss
+the basic properties of this construction.
+    We first claim that the random variable M , which is the number of steps in the construction,
+is a bounded random variable. Indeed, relation (28) holds true for all i = 1, . . . , M . Therefore,
+
+                           |∂EAτi ∩ L| ≥ i                    (i = 1, . . . , M ),                      (30)
+
+while the ellipsoid EAτi is L-free. It follows from (7) and (30) that almost surely M ≤ C̃L , and
+hence M is a bounded random variable. We conclude that the random variable τM is almost
+surely finite, being almost surely the sum of finitely many numbers.
+   Next, by the construction of At in (27), the matrix At is almost surely positive-definite and
+L-free for t ∈ [τi−1 , τi ] for all i = 1, . . . , M . It thus follows from (20) that At is positive-definite
+and L-free for t ∈ [0, τM ]. Observe that by (26) and (27), for any i = 1, . . . , M and t ∈ [τi−1 , τi ),
+
+                                        ∂EAt ∩ L = ∂EAτi−1 ∩ L.                                         (31)
+
+From (23), (24), (25), (27) and (31), for i = 1, . . . , M and t ∈ [τi−1 , τi ) we have Ft = Fτi−1 and
+                                               (i)
+                    At = Aτi−1 + πAτi−1 (Wt−τi−1 ) = Aτi−1 + πAt (Wt − Wτi−1 ).
+
+Since At depends continuously on t, and since At is constant for t ∈ [τM , ∞) by (29), conclusion
+(A) and conclusion (B) are proven. Note that the matrix At is determined by a0 , L and (Ws )0≤s≤t .
+In particular, the stochastic process (At )t≥0 is adapted to the filtration associated with the Dyson
+Brownian motion.
+    Conclusion (C) holds true as At is positive-definite and L-free for t ∈ [0, τM ], and At = AτM
+for t ∈ [τM , ∞). Conclusion (D) holds true in view of (28) and (31).
+   From our construction, if P(M = 0) > 0 then FA0 = {0}. In this case, actually M ≡ 0
+almost surely and conclusion (E) trivially holds with τ∗ = τM = 0, where τ∗ is defined in (19).
+Otherwise, M ≥ 1 almost surely. In this case, the subspace Ft = FAt is constant and different
+from {0} for t ∈ [τi−1 , τi ) and i = 1, . . . , M . We always have FτM = {0}. It thus follows that
+τ∗ = τM . Thus the stopping time τ∗ is almost surely finite, completing the proof of (E).
+
+
+
+                                                     10
+    We refer to the stochastic process (Et )t≥0 from Proposition 2.3 as the stochastically evolving
+ellipsoid. The volume of the L-free ellipsoid Et may increase or decrease with t, but it remains
+bounded at all times. In fact, it follows from (7), (10) and Proposition 2.3(C) that almost surely,
+
+                               det At ≥ cL                       for all t ≥ 0,               (32)
+
+with cL = (CL /Voln (B n ))−2 . The Itô integral interpretation of conclusions (A) and (B) of
+Proposition 2.3 is given in the following:
+Corollary 2.4. Under the notation and assumptions of Proposition 2.3, for all t ≥ 0,
+                                               Z t
+                                At = a0 · Id +     πs (dWs ).                                 (33)
+                                                             0
+
+Thus A0 = a0 · Id and we have the stochastic differential equation
+
+                                          dAt = πt (dWt ).                                    (34)
+
+
+Proof. The Itô integral on the right-hand side of (33) may be defined as
+                         Z t                           NP
+                                                       X                      
+                               πs (dWs ) = lim               πti−1 Wti − Wti−1 ,              (35)
+                          0               ε(P )→0
+                                                       i=1
+
+where P = {0 = t0 < t1 < . . . < tNP = t} is a non-random partition of [0, t] into NP intervals
+and ε(P ) = max1≤i≤NP |ti − ti−1 |. For a fixed t > 0, the convergence of the Rn×n      sym -valued
+random variables in (35) is in the sense of L2 . See e.g. [18, Chapter 3] for explanations on the
+construction of the Itô integral using L2 -convergence, as well as for the fact that by modifying
+the collection of random variables
+                                        Z t           
+                                              πs (dWs )
+                                             0                   t≥0
+                                                       Rt
+on a null set, we may assume that the map t → 0 πs (dWs ) is almost-surely continuous in [0, ∞).
+In order to prove (33), we use conclusions (A) and (B) of Proposition 2.3. By these conclusions,
+if Q = {0 = s0 < s1 < . . . < sNQ = t} is a random partition of [0, t] into NQ intervals such that
+τi ∈ Q for all i = 1, . . . , M with τi ≤ t, then,
+                                                 NQ
+                                                 X                      
+                               At = a0 · Id +          πsi−1 Wsi − Wsi−1 .                    (36)
+                                                 i=1
+
+Now (33) follows from (35) and (36) by approximating P with a refined partition that contains
+all of the τi ’s that lie in the interval [0, t]. Indeed, since M is a bounded random variable, the
+approximation error can be made arbitrarily small in L2 . Finally, equation (34) is simply the
+stochastic differential equation rewriting of (33).
+
+
+                                                       11
+3     The shape and volume of the evolving ellipsoid
+Let L ⊂ Rn be a lattice. Assume that a0 > 0 is such that the matrix
+
+                                                a0 · Id ∈ Rn×n
+
+is L-free. Let (At )t≥0 be the stochastic process constructed in Proposition 2.3, driven by the
+Dyson Brownian motion (Wt )t≥0 in Rn×nsym .
+
+                                                                         (1)               (2)
+Lemma 3.1. There exist two Dyson Brownian motions (Wt )t≥0 and (Wt )t≥0 in Rn×n
+                                                                            sym such
+that for all t ≥ 0,
+                                              (1)   (2)
+                                            Wt + Wt
+                             At = a0 · Id +             .                       (37)
+                                                  2
+
+
+Proof. We use an idea that is attributed to Bernard Maurey, see Eldan and Lehec [9, Proposition
+4]. Recall from Proposition 2.3 the linear map
+
+                                           πt : Rn×n    n×n
+                                                 sym → Rsym ,
+
+which is the orthogonal projection operator onto the subspace of all matrices B ∈ Rn×n sym satisfy-
+ing Bx · x = 0 for all x ∈ ∂Et ∩ L. Almost surely, for all t ≥ 0 the linear map πt is a symmetric
+operator and
+                                         0 ≤ πt ≤ Id,
+in the sense of symmetric operators on the Euclidean space Rn×n   sym . It follows from Corollary 2.4
+                                  n×n
+that (At )t≥0 is a martingale in Rsym . Its quadratic variation process is
+                                Z t              Z t
+                       [A]t =         πs2 ds =         πs ds.                   (t > 0).         (38)
+                                 0                0
+
+Denote π̃t = Id − πt : Rn×n    n×n
+                        sym → Rsym and set
+                                           Z t                  Z t
+                                  (1)
+                                Wt =             πs (dWs ) +          π̃s (dWs )
+                                            0                    0
+
+and                                       Z t                   Z t
+                                  (2)
+                                Wt =             πs (dWs ) −          π̃s (dWs ).
+                                            0                    0
+         (1)             (2)
+Thus (Wt )t≥0 and (Wt )t≥0 are well-defined, continuous martingales in Rn×n
+                                                                        sym , with
+                                                 Z t
+                          (1)  (2)
+                        Wt + Wt = 2                    πs (dWs ) = 2(At − a0 · Id),
+                                                  0
+
+where the last passage follows from Corollary 2.4. This proves the desired conclusion (37). Re-
+call that Paul Lévy characterized standard Brownian motion as the unique continuous martingale
+
+                                                        12
+starting from zero whose quadratic variation process is almost surely t · Id for all t > 0. See e.g.
+[12, Theorem 5.12]. The quadratic variation processes of our two martingales satisfy, for t > 0,
+                                         Z t
+                                 (1)
+                             [W ]t =         (πs + π̃s )2 ds = t · Id
+                                                  0
+
+and                                              Z t
+                                    (2)
+                               [W         ]t =         (πs − π̃s )2 ds = t · Id.
+                                                  0
+           (1)  (2)                                                                     (1)         (2)
+Note that W0 = W0 = 0.      Thus, by Lévy’s characterization, both (Wt )t≥0 and (Wt )t≥0
+are standard Brownian motions in Rn×n
+                                  sym . In other words, both stochastic processes are Dyson
+Brownian motions.
+
+   Write ∥A∥op = sup0̸=x∈Rn |Ax|/|x| for the operator norm of the matrix A ∈ Rn×n .
+                                    √
+Corollary 3.2. For any t > 0 and r ≥ tn,
+                          P (∥At − a0 · Id∥op ≥ C0 r) ≤ C exp(−r2 /t),
+where C, C0 > 0 are universal constants.
+Proof. From Lemma 3.1, for any r > 0,
+                                                                                  
+                                                          (1)   (2)
+                                                        Wt + W t
+            P (∥At − a0 · Id∥op ≥ r) = P                                     ≥ r
+                                                               2
+                                                                         op
+                                                                               r               !
+                                                                                   tn
+                                           ≤ 2P (∥Wt ∥op ≥ r) = 2P                    ∥Γ∥op ≥ r ,
+                                                                                    2
+
+where Γ is a Gaussian Orthogonal Ensemble (GOE) random matrix. This means that Γ =
+(Γij )i,j=1,...,n ∈ Rn×n
+                     sym is a random symmetric matrix such that (Γij )i≤j are independent, cen-
+tered Gaussian random variables, with EΓ2ij = (1 + δij )/n. It is well-known and proven by an
+epsilon-net argument (e.g., Vershynin [32, Corollary 4.4.8]) that for s ≥ 1,
+                                 P (∥Γ∥op ≥ Cs) ≤ 4 exp(−s2 n)
+                                                                         √
+for a universal constant C > 0. The corollary is proven by setting s = r/ tn.
+
+   Corollary 3.2 implies that if t < c/n and a0 ≥ 1/2, then the ellipsoid Et is typically sand-
+wiched between two concentric Euclidean balls whose radii r1 < r2 satisfy r2 /r1 ≤ C. Our next
+goal is to study the volume growth of the ellipsoid Et , or equivalently, the decay of the determi-
+nant of the positive-definite matrix At . To this end we consider the non-negative, integer-valued
+random variable
+                               Nt = dim(Ft )                 (t ≥ 0)                           (39)
+where Ft = FAt is defined in (13) and in Proposition 2.3.
+
+                                                          13
+Lemma 3.3. For any fixed T > 0,
+                                                          Z T
+                                                 1
+                                                                  E ∥At ∥−2
+                                                                               
+                       E log det AT ≤ n log a0 −                         op · Nt dt.
+                                                 2          0
+
+
+
+Proof. For two fixed matrices P, B ∈ Rn×n
+                                      sym with P being positive-definite, we have the Taylor
+expansion as ε → 0,
+
+                                                                     ε2
+            log det(P + εB) = log det P + ε Tr[P −1 B] −                Tr[(P −1 B)2 ] + O(ε3 ).
+                                                                     2
+Denote the eigenvalues of P , repeated according to their multiplicity, by λ1 , . . . , λn ∈ (0, ∞).
+Then for any orthonormal basis of eigenvectors u1 , . . . , un ∈ Rn corresponding to these eigen-
+values,
+                                          n                     n
+            d2                         X     (Bui · uj )2    X     ⟨B, ui ⊗s uj ⟩2
+                log det(P + εB)     =−                    =−                       ,
+            dε2                 ε=0    i,j=1
+                                               λi λj         i,j=1
+                                                                        λi λj
+
+where x ⊗s y = (x ⊗ y + y ⊗ x)/2 for x, y ∈ Rn . Observe that (ui ⊗s uj )i≤j is an orthogonal
+basis of Rn×n                 2                                                   n×n    n×n
+          sym with |ui ⊗s uj | = (1 + δij )/2. Therefore, for any linear map S : Rsym → Rsym ,
+
+                                         n
+                                         X
+                               Tr[S] =           ⟨S(ui ⊗s uj ), ui ⊗s uj ⟩ .
+                                         i,j=1
+
+We thus have convenient representations for the first and second derivatives of the function
+F (X) = log det X, which is a smooth function in the cone of symmetric, positive-definite ma-
+trices. Our next step is to apply the Itô formula (e.g. [12, Section 5.2]) for the martingale (At )t≥0
+and the function F . Recall from Corollary 2.4 that
+
+                                            dAt = πt (dWt ),
+
+and that πt : Rn×n        n×n
+                sym → Rsym is an orthogonal projection. Almost surely, for all t > 0 the matrix
+At is positive definite. Hence the remark in [12, Section 5.2] applies and we obtain that almost
+surely, for t > 0
+                                             Z t
+                                                                    1 t
+                                                                      Z
+                                                   −1
+                   log det At = log det A0 +     ⟨As , πs (dWs )⟩ −      δs ds,             (40)
+                                              0                     2 0
+where                                       n
+                                            X |πt (ui ⊗s uj )|2
+                                     δt =                             ,
+                                            i,j=1
+                                                          λi λj
+
+and λ1 , . . . , λn ∈ (0, ∞) are the eigenvalues of At while u1 , . . . , un ∈ Rn constitute a cor-
+responding orthonormal basis of eigenvectors. We would like to obtain a lower bound on the
+
+                                                     14
+expectation of the expression in (40). As for the last summand in (40), since λi ≤ ∥At ∥op for
+all i, we have
+                 n                                n
+        1     X
+                                    2    1     X                                     1
+ δt ≥      2
+                    |πt (ui ⊗s uj )| =      2
+                                                     ⟨πt (ui ⊗s uj ), ui ⊗s uj ⟩ =          ·Tr[πt ]. (41)
+      ∥At ∥op i,j=1                    ∥At ∥op i,j=1                               ∥At ∥2op
+
+We would like to show that the stochastic integral in (40) has zero expectation. To this end, we
+will show that the local martingale
+                    Z t                    Z t
+                          −1
+            Mt =        ⟨As , πs (dWs )⟩ =     ⟨πs (A−1
+                                                     s ), dWs ⟩             (t ≥ 0)         (42)
+                      0                        0
+
+is in fact a martingale. Indeed, for t > 0,
+                                                                   2(n−1)
+                                                              ∥At ∥op           n
+       E|πt (A−1  2     −1 2         −1 2
+              t )| ≤ E|At | ≤ n · E∥At ∥op ≤ n · E                          ≤       · E∥At ∥2(n−1)
+                                                                                            op     ,
+                                                               det2 At          c2L
+
+where we used (32) in the last passage. By Corollary 3.2, for any fixed t > 0, the random variable
+∥At ∥op has a sub-gaussian tail, and hence,
+                                                         √ 2(n−1)
+                                E∥At ∥2(n−1)
+                                       op    ≤ Cn (a 0 +   t)
+
+for some constant Cn depending only on n. It follows that for t > 0,
+                                   Z t
+                                 E     |πs (A−1   2
+                                              s )| ds < ∞.
+                                          0
+
+This implies that (Mt )t≥0 as defined in (42) is indeed a martingale, see [12, Section 5.1.1] or [18,
+Chapter 3]. Since EMT = M0 = 0 and A0 = a0 · Id, it follows from (40) and (41) that
+
+                                      1 T                        1 T
+                                        Z                          Z
+       E log det AT = log det A0 −           Eδt dt ≤ n log a0 −        E∥At ∥−2op · Tr[πt ]dt.
+                                      2 0                        2 0
+
+Since πt is the orthogonal projection operator onto the subspace Ft ⊆ Rn×n
+                                                                       sym we have Tr[πt ] =
+dim(Ft ) = Nt , and the lemma is proven.
+
+   Recall the L-free evolving ellipsoid Et = EAt from Proposition 2.3.
+
+Proposition 3.4. Fix 0 < T ≤ 20 · n−5/3 and assume that 1 ≤ a0 ≤ 1 + 10/n. Then,
+                                                           Z T
+                                             n2 T   1
+                          E log det AT ≤ C −      +              E|∂Et ∩ L|dt,
+                                              4     4        0
+
+where C > 0 is a universal constant.
+
+
+                                                   15
+Proof. Fix 0 < t ≤ T and let St be the event that
+                                                            √
+                                       ∥At − a0 · Id∥op ≤ C0 tn,
+
+where C0 > 0 is the constant from Corollary 3.2. Let 1St be the indicator of St , that equals 1 if
+the event St occurs, and that vanishes otherwise. Then,
+                                                                √ −2
+               E ∥At ∥−2                      −2
+                                                 
+                       op · Nt ≥ E 1St ∥At ∥op · Nt ≥ (a0 + C tn) E[1St Nt ]
+                                           √
+                                 = (a0 + C tn)−2 (E[Nt ] − E[(1 − 1St )Nt ]) .               (43)
+
+Since Nt = dim(Ft ) ≤ n(n + 1)/2 ≤ n2 , by Corollary 3.2,
+                                                                          √
+          E[(1 − 1St )Nt ] ≤ n2 E[1 − 1St ] = n2 · P(∥At − a0 · Id∥op > C0 tn) ≤ Cn2 e−n .
+
+Therefore, by using (43) and the inequalities |a0 − 1| ≤ C/n and Nt ≤ n2 ,
+                                 √                                         √
+    E ∥At ∥−2                  ′
+                                   tn − C/n)E[Nt ] − C̃e−n/2 ≥ E[Nt ] − C ′ t · n5/2 − C̄n.
+                  
+            op · Nt ≥ (1 − C
+
+By integrating over t and recalling that T ≤ Cn−5/3 we thus obtain
+     Z T                        Z T                                 Z T
+                 −2                                ′ 3/2 5/2
+                        
+         E ∥At ∥op · Nt dt ≥         E [Nt ] dt − C T n − T · C̄n ≥     E [Nt ] dt − Ĉ.
+      0                            0                                           0
+
+Therefore, from Lemma 3.3,
+                                              Z T                                  Z T
+                                      1                                     1
+                                                    E ∥At ∥−2            ′
+                                                                 
+     E log det AT ≤ n log(1 + 10/n) −                      op · Nt dt ≤ C −              E [Nt ] dt.
+                                      2         0                           2       0
+
+The subspace Ft = FAt is defined in (13) as the orthogonal complement in Rn×n
+                                                                          sym to the sub-
+space E spanned by x ⊗ x (x ∈ ∂Et ∩ L). The dimension of the subspace E is at most
+|∂Et ∩ L|/2, since ∂Et ∩ L = −(∂Et ∩ L) while 0 ̸∈ ∂Et ∩ L. Therefore,
+                                                             n(n + 1) |∂Et ∩ L|
+                 Nt = dim(Ft ) = dim(Rn×n
+                                      sym ) − dim(E) ≥               −          .
+                                                                2         2
+Consequently,
+                                 Z T                                     Z T
+                            ′1                           ′ n(n + 1) 1
+          E log det AT ≤ C −            E [Nt ] dt ≤ C − T         +           E|∂Et ∩ L|dt,
+                             2     0                          4      4    0
+
+completing the proof.
+
+Remark 3.5. In the notation of Proposition 2.3, for t = τ∗ = τM the L-free ellipsoid Et ⊂ Rn
+almost surely satisfies
+                                   |∂Et ∩ L| ≥ n(n + 1).                                 (44)
+Indeed, since Ft = {0} by Proposition 2.3(B), we know that the matrices x⊗x (x ∈ ∂Et ∩L) span
+Rn×n
+  sym . The number of such distinct matrices is at most |∂Et ∩ L|/2, since ∂Et ∩ L = −(∂Et ∩ L).
+Thus (44) follows from the fact that dim(Rn×n
+                                           sym ) = n(n + 1)/2.
+
+
+                                                    16
+4    Lattice points on the boundary of the evolving ellipsoid
+We keep the notation and assumptions of the previous section. Thus L ⊂ Rn is a fixed lattice,
+a0 > 0 is such that the matrix a0 · Id is L-free, and we study the stochastic process (At )t≥0
+introduced in Proposition 2.3. The following proposition is a step toward showing that, for a
+typical lattice L ⊂ Rn , the number of lattice contact points of the L-free ellipsoid Et = EAt is
+usually at most
+                                         C exp(n2 t/8).
+Proposition 4.1. For any fixed T > 0 and 0 ̸= x ∈ L,
+                                                            
+                                                  1        1
+                       P(x ∈ ∂ET ) ≤ 2P Z ≥ √         a0 − 2     ,
+                                                   T      |x|
+where Z ∼ N (0, 1) is a standard Gaussian random variable.
+Proof. Since the matrix a0 ·Id is L-free, necessarily a0 |x|2 ≥ 1. If a0 |x|2 = 1 then the conclusion
+of the lemma holds trivially, so let us assume that a0 |x|2 > 1. For t ≥ 0 denote
+
+                                Mt = At x · x − 1 = ⟨At , x ⊗ x⟩ − 1.
+
+If Mt > 0 then x ̸∈ ∂Et , and hence
+                                                                                       
+                      P(x ∈ ∂ET ) ≤ P(MT ≤ 0) ≤ P                             inf Mt ≤ 0 .        (45)
+                                                                            0≤t≤T
+
+By Corollary 2.4,
+                          dMt = ⟨πt (dWt ), x ⊗ x⟩ = ⟨dWt , πt (x ⊗ x)⟩.
+Thus (Mt )t≥0 is a continuous martingale with M0 = a0 |x|2 − 1 > 0. Its quadratic variation is
+given by                     Z        t          Z                    t
+                                                     2
+                      [M ]t =             |πs (x ⊗ x)| ds ≤               |x ⊗ x|2 ds = t|x|4 ,   (46)
+                                  0                               0
+where we used the fact that πs is an orthogonal projection. As in [12, Section 5.3.2], for t ≥ 0
+denote
+                                  Rt = inf{s ≥ 0 ; [M ]s ≥ t},                               (47)
+where the infimum of an empty set is defined as +∞. Almost surely, the function Rt is non-
+decreasing in t and MRt is continuous in t in the set {t ≥ 0 ; Rt < ∞}. The Dambis-Dubins-
+Schwartz Theorem (e.g. [12, Theorem 5.13] or [19, Chapter V]) states that there exists a standard
+Brownian motion (Bt )t≥0 in R such that for all t ≥ 0,
+
+                                                MRt − M0 = Bt
+
+whenever Rt < ∞. It follows from (46) and (47) that Rt ≥ t/|x|4 . Consequently, almost surely,
+
+                            inf       [M0 + Bt ] ≤          inf       MRt ≤ inf Mt ,
+                         0≤t≤T |x|4                      0≤t≤T |x|4              0≤t≤T
+                                                           Rt <∞
+
+
+
+                                                         17
+where we used the continuity of MRt in the last passage. Thus, from (45),
+                                                                  
+                        P(x ∈ ∂ET ) ≤ P        inf 4 [M0 + Bt ] ≤ 0 .
+                                               0≤t≤T |x|
+
+
+By the reflection principle for the standard Brownian motion (e.g. [19, Section III.3]),
+                                                             !
+                                                                                       
+        P       inf 4 [M0 + Bt ] ≤ 0 = P        sup Bt ≥ M0 = 2P BT |x|4 ≥ M0 .
+            0≤t≤T |x|                          0≤t≤T |x|4
+
+                                         √
+                                          T |x|2 · Z. Therefore,
+The law of BT |x|4 is the same as the law of
+                            √                        
+                                                               1
+                                                                  
+                                                                         1
+                                                                            
+                                    2
+           P(x ∈ ∂ET ) ≤ 2P    T |x| · Z ≥ M0 = 2P Z ≥ √            a0 − 2     .
+                                                                T       |x|
+
+
+
+   For r ≥ 0 denote                              (              )
+                                                            2
+                                                     1 e−r /2
+                                  Φ(r) = min          ,√            ,                      (48)
+                                                     2 2π · r
+with Φ(0) = min{1/2, +∞} = 1/2. It is well-known that if Z is a standard Gaussian random
+variable, then for r ≥ 0,
+                           Z ∞                       Z ∞              
+                        1       −x2 /2            1 1     x −x2 /2
+         P(Z ≥ r) = √          e       dx ≤ min    ,√        ·e      dx = Φ(r).      (49)
+                         2π r                     2 2π r r
+
+For t ≥ 0 we define                                √
+                            Dt = {x ∈ Rn ; (a0 − C0 tn)|x|2 < 1},                          (50)
+where C0 > 0 is the universal constant from Corollary 3.2. For t > 0 we consider the non-
+negative number                                            
+                                    X          1          1
+                        Kt (L) =           Φ √ a0 − 2            .                   (51)
+                                 0̸=x∈L∩Dt
+                                                t        |x|
+
+Proposition 4.2. For any t > 0,
+
+                                 E|∂Et ∩ L| ≤ 2Kt (L) + Ce−cn ,
+
+where C, c > 0 are universal constants.
+
+Proof. By the linearity of expectation and Proposition 4.1,
+                                                                           
+                             X                              X      1      1
+      E|∂Et ∩ L ∩ Dt | =           P(x ∈ ∂Et ) ≤ 2           P Z ≥ √ a0 − 2     ,
+                         0̸=x∈L∩Dt                 0̸=x∈L∩Dt
+                                                                    t    |x|
+
+
+                                                 18
+where Z is a standard Gaussian random variable. The matrix a0 ·Id is L-free. Thus a0 −1/|x|2 ≥
+0 for x ∈ L, and we may use the bound (49) and the definition (51) of Kt (L) to conclude that
+
+                                    E|∂Et ∩ L ∩ Dt | ≤ 2Kt (L).                              (52)
+
+We claim that
+                              P (∂Et ∩ L ∩ Dt ̸= ∂Et ∩ L) ≤ Ce−n .                           (53)
+Indeed, it suffices to prove that
+
+                                    P Et ⊆ Dt ≥ 1 − Ce−n ,
+                                             
+
+where Et ⊂ Rn is the closure of the ellipsoid Et = EAt ⊂ Rn . Equivalently, we need to show that
+                                            √  
+                          P At > a0 − C0 tn Id ≥ 1 − Ce−n .
+
+This follows from Corollary 3.2, proving (53). Recall from (8) that |∂Et ∩ L| ≤ 2 · (2n − 1) as Et
+is an L-free ellipsoid and L ⊂ Rn is a lattice. Thus, from (52) and (53),
+
+          E|∂Et ∩ L| ≤ P (∂Et ∩ L ∩ Dt ̸= ∂Et ∩ L) · 2 · (2n − 1) + E|∂Et ∩ L ∩ Dt |
+                     ≤ C(2/e)n + 2Kt (L),
+
+completing the proof.
+
+    In view of Proposition 3.4 and Proposition 4.2, we would like to understand how large Kt (L)
+is for a typical lattice L. Recall that the parameter Kt (L) is the sum of the function
+                                                            
+                                                1          1
+                                     x 7→ Φ √ a0 − 2                                       (54)
+                                                 t        |x|
+over all non-zero lattice points in a certain Euclidean ball. In the next lemma we analyze the
+integral of the function from (54) over a spherical shell approximating this ball. This lemma
+will subsequently be combined with the Siegel summation formula, which states that for random
+lattices, the expectation of such a sum equals the corresponding integral. Recall that Voln (B n )
+is the volume of the n-dimensional unit ball.
+Lemma 4.3. Let t > 0. Assume that 0 < t ≤ 20n−2 · log n and 1 ≤ a0 ≤ 1 + 10/n. Consider
+the spherical shell
+                                                                
+                                     n   1      2         1
+                    R = Rt = x ∈ R ;       ≤ |x| <           √     ,               (55)
+                                        a0           a0 − C0 tn
+where C0 > 0 is the universal constant from Corollary 3.2. Then,
+                     Z                    
+                              1          1                2
+                        Φ √ a0 − 2             dx ≤ Cen t/8 · Voln (B n ),
+                      R        t        |x|
+where C > 0 is a universal constant.
+
+                                                19
+                                               √
+Proof. Denote κn = Voln (B n ) and a1 = a0 − C0 tn. Integrating in polar coordinates,
+                                                                                Z 1/√a1
+                                                                                                     a0 − 1/r2
+                     Z                                                                                          
+                                     1              1
+            I :=             Φ       √         a0 − 2               dx = nκn                Φ           √                 rn−1 dr.
+                         R             t           |x|                                √
+                                                                                    1/ a0                 t
+
+Changing variables y = t−1/2 (a0 − 1/r2 ) we see that
+             √ Z √                                 √       Z C0 √n
+         nκn t C0 n            Φ(y)            nκn t − n+2               Φ(y)
+    I=                          √ n+2 dy =            a0 2
+                                                                         √      n+2 dy.
+            2      0     (a0 − ty) 2              2         0      (1 − y t/a0 ) 2
+                                                    √            √                  √
+Recall that a0 ≥ 1 while t ≤ 20n−2 · log n. Thus y t/a0 ≤ y t < 1 for all y ∈ (0, C0 n),
+assuming that n exceeds a certain given universal constant. Consequently,
+                        √ Z √                             √
+                 I     n t C0 n          Φ(y)            n t
+                    ≤                      √ n+2 dy =         · (I1 + I2 + I3 ) ,   (56)
+                 κn     2 0          (1 − y t) 2           2
+
+where I1 is the integral from
+                           √ 0 to 1, where I2 is the integral from 1 to log n and where I3 is the
+integral from log n to C0 n. Begin by bounding I1 . To this end we will use the elementary
+inequality 1 − x ≥ exp(−2x) for 0 < x ≤ 1/2. Since Φ(y) ≤ 1/2 and t ≤ 20n−2 · log n,
+                                                                                                                                  2
+                 Z 1
+                             Φ(y)        1    √ n+2          √       √       en t/8
+         I1 =                  √ n+2 dy ≤ (1 − t)− 2 ≤ e(n+2) t ≤ Cen t ≤ C ′ √ ,                                                            (57)
+                     0   (1 − y t) 2     2                                    n t
+                                                                      2
+where we used the bound ex ≤ Cx−1 · ex /8 for x > 0, as well as our standing assumption
+√ n is −1
+that    sufficiently
+            √        large. Next, we bound I3 using the same elementary inequality. Since
+  t ≤ 5n · log n,
+        Z C0 √n                    √
+                                                       Z ∞                    √
+                                                                                                              Z ∞
+                                                                   −y 2 /2+2Cy log n             2C 2 log n                              2
+ I3 ≤             Φ(y)e      (n+2)y t
+                                            dy ≤               e                       dy = e                                 √
+                                                                                                                                      e−x /2 dx.
+         log n                                         log n                                                      log n−2C log n
+
+                                                   ′    2
+The last integral is at most C ′ e−c log n by a standard bound for the Gaussian tail such as (49)
+above. Consequently,
+                                                                  2
+                                         2      ′   2           en t/8
+                            I3 ≤ C ′ e2C log n−c log n ≤ C̄ ≤ Ĉ √ ,                         (58)
+                                                                 n t
+                 2
+as c ≤ x−1 ·ex /8 for x > 0. For the estimation of the integral I2√we use the elementary
+                                                                               √         inequality
+1 − x ≥ exp(−x − x2 ) for 0 < x < 1/2, as well as the bound t ≤ 5n−1 · log n. This yields
+                             Z log n                                      Z log n                √
+                                               Φ(y)                                         (n+2) t
+                                                                                                    y+
+                                                                                                       (n+2)y 2 t
+                     I2 =                        √ n+2 dy ≤                         Φ(y)e      2          2              dy
+                                 1         (1 − y t) 2                     1
+                                     Z log n      2                                    Z log n                √      2
+                                 ′             e−y /2 n√t y         2                            e−(y−n t/2) /2
+                         ≤C                          e 2 dy = C ′ en t/8                                        dy.
+                                      1          y                                      1              y
+
+
+                                                                          20
+Therefore,
+                               "Z    √                                 √         #
+                                    n t/4                     Z ∞          2
+                    ′ n2 t/8
+                                                 √
+                                            −(y−n t/2)2 /2e−(y−n t/2) /2
+             I2 ≤ C e               e          dy + √                    dy
+                               1                    n t/4        y
+                                            4 √
+                                                            2
+                                    √                     en t/8
+                                                  
+                     n2 t/8
+                ≤ C̄e        P(Z ≥ n t/4) + √ · 2π ≤ C̃ √ ,                                (59)
+                                           n t             n t
+where Z is a standard Gaussian
+                        √      random variable,
+                                       √        and we used a standard tail estimate such as
+(49) which gives P(Z ≥ n t/4) ≤ C/(n t). To summarize, by (56), (57), (58) and (59),
+                                   √
+                            I     n t                      2
+                               ≤      [I1 + I2 + I3 ] ≤ Cen t/8 ,
+                            κn     2
+completing the proof.
+
+Remark 4.4. When T = 16n−2 · log n, most of the contribution to the integral in Lemma 4.3
+comes from points x ∈ Rn with
+                                                   √
+                                        log n          log n
+                            |x| − 1 + 4         ≤C           ,                       (60)
+                                          n             n
+as can be seen from the proof. When L ⊂ Rn is√a random, uniformly distributed lattice as in the
+next section, there will typically be about n4 eC log n lattice points satisfying (60).
+
+
+5    Random lattices
+Write Xn for the space of all lattices L ⊂ Rn with
+                                       Voln (Rn /L) = Voln (B n ).
+We emphasize that our normalization is not that of covolume one lattices, but rather we consider
+lattices whose covolume is the volume of the Euclidean unit ball. The space Xn is a homoge-
+neous space under the action of the group SLn (R) = {g ∈ Rn×n ; det(g) = 1}, where the action
+of g ∈ SLn (R) on the lattice L ⊂ Rn is the lattice
+                                        g.L = {g(x) ; x ∈ L}.
+Minkowski and Siegel [20] discovered that there is a unique Haar probability measure on Xn
+which is invariant under the action of SLn (R). When we say that L ⊂ Rn is a random lattice
+distributed uniformly in Xn , we refer to the Haar probability measure on Xn . For more infor-
+mation on random lattices we refer the reader e.g. to Gruber and Lekkerkerker [11, Section 19.3]
+or to Marklof [17]. Throughout this section we set
+                                            a0 := (1 − 1/n)−2 .                            (61)
+Clearly 1 ≤ a0 ≤ 1 + 10/n, as required in order to apply Proposition 3.4 and Lemma 4.3. Recall
+the parameter Kt (L) ≥ 0 that is defined in (51) for any lattice L ⊂ Rn and any time t > 0.
+
+                                                     21
+Proposition 5.1. Let 0 < T ≤ 20n−2 · log n. Then there exists a lattice L ∈ Xn such that
+a0 |x|2 > 1 for any 0 ̸= x ∈ L and
+                                   Z T
+                                                  C     2
+                                       Kt (L)dt ≤ 2 · en T /8 ,                     (62)
+                                    0            n
+where C > 0 is a universal constant.
+Proof. Let L ∈ Xn be a random, uniformly distributed lattice. The Siegel summation for-
+mula [20] states that for any measurable function φ : Rn → [0, +∞),
+                                                            Z
+                                   X               1
+                               E        φ(x) =            ·    φ.                  (63)
+                                 0̸=x∈L
+                                               Voln (B n ) Rn
+
+Write f (x) = 1 if |x| ≤ 1 − 1/n and f (x) = 0 otherwise. By (63),
+                                                  Z
+                          X                1                        1
+                      E        f (x) =        n
+                                                ·   f = (1 − 1/n)n ≤ .
+                        0̸=x∈L
+                                       Voln (B ) Rn                 e
+
+Hence, by the Markov inequality,
+                                                                 1
+                                P (∃0 ̸= x ∈ L ; |x| ≤ 1 − 1/n) ≤ .                         (64)
+                                                                 e
+Let 0 < t ≤ T , and let R = Rt ⊆ Rn be the spherical shell defined in (55). Denote
+                                                              
+                                       X         1           1
+                          K̃t (L) =          Φ √ a0 − 2              ,                      (65)
+                                    0̸=x∈L∩R
+                                                  t         |x|
+                                               t
+
+
+
+i.e., the difference between K̃t (L) and Kt (L) is that we sum over the spherical shell Rt rather
+than over the ball Dt . According to (63) and Lemma 4.3,
+                                                         
+                                 X           1          1
+                 EK̃t (L) = E           Φ √ a0 − 2
+                              0̸=x∈L∩Rt
+                                              t        |x|
+                                         Z                   
+                                 1                1         1                2
+                          =         n
+                                       ·     Φ √ a0 − 2           dx ≤ C1 en t/8 .
+                            Voln (B ) Rt           t       |x|
+
+Since K̃t (L) is non-negative, we may apply Fubini’s theorem and conclude that
+                          Z T                 Z T
+                                                    2        8C1    2
+                        E      K̃t (L)dt ≤ C1     en t/8 dt ≤ 2 · en T /8 .
+                           0                   0              n
+By the Markov inequality,
+                                Z T                              
+                                                   16C1 n2 T /8        1
+                            P          K̃t (L)dt ≥     ·e             ≤ .                   (66)
+                                   0                n2                 2
+
+                                                   22
+Since 1/2 + 1/e < 1, we conclude from (64) and (66) that there exists a lattice L ∈ Xn such
+that |x| > 1 − 1/n for all 0 ̸= x ∈ L and such that
+                                  Z T
+                                                  16C1 n2 T /8
+                                      K̃t (L)dt <      ·e      .                       (67)
+                                   0                n2
+
+From (61) we thus see that a0 |x|2 > 1 for any 0 ̸= x ∈ L. Therefore the matrix a0 · Id is L-free,
+and from (50) and (55) we see that
+
+                 (L \ {0}) ∩ Rt = (L \ {0}) ∩ Dt              for any 0 < t ≤ T.
+
+Consequently, from (51) and (65),
+
+                          K̃t (L) = Kt (L)                 (0 < t ≤ T ).
+
+The desired conclusion (62) thus follows from (67).
+
+    Let L ⊂ Rn be the lattice whose existence is guaranteed by Proposition 5.1. Thus the matrix
+a0 · Id is L-free. We may therefore apply Proposition 2.3, and consider the stochastic process
+
+                                             (At )t≥0
+
+of positive-definite, symmetric n × n matrices. Recall that almost surely, for any t > 0 the
+ellipsoid Et = EAt is L-free.
+Lemma 5.2. Set T = 16n−2 · log n. Then with positive probability,
+                                                    C
+                                         det AT ≤      ,
+                                                    n4
+for a universal constant C > 0.
+Proof. From Proposition 4.2 and Proposition 5.1, for any t > 0,
+       Z T                Z T
+                                                 ′
+                                                          2C   2               ′
+           E|∂Et ∩ L|dt ≤       2Kt (L) + C ′ e−c n dt ≤ 2 · en T /8 + C ′ T e−c n ≤ C̃,
+        0                   0                              n
+
+since n2 T /8 = 2 log n. By our standing assumption that n is sufficiently large, we have T ≤
+20 · n−5/3 . We may therefore apply Proposition 3.4, and conclude that
+
+                              n2 T    1 T                         n2 T
+                                       Z
+         E log det AT ≤ C −        +        E|∂Et ∩ L|dt ≤ C ′ −       = C ′ − 4 log n.
+                                4     4 0                           4
+In particular, with positive probability, log det AT ≤ C ′ − 4 log n. The lemma follows by expo-
+nentiation.
+
+
+
+                                               23
+Proof of Theorem 1.2. Since the matrix AT is almost surely L-free, Lemma 5.2 guarantees the
+existence of an L-free matrix A ∈ Rn×n
+                                   +   with
+
+                                         det(A) ≤ C/n4 .
+
+According to (10),
+
+                     Voln (EA ) = det(A)−1/2 · Voln (B n ) ≥ c0 n2 · Voln (B n ).           (68)
+
+The ellipsoid EA is L-free, thus L ∩ EA = {0}. All that remains is to normalize. Write κn =
+Voln (B n ) and consider the matrix
+                                                              √
+                                 S = κ−1/n
+                                       n     · det(A)−1/(2n) · A,
+       √
+where √A ∈ Rn×n   +   is the positive-definite square root of the matrix A ∈ Rn×n
+                                                                              + . Note that
+             −1   n
+EA = ( A) (B ). Denote
+                                         L̃ = S(L) ⊂ Rn .
+The lattice L̃ ⊂ Rn has covolume one, since L ∈ Xn . By (68), the set S(EA ) is a Euclidean ball
+centered at the origin of volume at least c0 n2 . If K ⊆ Rn is an open Euclidean ball centered at
+the origin with Voln (K) = c0 n2 , then K ⊆ S(EA ) and hence
+
+                                   L̃ ∩ K ⊆ S(L ∩ EA ) = {0}.
+
+
+
+
+Remark 5.3. Our proof of Theorem 1.2 suggests a randomized algorithm for constructing the
+sphere-packing lattice L ⊂ Rn . Indeed, begin by sampling L ∈ Xn uniformly, for example
+by using Ajtai’s algorithm [1], and then run the stochastic process described above. It would
+be interesting to carry out numerical simulations of our construction, or variants thereof (e.g.,
+replacing πt in (34) by another linear transformation with the same image – perhaps the linear
+map X 7→ πt (Aαt X) for a certain exponent α). Such numerical simulations could help compute
+the universal constant c from Theorem 1.2 yielded by this construction.
+
+
+A     Appendix
+Lemma A.1. Let L ⊂ Rn be a lattice and let E ⊆ Rn be a non-empty, open, origin-symmetric,
+bounded, strictly-convex set (e.g., an origin-symmetric ellipsoid) with E ∩ L = {0}. Then,
+
+                                     |∂E ∩ L| ≤ 2 · (2n − 1).
+
+Proof. We follow Minkowski’s classical proof that the Voronoi cell of a lattice contains at most
+2 · (2n − 1) facets. Since E ∩ L = {0}, no point of ∂E can belong to 2L. Moreover, we claim
+
+
+                                                 24
+that for any x, y ∈ ∂E ∩ L with x ̸= y and x ̸= −y, necessarily x − y ̸∈ 2L. Indeed, otherwise
+0 ̸= x − y ∈ 2L while
+                                                                  
+                       x−y        x1 + x 2
+                             ∈             ; x1 , x2 ∈ ∂E, x1 ̸= x2 ⊆ E.
+                         2           2
+
+Thus (x − y)/2 is a non-zero point belonging both to L and to E, in contradiction to E ∩ L = {0}.
+Consequently each coset of the subgroup of 2L of the lattice L, either contains no points from ∂E,
+or else contains a pair of antipodal points from ∂E. There are 2n − 1 such cosets, excluding
+the subgroup 2L itself which contains no points from ∂E, and the union of these cosets covers
+L \ (2L). Hence the cardinality of ∂E ∩ L is at most 2 · (2n − 1).
+
+   Let us now restate Lemma 2.1 and provide a proof.
+Lemma 2.1. Let Mt ∈ Rn×n   sym (t ≥ 0) be a family of matrices depending continuously on t ≥ 0,
+such that not all of the matrices are positive-definite. Assume that the matrix M0 ∈ Rn×nsym is
+positive-definite and L-free, and that for all t ≥ 0,
+
+                                     ∂EM0 ∩ L ⊆ ∂EMt ∩ L.                                     (11)
+
+Then the following hold:
+
+ (A) Denote
+
+            τ := sup { t ≥ 0 ; Ms is L-free with ∂EMs ∩ L = ∂EM0 ∩ L for all s ∈ [0, t] } .
+
+      Then 0 < τ < ∞.
+
+ (B) The symmetric matrix Mt is positive-definite and L-free for all 0 ≤ t ≤ τ .
+
+ (C) We gained at least one additional contact point at time τ . That is,
+
+                                        ∂EM0 ∩ L ⊊ ∂EMτ ∩ L.                                  (12)
+
+
+Proof. We claim that there exist t0 , ε > 0 such that for all 0 ≤ t ≤ t0 and 0 ̸= x ∈ L \ ∂EM0 ,
+
+                                        Mt x · x > 1 + ε.                                     (69)
+
+In order to prove this claim, we use the fact that M0 is positive-definite, and hence there exists
+ε1 > 0 such that M0 ≥ ε1 · Id. The symmetric matrix Mt depends continuously on t, and hence
+for some t1 > 0 we have Mt ≥ (ε1 /2)Id for all 0 ≤ t ≤ t1 . Therefore (69) holds true for all
+         √
+|x| > 2/ ε1 , provided that ε < 1 and t0 ≤ t1 . It remains to prove (69) for x ∈ F where
+                                                             √
+                           F = { 0 ̸= x ∈ L \ ∂EM0 ; |x| ≤ 2/ ε1 } .                          (70)
+
+
+                                                25
+The set F is finite since L is discrete. The set F is disjoint from the ellipsoid EM0 since M0 is
+L-free. It thus follows from (70) that F is disjoint from the closure of the ellipsoid EM0 , and
+hence M0 x · x > 1 for all x ∈ F . Since Mt depends continuously on t while F is finite, there
+exists t0 ∈ (0, t1 ) and ε ∈ (0, 1) such that Mt x · x > 1 + ε for all x ∈ F and 0 ≤ t ≤ t0 . This
+completes the proof of (69).
+    Let us prove (A). Fix 0 ≤ t ≤ t0 . It follows from (69) that any point 0 ̸= x ∈ L \ ∂EM0 does
+not belong to ∂EMt , since Mt y · y = 1 for all y ∈ ∂EMt . Hence
+
+                                     ∂EMt ∩ (L \ ∂EM0 ) = ∅,
+
+where we also used the fact that 0 ̸∈ ∂EMt . Consequently,
+
+                                     ∂EMt ∩ L ⊆ ∂EM0 ∩ L.                                       (71)
+
+It follows from (11) that the open set EMt contains no points from L ∩ ∂EM0 . It follows from (69)
+that the set EMt does not contain non-zero points from L \ ∂EM0 . Therefore EMt does not contain
+non-zero points from
+                                 (L ∩ ∂EM0 ) ∪ (L \ ∂EM0 ) = L.
+In other words, the matrix Mt is L-free. It now follows from (11), (71) and the definition of τ
+that
+                                         τ ≥ t0 > 0.
+Since EMt is L-free for 0 ≤ t < τ , by (7),
+
+                                   sup Voln (EMt ) ≤ CL < ∞.                                    (72)
+                                  0≤t<τ
+
+It follows from (10) and (72) that the matrix Mt is positive-definite for all 0 ≤ t < τ , and
+
+                                          inf det(Mt ) > 0.                                     (73)
+                                        0≤t<τ
+
+
+This implies in particular that τ < ∞, since we assumed that (Mt )0≤t<∞ is not a family of
+positive-definite matrices. Thus (A) is proven.
+    We move on to the proof of (B). We have seen that the matrix Mt is L-free for 0 ≤ t < τ , and
+hence the matrix Mτ is L-free as well, by continuity. Since Mt is positive-definite for 0 ≤ t < τ ,
+the matrix Mτ is positive semi-definite, by continuity. It follows from (73) that det Mτ > 0 and
+hence Mτ is in fact positive-definite. This completes the proof of (B).
+   We still need to prove (C). If (12) does not hold true, then necessarily
+
+                                     ∂EM0 ∩ L = ∂EMτ ∩ L,                                       (74)
+
+according to (11). Hence, by (11) and (74),
+
+                       ∂EMτ ∩ L ⊆ ∂EMt ∩ L                     for all t ≥ τ.                   (75)
+
+                                                26
+The matrix Mτ is positive-definite and L-free according to (B). Since Mt is positive-definite for
+0 ≤ t ≤ τ , we know that (Mt+τ )t≥0 is a family of matrices depending continuously on t, not all
+of them positive-definite. Therefore, thanks to (75), we may apply the lemma for the family of
+matrices (Mt+τ )t≥0 , and conclude from (A) that
+
+        τ1 := sup { t ≥ τ ; Ms is L-free with ∂EMs ∩ L = ∂EMτ ∩ L for all s ∈ [τ, t] }
+
+satisfies τ1 ∈ (τ, ∞). However, equation (74) and the maximality property of τ implies that
+τ1 = τ , in contradiction.
+
+
+
+References
+ [1] Ajtai, M., Random lattices and a conjectured 0 - 1 law about their polynomial time com-
+     putable properties. Proceedings of the 43rd Annual IEEE Symposium on Foundations of
+     Computer Science, (2002), 733–742.
+
+ [2] Ball, K., A lower bound for the optimal density of lattice packings. Internat. Math. Res.
+     Notices (IMRN), no. 10, (1992), 217–221.
+
+ [3] Blichfeldt, H. F., The minimum value of quadratic forms, and the closest packing of spheres.
+     Math. Ann., Vol. 101, no. 1, (1929), 605–608.
+
+ [4] Campos, M., Jenssen, M., Michelen, M., Sahasrabudhe, J., A new lower bound for sphere
+     packing. J. Amer. Math. Soc., Vol. 38, no. 1, (2025), 179–224.
+
+ [5] Cassels, J. W. S., An introduction to the geometry of numbers. Classics Math., Springer,
+     1997.
+
+ [6] Cohn, H., A conceptual breakthrough in sphere packing. Notices Amer. Math. Soc., Vol.
+     64, no. 2, (2017), 102–115.
+
+ [7] Cohn, H., Zhao, Y., Sphere packing bounds via spherical codes. Duke Math. J., Vol. 163,
+     no. 10, (2014), 1965–2002.
+
+ [8] Davenport, H., Rogers, C. A., Hlawka’s theorem in the geometry of numbers. Duke Math.
+     J., Vol. 14, (1947), 367–375.
+
+ [9] Eldan, R., Lehec, J., Bounding the norm of a log-concave vector via thin-shell estimates.
+     Geometric Aspects of Functional Analysis, Israel Seminar (2011–2013), Lecture Notes in
+     Math., Vol. 2116, Springer, (2014), 107–122.
+
+[10] Gargava, N., Viazovska, M., Mean Value for Random Ideal Lattices. Preprint,
+     arXiv:2411.14973
+
+
+
+                                               27
+[11] Gruber, P. M., Lekkerkerker, C. G., Geometry of numbers. Second edition. North-Holland
+     Publishing Co., 1987.
+
+[12] Le Gall, J.-F., Brownian motion, martingales, and stochastic calculus. Grad. Texts in Math.,
+     Vol. 274, Springer, 2016.
+
+[13] Lovett, S., Meka, R., Constructive discrepancy minimization by walking on the edges.
+     SIAM J. Comput., Vol. 44, no. 5, (2015), 1573–1582.
+
+[14] Kabatjanskiı̆, G. A., Levenšteı̆n, V. I., Bounds for packings on the sphere and in space.
+     Problemy Peredači Informacii 14, no. 1, (1978), 3–25. In Russian. English translation in:
+     Problems of Information Transmission, Vol. 14, no. 1, (1978), 1–17.
+
+[15] Klartag, B., Eldan’s stochastic localization and tubular neighborhoods of complex-analytic
+     sets. J. Geom. Anal., Vol. 28, no. 3, (2018), 2008–2027.
+
+[16] Krivelevich, M., Litsyn, S., Vardy, A., A lower bound on the density of sphere packings via
+     graph theory. Internat. Math. Res. Notices (IMRN), no. 43, (2004), 2271–2279.
+
+[17] Marklof, J., Random lattices in the wild: from Pólya’s orchard to quantum oscillators.
+     Lond. Math. Soc. Newsl., No. 493, (2021), 42–49.
+
+[18] Øksendal, B., Stochastic differential equations. An introduction with applications. Sixth
+     edition. Springer, 2003.
+
+[19] Revuz, D., Yor, M., Continuous martingales and Brownian motion. Third edition. Springer,
+     1999.
+
+[20] Siegel, C. L., A mean value theorem in geometry of numbers. Ann. of Math., Vol. 46, (1945),
+     340–347.
+
+[21] Rankin, R. A., On the closest packing of spheres in n dimensions. Ann. of Math., Vol. 48,
+     (1947), 1062–1081.
+
+[22] Rogers, C. A., Existence Theorems in the Geometry of Numbers. Ann. of Math., Vol. 48,
+     (1947), 994–1002.
+
+[23] Rogers, C. A., The number of lattice points in a set. Proc. London Math. Soc. (3), Vol. 6,
+     (1956), 305–320.
+
+[24] Rogers, C. A., The packing of equal spheres. Proc. London Math. Soc. (3), Vol. 8, (1958),
+     609–620.
+
+[25] Sardari, N. T., Zargar, M., New upper bounds for spherical codes and packings. Math. Ann.,
+     Vol. 389, no. 4, (2024), 3653–3703.
+
+[26] Sarnak, P., Some problems in number theory, analysis and mathematical physics. Mathe-
+     matics: frontiers and perspectives, American Mathematical Society, (2000), 261–269.
+
+                                               28
+[27] Schmidt, W. M., The measure of the set of admissible lattices. Proc. Amer. Math. Soc., Vol.
+     9, No. 3, (1958), 390–403.
+
+[28] Schmidt, W. M., On the Minkowski-Hlawka theorem. Illinois J. Math., Vol. 7, (1963), 18–
+     23.
+
+[29] Schmidt, W. M., Correction to my paper, “On the Minkowski-Hlawka theorem”. Illinois J.
+     Math., Vol. 7, (1963), 714.
+
+[30] Vance, S., Improved sphere packing lower bounds from Hurwitz lattices. Adv. Math., Vol.
+     227, no. 5, (2011), 2144–2156.
+
+[31] Venkatesh, A., A note on sphere packings in high dimension. Internat. Math. Res. Notices
+     (IMRN), no. 7, (2013), 1628–1642.
+
+[32] Vershynin, R., High-dimensional probability. Cambridge University Press, 2018.
+
+School of Mathematical Sciences, Tel Aviv University, Tel Aviv 6997801, Israel; and Department
+of Mathematics, Weizmann Institute of Science, Rehovot 7610001, Israel.
+e-mail: klartagb@tau.ac.il
+
+
+
+
+                                              29
+

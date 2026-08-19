@@ -1,0 +1,1543 @@
+1
+
+Random Ensembles of Lattices
+from Generalized Reductions
+
+arXiv:1702.00608v3 [cs.IT] 5 Feb 2018
+
+Antonio Campello, Member, IEEE
+
+Abstract—We propose a general framework to study constructions of Euclidean lattices from linear codes over finite
+fields. In particular, we prove general conditions for an ensemble
+constructed using linear codes to contain dense lattices (i.e., with
+packing density comparable to the Minkowski-Hlawka lower
+bound). Specializing to number field lattices, we obtain a number
+of interesting corollaries - for instance, the best known packing
+density of ideal lattices, and an elementary coding-theoretic
+construction of asymptotically dense Hurwitz lattices. All results
+are algorithmically effective, in the sense that, for any dimension,
+a finite family containing dense lattices is exhibited. For suitable
+constructions based on Craig’s lattices, this family is smaller, in
+terms of alphabet-size, than previous ensembles in the literature.
+Keywords: Lattices, sphere packings, random codes, ideal
+lattices, codes over matrix rings
+
+the lower bound from integer lattices constructed from linear
+codes in Fnp , in the limit when p → ∞, with randomcoding arguments. Improvements of the lower bound, in
+turn, strongly rely on additional (algebraic) structure. For
+instance, Vance [11] showed that the best quaternionic lattice
+in dimension m (with real equivalent in dimension 4m) has
+density at least 3mζ(4m)/e24m−3 ≤ ∆4m . Using lattices built
+from cyclotomic number fields, Venkatesh [12] established
+the bound ∆2ϕ(m) ≥ m/22ϕ(m)−1, where ϕ(m) is Euler’s
+totient function (since m can grow as fast as a constant
+times ϕ(m) log log ϕ(m) this provides the first super-linear
+improvement). From another perspective, Gaborit and Zémor
+[13], and Moustrou [14] exploited additional coding-theoretic
+and algebraic structures to significantly reduce the family size
+of ensembles containing dense lattices.
+
+I. I NTRODUCTION
+There has been a renewed interest in the search for new
+constructions of lattices from error-correcting codes due to
+their various recent applications, such as coding for fading
+wiretap channels [1], Gaussian relay networks [2], compound
+fading channels [3] and index codes [4], to name only a few.
+For the applications considered in these works, it is desirable
+to lift a code over a finite field into a lattice that possesses a
+rich algebraic structure, often inherited from the properties of
+number fields. In the present work we provide an unified analysis of these constructions and investigate “random-coding”-like
+results for such lattices. Our focus is on the problem of finding
+dense structured lattice packings, although our techniques have
+a much broader scope of applications (as discussed in Section
+VII).
+Indeed, finding the densest packing is a central subject in
+the Geometry of Numbers, with a variety of well-established
+connections to Coding Theory. Let ∆n denote the best possible
+sphere packing density achievable by a Euclidean lattice of
+dimension n. The celebrated Minkowski-Hlawka theorem (e.g.
+[5], [6]) gives the lower bound ∆n ≥ ζ(n)/2n−1 for all n ≥ 2,
+where ζ(n) = 1 + 1/2n + 1/3n + . . . is the Riemann zeta
+function. Up to very modest asymptotic improvements, this is
+still, to date, the best lower bound for the best packing density
+in high dimensions.
+Typical methods for establishing the theorem depend on the
+construction of random ensembles of lattices and on meanvalue results [7], [8]. Rush [9] and Loeliger [10] obtained
+This work was supported in part by the São Paulo Research Foundation
+(fellowship 2014/20602-8).
+† Current address: Department of Electrical and Electronic Engineering,
+Imperial College London, South Kensington Campus, London SW7 2AZ,
+United Kingdom (e mail: a.campello@imperial.ac.uk).
+
+Main Contributions. In this work we investigate general
+random lattices obtained from error correcting codes. The
+objective of this study is twofold: we provide unified analyses
+and coding-theoretic proofs of the aforementioned results, as
+well as a simple condition to verify if any new construction
+can be used to build ensembles containing dense lattices. We
+start from the fairly general definition of a reduction, i.e. a
+mapping that takes a lattice into the space Fnp . For a general
+reduction we prove the following:
+Theorem 1. Let φp : Λ → Fnp be a family of reductions
+(surjective homomorphisms), where Λ is a lattice of rank m
+in the Euclidean space. Consider the ensemble
+
+Lp = βφp−1 (C) : C is a k − dimensional code in Fnp ,
+for an appropriate normalization factor β so that all lattices
+have volume V . Denote by NΛ′ (r) = #(Br ∩ Λ′ ) the number
+of primitive points of Λ inside a ball of radius r. If the first
+minimum of Λp = ker φp satisfies
+
+
+λ1 (Λp )
+lim inf
+> 0, then
+(1)
+p→∞
+pn/m
+lim ELp [NΛ′ (r)] = (ζ(m)V )−1 vol Br ,
+
+p→∞
+
+where the average is with respect to the uniform distribution
+on Lp .
+A slightly stronger version of the above result is precisely
+stated in Theorem 2. We shall refer to a family of reductions
+that satisfies condition (1) as non-degenerate. Non-degeneracy
+is indeed a very mild condition, and is satisfied, for instance,
+if Λp has non-vanishing Hermite parameter (e.g., Λp = pZn ).
+
+2
+
+Non-degenerate constructions immediately yield lattices satisfying the Minkowski-Hlawka lower bound (see the discussion
+in the end of Section II). By choosing specific suitable families
+of non-degenerate reductions, we can further improve this
+density and obtain a number of interesting corollaries. We
+highlight one of them:
+Corollary 1. Let OK be the ring of integers of a degree n
+number field K containing r(K) roots of unity. For any integer
+t ≥ 2, there exists an OK -lattice with dimension t and packing
+density
+r(K)tζ(tn)(1 − ε)
+∆≥
+,
+e(1 − e−t )2tn
+for any ε > 0.
+This proves for instance, the existence of ideal lattices in
+any dimension with density better, by a linear factor, than the
+Minkowski-Hlawka lower bound. This also recovers, for t = 2
+and a judicious choice of number field and degree, the density
+in [12, Thm. 1] and [14, Thm. 2]. By allowing reductions to
+codes over matrix rings (rather than the field Fp ), we provide,
+in Section V, a coding-theoretic proof of the existence of dense
+Hurwitz lattices, as in [11].
+Here is how Theorem 1 may be interpreted: the density of
+the kernel (coarse) lattice Λp is improved by “adjoining” a
+code C to it, through the reduction φp . Now if Λp itself has a
+reasonable density, we can improve it up to the MinkowskiHlawka bound. Building on this idea, we show in Section VI
+that if we start from a suitable reduction so that the base (fine)
+lattice Λ is not so thick (in terms of its covering density) and
+such that the kernels are not so sparse (in terms of packing
+density), we can bound the required size of p to be within a
+finite range. For instance, we show that by starting from the
+family of Craig’s lattices [15], we can
+√ build dense lattices from
+codes with alphabet-size p = O((n log n)1+ν ), where ν > 0
+is any (small) positive constant. This improves significantly the
+size of codes required by usual constructions [9] [10] (where
+p grows at least as ω(n3/2 )). As observed in [15, pp. 18-19],
+the works of Rush (and Loeliger) already significantly reduce
+the family sizes of typical proofs of the Minkowski-Hlawka
+lower bound. It is worth mentioning that, in terms of absolute
+family size, the best result is achieved by [13] by restricting
+the average to double-circulant codes or [14] using cyclotomic
+lattices. For instance, while the logarithm of the search space
+for Craig’s lattices reductions has size n2 log log n, the family
+based on double-circulant codes has size n log n (we refer the
+reader to Table 1 for more details). We leave it as an open
+question to whether coupling a good reduction with a smaller
+family of codes can further reduce the overall search space.
+Organization. This work is organized as follows. In Section II
+we describe some basic definitions and notation. In Section III
+we establish our main result on general reductions and several
+corollaries. In Section IV we consider reductions induced
+by quotients of ideals in the ring of integers of a number
+field, proving the main corollaries. In Section V we construct
+random Hurwitz and Lipschitz lattices from codes over matrix
+rings. In Section VI, we discuss an “algorithmic” version of
+the main theorem and draw the final conclusions.
+
+II. P RELIMINARIES AND N OTATION
+The Euclidean norm of x ∈ Rm is denoted by kxk =
+
+(x21 + . . . + x2m )1/2 . The ball of radius r in Rm is denoted by
+Br = {x ∈ Rm : kxk ≤ r}. A lattice Λ is a discrete additive
+m
+
+subgroup of R . Denote by span Λ the minimal subspace
+of Rm that contains Λ. The rank of Λ is defined to be the
+dimension of span Λ. The quotient (span Λ)/Λ is compact,
+and its volume, denoted by V (Λ), is said to be the volume
+of Λ. The first minimum λ1 (Λ) of Λ is the shortest Euclidean
+norm of non-zero vectors in Λ. In general, the i-th minima of
+Λ are defined as
+λi (Λ) = min {r : dim (span {Br ∩ Λ}) = i} .
+The packing density of a rank m lattice Λ is defined as
+∆(Λ) =
+
+vol Bλ1 /2
+.
+V (Λ)
+
+We say that a point in x ∈ Λ is primitive if the intersection
+between Λ and the open line segment {αx : α ∈ (0, 1)} is the
+empty set. The set of all primitive points in Λ is denoted by
+Λ′ .
+Theorem 1 implies the Minkowski-Hlawka lower bound
+in the following fashion. From the average result, it follows
+that it must exist at least one Λ ∈ L such that NΛ (r) ≤
+(ζ(m)V )−1 vol Brm . Now if we force the right-hand side to be
+equal to 2(1 − ε), for some small ε > 0, then, since a lattice
+has at least two minimum vectors, we must have NΛ (r) = 0.
+Therefore Λ can pack balls of radius r/2; rearanging the terms
+gives us, up to ε, the Minkowski-Hlawka bound. If Λ is a
+lattice with guaranteed number of minimum vectors (say, L)
+we can, by similar arguments, achieve density L(1 − ε)/2m .
+A k-dimensional vector subspace C ⊂ Fnp is called a (linear)
+code with parameters (n, k, p) (or simply an (n, k, p)-code).
+Throughout the paper we use the standard “big-O”, “bigomega” and “little-omega” notations, e.g. f (x) = Ω(g(x))
+if lim supx→∞ |g(x)/f (x)| < +∞, and f (x) = ω(g(x)) if
+limx→∞ g(x)/f (x) = 0.
+III. G ENERALIZED R EDUCTIONS
+From now on, let Λ be a rank m lattice and let n ≤ m be
+an integer.
+Definition 1. Let φp : Λ → Fnp be a surjective homomorphism.
+Given a linear code C, its associated lattice via φp is defined
+as Λp (C) , φ−1
+p (C).
+A surjective homomorphism as in the above definition will,
+from now on, be called a reduction. We shall see that Λp (C)
+is indeed a lattice of rank m. First observe that Λp (C) is a
+subgroup of Λp (Fnp ) = Λ. Since the quotient Λ/ker(φp ) ≃ Fnp
+is finite, ker(φp ) = Λp ({0}) , Λp is a sub-lattice of Λ, of rank
+m. From the inclusion Λp ⊂ Λp (C) ⊂ Λ, we conclude that the
+three lattices have the same rank. Moreover, Λp (C)/Λp ≃ C,
+and therefore V (Λp (C)) = |C|−1 pn V (Λ).
+Remark 1. There is an off-topic connection between Definition 1 and combinatorial tilings. If in addition to being
+surjective, the reduction φp is a bijection when restricted to a
+
+3
+
+set P ⊂ Λ of cardinality pn , then P tiles Λ by translations of
+vectors of Λp .
+This framework contains classical Construction A [15],
+[9], the constructions in [1], and [16]. We derive sufficient
+conditions for this general construction to admit a MinkowskiHlawka theorem. Set β = V 1/m /(pn−k V (Λ)1/m ) and let
+Lp = {βΛp (C) : C is an (n, k, p) − code}
+
+(2)
+
+be the ensemble of all lattices associated to codes of dimension
+k, normalized to volume V . Suppose that a lattice in Lp is
+picked at random by choosing C uniformly. We shall prove a
+generalized version of the Minkowski-Hlawka theorem for Lp .
+Instead of functions with bounded support, we will consider
+a wider class of functions. Let W = span(Λ) be the minimal
+subspace of Rn containing Λ (therefore, dim(span(Λp (C))) =
+m).
+Definition 2. Let f : W → R be a Riemann-integrable
+function. We say that f is semi-admissible if
+|f (x)| ≤
+
+b
+, ∀x ∈ W
+(1 + kxk)m+δ
+
+of Cn,k of all (n, k)-codes satisfies Loeliger’s balancedness
+equation [10]
+1
+|Cn,k |
+
+Remark 2. If f and its Fourier transform fˆ are semiadmissible, then f is said to be admissible. In this paper we
+will not be concerned about admissible functions, which play
+an important role in the development of the so-called linear
+programming bounds for packings.
+
+Theorem 2. Let (pj )∞
+j=1 be an increasing sequence of prime
+numbers such that there exist reductions φpj : Λ → Fnpj and
+let f : W → R be a semi-admissible function. If the first
+minimum of Λpj = Λpj ({0}) satisfies
+
+
+
+pj →∞
+
+
+lim ELpj 
+
+pj →∞
+
+X
+
+x∈βΛ′p (C)
+j
+
+
+
+
+f (x) = (ζ(m)V )−1
+
+(6)
+
+j
+
+
+
+ X
+
+
+
+
+f (x) = E 
+f (x)
+ x∈βΛ′ (C)
+
+
+x∈βΛ′pj (C)
+
+pj
+φp (x/β)=0
+j
+
+
+
+
+
+(7)
+
+ X
+
+
+
++E 
+f (x) .
+ x∈βΛ′ (C)
+
+pj
+φp (x/β)6=0
+j
+
+From the assumption on f ,
+
+X
+
+≤
+
+f (βx) =
+
+X
+
+x∈Λpj \{0}
+
+X
+
+x∈Λ′p
+
+f (βx)
+j
+
+b
+.
+(1 + kβxk)m+δ
+
+Since the lattice Λp (C) has rank m ≥ 1, the series on the righthand-side of the above inequality is absolutely convergent for
+any pj . Moreover, since, by assumption
+kβxk ≥ βλ1 (Λpj ) ≥ cV 1/m (V (Λ))−1/m pα
+j → ∞,
+each individual term of the last sum tends to zero, as pj → ∞
+and, by dominated convergence, the sum tends to zero. Let
+γ = (pkj − 1)/(pnj − 1). For the second term of Equation (7),
+we have:
+
+
+ X
+
+
+ (a) X
+E
+f (βx) = γ
+f (βx)
+ x∈βΛ′ (C)
+
+′
+x∈Λ
+
+pj
+φp (x)6=0
+j
+
+f (x)dx, (4)
+
+where µ denotes the Möbius function (see, e.g. [5, Sec. VI.
+3.2]). In the above, (a) follows from (6) and (b) is the Möbius
+function inversion formula (see, e.g., [5, Sec. VI. 3.2]). The
+theorem follows by using the property
+∞
+X
+µ(r)
+
+(ii)
+
+
+
+g(v),
+
+v∈Fn
+p \{0}
+
+∞
+X
+(b) X µ(r)
+rm γf (rβx)
+=
+m
+r
+r=1
+x∈Λ\{0}
+
+W
+
+x∈βΛpj (C)\{0}
+
+X
+
+
+
+
+
+X
+
+
+E
+
+,
+
+for some constant c, α > 0, then
+(i)
+
+
+Z
+X
+f (x) = V −1
+lim ELpj 
+
+pkj − 1
+pnj − 1
+
+x∈Λ′p (C)
+j
+φp (x)=0
+j
+
+x∈Λ
+
++α
+
+g(c) =
+
+C∈Cn,k c∈C\{0}
+
+(3)
+
+Any bounded integrable function with compact support is
+semi-admissible. Of particular interest are indicator functions
+of bounded convex sets. Notice that, for any semi-admissible
+function and a rank-m lattice Λ in W ,
+X
+f (x) < +∞.
+
+n−k
+
+X
+
+for a function g : Fnp → R. Now for f : W → R,
+
+where b > 0 and δ > 0 are positive constants.
+
+λ1 (Λpj ) ≥ cpj m
+
+X
+
+Z
+
+r=1
+
+f (x)dx,
+
+W
+
+(5)
+where the averages are taken over all βΛpj (C) in the ensemble
+Lpj (Equation (2)).
+Proof. We will prove the “refined” statement (ii). The proof
+of (i) is similar, except for the last step. Recall that the set
+
+rm
+
+=
+
+1
+ζ(m)
+
+and observing that for the inner sum satisfies
+Z
+X
+rm γf (rβx) = (V −1 ζ(m))
+lim
+pj →∞
+
+x∈Λ\{0}
+
+f (x)dx,
+W
+
+by the definition of Riemann integral. Exchanging the limit
+and the sum is justified by dominated convergence, given the
+condition on f .
+
+4
+
+Corollary 3. For any ε > 0, there exists Λpj ∈ L such that
+Example 1. If Λ = Zn and φp is the reduction modulo p, we
+obtain mod-p lattices as in [10]. It is clear that Λp = pZn
+satisfies the hypothesis of Theorem 2, with m = n and α =
+k/n. This implies Theorem 1 of [10].
+Definition 3. A sequence of surjective homomorphisms
+n
+(φj )∞
+j=1 , φj : Λ → Fpj is said to be non-degenerate if
+
+m
+Y
+
+i=1
+
+∆i (Λ)1/m ≥
+
+2mζ(m)(1 − ε)
+.
+e(1 − e−m )
+
+(10)
+
+Proof. The proof follows from a method of Rogers [8], choosing f (x) appropriately in the Minkowski-Hlawka theorem. We
+shall give a complete proof in the next section, in the context
+of OK -lattices.
+
+n
+
+λ(Λpj ) ≥ cpjm ,
+
+IV. C ONSTRUCTIONS F ROM N UMBER F IELDS
+
+for some constants c > 0. Similarly, the sequence of associated
+ensembles (Equation 2) are said to be non-degenerate.
+It follows that if the reductions are non-degenerate, the
+associated ensemble admits the Minkowski-Hlawka theorem.
+Example 2 (“Natural reduction”). If m = n, the natural
+reduction to Fnp is as follows. Given a basis x1 , . . . , xn for Λ,
+take φp to be the linear map defined by φp (xi ) = ei ∈ Fnp ,
+where ei the i-th canonical vector (0, . . . , 0, 1, 0, . . . , 0). It
+is clear that φ is surjective and ker φp = pΛ, therefore
+the associated sequence of reductions is non-degenerate. This
+provides a systematic way of constructing good sublattices of
+a given lattice.
+Taking f (x) to be the indicator function of a ball in part
+(ii) of Theorem 2, we recover Theorem 1. Another function
+2
+of interest is f (x) = e−τ kxk for τ > 0, yielding the theta
+series
+X
+2
+ΘΛ (τ ) =
+e−τ kxk .
+x∈Λ
+
+A corollary of part (i) of the theorem is the following:
+Corollary 2. The average theta series of a sequence of nondegenerate ensemble satisfies
+ π m/2
++ 1.
+(8)
+lim ELpj [ΘΛ (τ )] = V −1
+pj →∞
+τ
+Corollary 2 can, for instance, be applied to the construction
+of sufficiently flat Gaussian measures for secure communications (cf [17]).
+Remark 3. The condition for non-degeneracy can be rewritten as
+lim inf γ(Λpj ) > 0,
+pj →∞
+
+where γ(Λ) = λ(Λ)/V (Λ)1/m is the Hermite parameter of Λ.
+In other words, non-degeneracy is equivalent to non-vanishing
+Hermite parameter of the sequence of kernel lattices.
+We close this section with another consequence of Theorem
+2. We shall refer to each ratio
+∆i (Λ) =
+
+vol Bλi /2
+, i = 1, . . . , m,
+V (Λ)
+
+(9)
+
+as the i-th successive density of a lattice
+S∞ Λ. For a sequence
+of non-degenerate ensemble, put L = j=1 Lpj .
+
+From now on we consider constructions of random ensembles based on algebraic number theory. We refer the reader
+to [18] and [19] for an introduction to the theory, as well as
+undefined notation.
+Let K/Q be a number field with degree n and signature
+(r1 , r2 ). Denote its real embeddings by σ1 , . . . , σr1 and their
+pairs of complex embeddings by
+σr1 +1 , σr1 +1 , . . . , σr1 +r2 +1 , σr1 +r2 +1 .
+Let OK be the ring of integers of K and I ⊂ OK be an ideal.
+An ideal can be identified with a real lattice of dimension
+(r1 + 2r2 ) via the canonical embedding
+σ : OK → Rr1 +2r2
+σ(x) = (σ1 (x), . . . , σr1 (x),ℜσr1 +1 (x), . . . ℜσr1 +r2 +1 (x),
+
+ℑσr1 +1 (x), . . . , ℑσr1 +r2 +1 (x)).
+
+Lattices constructed from the embedding of ideals I ⊂ OK
+are called ideal lattices, and appear in the study of modular
+forms, coding theory, and cryptography. In this section we
+study the Minkowski Hlawka theorem for OK -lattices and
+related structures.
+Let E = K ⊗Q R be the Euclidean space generated by K.
+An OK -lattice is a free OK sub-module of E t , for some t > 0.
+In particular, an OK lattice is closed under multiplication by
+elements of OK . The Euclidean norm in E is induced by
+the trace form. Notice that K is naturally embedded in E. In
+the cases when K is either totally real or a totally imaginary
+extension of a real number field (CM-field) some notational
+simplifications can be made. For instance, we can write the
+trace form as
+tr(xy) = σ1 (x)σ1 (x) + . . . + σn (x)σn (x).
+We discuss the average behavior of a general reduction from
+algebraic number theory [1], [3], [2], defined in the sequel. A
+prime p is said to split completely if pOK can be factored
+into the product of prime ideals p1 p2 · · · pn .
+Definition 4. Let p be a prime that splits completely, and p an
+ideal above p. Consider π : OK → OK /p ≃ Fp a projection
+onto p and σ the canonical embedding. Let Λ = σ(OK )t (the
+canonical embedding is applied componentwise). Take
+φp : Λ → Ftp
+φp (σ(x1 , . . . , xt )) = (π(x1 ), . . . , π(xt ))
+nt
+and define Λp (C) = φ−1
+p (C) ⊂ R .
+
+5
+
+Lemma 1. The ensemble induced by Definition 4 is nondegenerate.
+Proof. The minimum algebraic norm of an element of p is
+greater or equal
+p. Hence Λp = σ(p)t has minimum
+√ than
+1/n
+norm at least np , finishing the proof.
+A very important caveat to the previous lemma is the fact
+that there must exist an infinite number of primes p such
+that the construction above is possible. This follows from
+Chebotarev’s density theorem (e.g. [20] Cor. 13.6, p. 547),
+which implies that the natural density δ of primes that split
+completely in K is positive (indeed, one has 0 < δ ≤ 1/n!).
+Remark 4. Very similarly, it is possible to prove that the
+constructions in [16] are non-degenerate.
+Suppose that K contains r(K) roots of unity. Let µ be a root
+of unity contained in OK . It follows that kσ(µx)k = kσ(x)k
+(e.g. [21, Lem. 3.1]). Therefore, each Λ constructed as in
+Definition 4 contains at least r(K) minimal vectors and
+we automatically obtain the density r(K)(1 − ε)/2nt (this
+argument was used by Venkatesh [12] to prove that cyclotomic
+lattices (Z[µ]-lattices where µ is a root of unity) achieve
+density m(1 − ε)/22φ(m) ). For t-dimensional OK lattices,
+however, there is a loss of a linear factor of t in the enumerator.
+Nevertheless, we can improve the following density up to
+that of Corollary 1, using a method by Rogers [8], recently
+employed in [11] to quaternionic lattices. The basic idea is
+to apply to Theorem 2, rather than indicator function of a
+ball, to a bounded-support function that allows us to analyze
+the generalized densities of the ensemble. After ensuring the
+existence of a lattice with good generalized densities, it is
+possible to apply standard linear transformations to such a
+lattice (see e.g. [11, Thm. 2.2]) in order in order to transform
+it into a lattice with good packing density.
+
+Choose r such that the right-hand side of this last equation is
+equal to r(K)V ζ(nt)(1 − ε)/n for a small ε < 1. Let φp be
+as in Definition 1 and Lp its induced ensemble
+Lp = {βΛp (C) : C is an (n, k, p) − code}
+
+(13)
+
+as in Equation (2). According to Theorem 2, it is possible
+to find Λ1 = βσ(Λ0 ) ∈ Lp of volume V such that, for p
+sufficiently large
+X
+r(K)
+r(K)
+<
+,
+(14)
+f (y) ≤ (1 − ε)
+n
+n
+′
+y∈Λ1
+
+Let v1 , . . . , vt be linearly independent vectors in Λ0 achieving
+the successive minima, kβσ(vi )k = λK
+i (Λ0 ). We have
+X
+
+y∈Λ′1
+
+f (y) ≥
+
+t X
+X
+i=1
+
+f (βσ(µvi )) = r(K)
+
+µ
+
+t
+X
+
+f (βσ(vi )),
+
+i=1
+
+where the sum with subscript µ is over all roots of unity in
+1/n−1
+K. From this we conclude that, for all i, βλK
+i (Λ0 ) ≥ re
+and
+
+ tQ K
+1
+1
+β
+λi (Λ0 )
+< .
+− log
+n
+rt
+n
+Therefore, for the t successive densities (Eq. (9)):
+t
+Y
+
+i=1
+
+∆K
+i
+
+!1/t
+
+=
+
+t
+Y
+
+i=1
+
+vol(BλK
+)
+i /2
+V
+
+!1/t
+
+(15)
+
+r(K)tζ(nt)(1 − ε)
+≥
+.
+e(1 − e−t )2nt
+
+But in this case, we can find Λ̃ whose packing density (or
+r(K)tζ(nt)
+∆K
+1 ) is greater or equal than e(1−e−t )2nt (1−ε) (e.g. [11, Thm.
+2.2]).
+
+t
+V. BALANCED S ETS OF C ODES OVER M ATRIX R INGS
+Proof of Corollary 1: . For Λ0 ⊂ OK
+let the i-th successive
+minima of Λ0 (over K) be the smallest i-such that the ball
+In some contexts, the “natural” underlying alphabet in the
+Br contains the canonical embedding of i linearly independent reduction φp is, rather than the field Fp , the ring Mn (Fp )
+vectors (over K). More formally
+of n × n matrices with entries in Fp . Although we can
+2
+
+
+identify Mn (Fp ) with Fnp , the identification does not carry
+−1
+σ
+(σ(Λ
+)
+∩
+B
+)
+=
+i
+.
+λK
+(Λ
+)
+=
+min
+r
+>
+0
+:
+dim
+span
+0
+r
+0
+i
+K
+enough algebraic structure for our purposes. For instance, we
+(11)
+cannot guarantee that the constructed lattices are closed under
+multiplication by units, which is crucial in order to obtain the
+K
+Notice that λK
+1 (Λ0 ) = λ1 (σ(Λ0 )) and, in general λi (Λ0 ) ≥
+full density improvements of these lattices, as in [11]. For this
+λi (σ(Λ0 )). Also, if x1 , . . . , xt are linearly independent over K
+reason, we study in this section a version of Theorem 2 for
+and achieve the sucessive minima of Λ0 , then the embeddings
+codes over matrix rings.
+σ(x1 ), . . . , σ(xt ) are linearly independent and primitive in
+σ(Λ0 ) ⊂ Rnt . Now let f : Rnt → R be the following function
+with limited support:
+A. An Averaging Bound for Codes over Rings
+
+Let R be a finite ring and R∗ its units. Denote by (Rn )∗
+1/n
+if kyk ≤ re(1−t)/tn
+
+
+
+the set of vectors in Rn such that at least one coordinate is
+1
+f (y) =
+if re(1−t)/tn ≤ kyk ≤ re1/tn
+− log kyk
+nt
+r
+a unit. A linear code in C ⊂ Rn is a free1 R-submodule of
+
+
+0
+otherwise.
+Rn (with the natural scalar multiplication). Following [10],
+(12) we define balanced sets of codes as follows.
+We have
+1 This may differ from the literature, where a linear code over a ring is
+Z
+e(1 − e−t )rnt vol B1
+simply an additive subgroup of Rn . The requirement that a linear code is a
+f (y)dy =
+.
+free module is necessary for Lemma 2 to hold.
+nt
+Rnt
+
+6
+
+Definition 5. Consider a non-empty set of codes Cb of same
+cardinality. We say that Cb is balanced if any x ∈ (Rn )∗ is
+contained in the same number of codes (say, L) of Cb .
+Let M be the cardinality of a code in Cb . From a counting
+argument, one can see that M |Cb | ≥ L|(Rn )∗ |. The following
+lemma shows how to bound averages of functions in (Rn )∗ .
+n
++
+Lemma 2. Let g : R
+P → R be a function. For a code C,
+∗
+we define g (C) = c∈C∩(Rn )∗ g(c). If Cb is the set of all
+codes of rank k then
+k
+
+E [g ∗ (C)] ≤
+
+|R|
+g ∗ (Rn ),
+|(Rn )∗ |
+
+where the expectation is with respect to the uniform distribution on Cb .
+Proof. For any balanced set of codes with cardinality M , we
+have
+
+
+
+
+X
+X
+E[g ∗ (C)] = E 
+g(c) = E 
+g(x)1C (x)
+c∈C∩(Rn )∗
+
+=
+
+x∈(Rn )∗
+
+X
+
+E [g(x)1C (x)]
+
+X
+
+g(x)
+
+x∈(Rn )∗
+
+=
+
+x∈(Rn )∗
+
+M
+L
+≤
+g ∗ (Rn ).
+|Cb |
+|(Rn )∗ |
+
+We now need to prove that the set of all codes of rank k
+is balanced. Let y be any element in Rn ∗ . There exists an
+invertible linear map T (y) = (1, 0, . . . , 0) = e1 . Since T is
+rank-preserving, y ∈ C if and only if e1 ∈ T (C), where C
+and T (C) have same rank. This induces a bijection between
+the codes that contain y and the codes that contain e1 , proving
+the statement.
+B. Lipschitz and Hurwitz Lattices
+The quaternion skew-field H is given by H =
+{a + bi + (c + di)j : a, b, c, d ∈ R}, with the usual relations
+i2 = j 2 = −1 and ij = −ji. Vance recently [11] proved a
+Minkowski-Hlawka theorem for lattices in H over the Hurwitz
+order. Here we show how to recover a “coding-theoretic”
+version of this result from generalized reductions.
+We first explain how to deduce a slightly simpler case,
+for the Lipschitz order. The Lipschitz integers L ⊂ H is the
+(non-maximal) order L = {x + yj : x, y ∈ Z[i]} . Recall that
+a quaternion has matrix representation
+
+
+x −y
+.
+y x
+Let p be an ideal in Z[i] above p that splits. Let π : Z[i] →
+Z[i]/p be a projection. We consider the following “singleletter” reduction:
+φH
+p : L → M2 (Fp )
+φp (x + yj)H =
+
+
+
+π(x)
+π(y)
+
+−π(y)
+π(x)
+
+4
+We have ker φH
+p = (pZ[i]) + (pZ[i])j. Identifying H with R
+in the natural way
+
+ψ(a, b, c, d) → a + bi + (c + di)j
+we obtain a reduction φp : Z4 → M2 (Fp ), φp (x) =
+H
+φH
+p (ψ(x)). By abuse of notation, we will also denote by φp
+m
+the reduction applied componentwise in vector of L , i.e.,
+φH
+p (x1 + y1 j, . . . , xm + ym j)
+H
+m
+= (φH
+p (x1 + y1 j), . . . , φp (xm + ym j)) ∈ M2 (Fp ) .
+
+(16)
+
+H −1
+If C ⊂ M2 (Fp )m is a linear code, then ΛH
+(C)
+p (C) = (φp )
+−4m
+is a quaternionic lattice with volume |C|p
+. Let Cb be a
+balanced set and Lp the associated lattice ensembles
+
+Lp = βΛH
+p (C) : C ∈ Cb ,
+
+where β = (V /(|C|−1 p4m ))1/(4m) . The following Theorem 3
+is the analogous of Theorem 1 for Lipschitz lattices. We need
+the following lemma
+Lemma 3. If φp (x + yj) is non-invertible for x + yi ∈ L,
+then the squared norm of x + yj is a multiple of p.
+
+Proof. If det φp (x + yj) = 0, then π(xx + yy) = 0, i.e.,
+k(x, y)k2 ∈ p. Since the norm of a Lipschitz quaternion is an
+integer, and p is above p, the result follows.
+Theorem 3. Let Cb be a balanced set of codes with rank
+k > m/2. If f is a semi-admissible function then
+
+
+Z
+X
+lim ELp 
+f (ψ(x)) ≤ (ζ(4m)V −1 )
+f (x)dx.
+p→∞
+
+R4m
+
+x∈βΛH
+p (C)
+
+(17)
+
+Proof. The proof is very similar to that of Theorem 1. Here
+we divide the expectation into invertible and non-invertible
+elements (we make the change of variable x = βy, to
+facilitate), i.e.
+X
+X
+f (ψ(βy))
+f (ψ(βy)) =
+y∈ΛH
+p (C)
+
+y∈ΛH
+p (C)
+φ(y)∈(M2 (Fp )m )∗
+
++
+
+X
+
+f (ψ(βy)).
+
+x∈ΛH
+p (C)
+
+m ∗
+φ(y)∈(M
+/
+2 (Fp ) )
+
+The first term tends to zero as p → ∞ from Lemma 3, since
+f is semi-admissible and
+√
+β kψ(y)k ≥ β p = |C|1/4m p−1/2 = pk/m−1/2 → ∞, (18)
+as pto∞. From Lemma 2 we conclude that the second term is
+upper bounded by the right-hand side of (17) as p → ∞.
+For the maximal Hurwitz order
+H = {a + bi + cj + d(−1 + i + j + ij)/2 : a, b, c, d ∈ Z} ,
+
+
+
+.
+
+the theorem follows by considering reductions from leftprime ideals P ⊳ H. For any rational prime p, there exist
+
+7
+
+isomorphisms H/pH ∼ Fp (i, j, k) ∼ M2 (Fp ) (e.g. Wedderburn’s Theorem [22, Thm. 6.16 Lem 9.2.1]), where noninvertible elements in H/pH have reduced norm (determinant)
+proportional to p. Notice that in this case we obtain a reduction
+φp : D4 → M2 (Fp ),
+where D4 is the checkerboard lattice in dimension four [15,
+Sec. 7.2]. An explicit realization of ring isomorphism is
+obtained by setting
+
+
+
+
+1 0
+0 −1
+φ(1) =
+, φ(i) =
+0 1
+1 0
+
+
+a b
+and φ(j) =
+,
+b −a
+where a and b are two integers such that a2 + b2 ≡
+−1 (mod p). Notice that such an isomorphism preserves
+the residue class of the reduced norm, i.e. nrd(x) =
+det φ(x) (mod p), for any x ∈ H.
+VI. A LGORITHMIC E FFECTIVENESS
+Theorem 1 holds in the limit pj → ∞. However, for each
+n, under some conditions it is possible to find finite ensembles
+that contain dense lattices. In the literature, this is referred to as
+effectiveness (e.g. [15, p. 18] and [13]). We show conditions for
+a family of reductions to be effective. We need the following
+lemma, which is a special case of a classical result in the
+Geometry of Numbers (see [6, p. 141]) and is also valid if Br
+is replaced by more general sets. We include a proof here for
+the sake of completeness.
+Lemma 4. Let P be a fundamental region for Λ, an let l0 =
+supx∈P kxk . For r > l0 , we have
+(r − l0 )n Vn ≤ V (Λ)NΛ (r) ≤ (r + l0 )n Vn .
+
+(19)
+
+In particular, we can take l0 = τ (Λ) to be the covering radius
+of Λ.
+Proof. We show the set inclusion
+[
+Br−l0 ⊂
+(x + P) ⊂ Br+l0 .
+x∈Λ∩Br
+
+The lemma then follows from a simple volume calculation of
+the three sets.
+If y = x + p, x ∈ Λ ∩ Br , p ∈ P, then kyk ≤ kxk + kpk ≤
+r + l0 , proving the second inclusion. For the first inclusion,
+let y ∈ Br−l0 and write it as y = x + p, with x ∈ Λ and
+p ∈ P (this is always true since P is a fundamental region).
+Then kxk ≤ kyk + kpk ≤ r.
+
+as µ(Λ) = τ (Λ)/V (Λ)1/m . Recall that ρ(Λ) = λ1 (Λ)/2 is
+the packing radius of Λ. A lattice satisfying the MinkowskiHlawka bound has density
+
+1/m
+V (Λ)
+Vm ρ(Λ)m
+m−1
+1−1/m
+> 1/2
+⇒ ρ(Λ) ≥ 2
+,
+∆=
+V (Λ)
+Vm
+where Vm = vol B1 is thepvolume of the unit ball in Rm .
+−1/m
+∼ m/2πe, if V (Λ) is normalized
+Recalling that Vm
+to one, this implies that the packing radius of good lattices
+should scale as
+r
+m
+.
+ρ(Λ) ∼ 2
+2πe
+Proposition 1. Let the notation be as in Theorem 1 and let
+ε > 0. Let δ = k/n be the rate of the underlying codes.
+Suppose that
+√
+nδ/m
+γ(Λpj ) = Ω( m) and
+(i) pj
+n/m
+= ω(mµ(Λ)/γ(Λpj )).
+(ii) pj
+If m is sufficiently large, there exists a code with parameters
+(n, k, pj ) such that the lattice Λpj (C) has packing density
+greater than (1 − ε)/2m−1 .
+Proof. For simplicity, suppose that the volume of Λpj (C)
+equals 1, which can be achieved by choosing an appropriatepscaling factor. Considering the above discussion let
+r = m/2πe. In the notation of the proof of Theorem 1,
+the average lattice point enumerator (Equation (7)) becomes:
+h 
+i
+h 
+i
+E # βΛ′pj (C) ∩ Br = E # βΛ′pj ∩ Br
+i
+h 
++ E # β(Λ′pj (C)\Λp ) ∩ Br .
+
+The first term of the right-hand side zero whenever
+k/m
+
+pj
+
+λ1 (Λpj )
+
+V (Λpj )1/m
+
+≥ r.
+
+(20)
+
+The second term satisfies
+i pk − 1
+h 
+
+j
+# β(Λ′ \Λpj ) ∩ Br
+E # β(Λ′pj (C)\Λp ) ∩ Br = n
+−
+1
+pj
+!m
+µ(Λ)
+Vm
+k−n
+m
+m
+1 + (n−k)/m
+≤pj (r + βτ (Λ))
+= Vm r
+.
+β m V (Λ)
+rp
+j
+
+(21)
+Imposing the right-hand-side of (21) to be 2(1 − ε), we obtain
+a lattice with density (cf. Section II):
+!−m
+µ(Λ)
+1−ε
+.
+(22)
+∆ ≥ m−1 1 + (n−k)/m
+2
+rp
+j
+
+A. Effective families containing dense lattices
+The next proposition essentially says that if the base lattice
+Λ is sufficiently “thin” and the kernel-lattices Λpj are not
+so sparse, it is possible to bound pj in terms of the rate of
+the underlying code. The conditions are very mild (they are
+achievable, for instance, by Λ = Zm and Λp = pZm ). For
+convenience, we recall the definition of the Hermite parameter
+γ(Λ) = λ1 (Λ)/V (Λ)1/m and define the covering parameter
+
+Under the conditions of the theorem, the term in parenthesis
+tends to 1 as m → ∞.
+Remark 5. Similar conditions hold for the case of quaternionic lattices. In this case, in light of the proof of Theorem
+3 and Equation (18), condition (i) should be replaced by
+p = Ω(r2m/(2k−m) ).
+
+8
+
+Example 3. Let m = n, Λ = Zm and φp be the “modulo-p”
+reduction. Conditions (i)-(ii) of Proposition 1 state that
+p ≥ c1 m1/2δ and p ≥ c2 m3/2+ν ,
+where c1 , c2 are constants and ν is any small number. The
+optimal rate (i.e., the one that yields the smallest asymptotic
+behavior of p) is δ ∼ 1/3, which gives us optimal alphabetsize p = m3/2+ν , for any positive constant ν. This provides
+an alternative derivation of [9].
+The alphabet-size in the above example can be further
+improved by starting the reductions with a lattice which
+already has a good density, as shown next.
+Let Λ = Aln be a Craig’s lattice [15, pp.222-224] of rank
+m = n, where n + 1 = q is a prime. From [23, Prop.
+4.1], a Craig’s lattice is similar to the embedding of the ideal
+(1 − µp )l Z[µp ] in the cyclotomic field Q(µp ). A concrete
+realization is
+1
+Λ = √ σ((1 − µp )l Z[µp ]).
+p
+n/2−l
+From this, we have Λ∗ ∼ An
+,
+
+√
+λ1 (Λ)
+2l
+≥
+1/n
+(2l−1)/2n
+V (Λ)
+(n − 1)
+√
+λ1 (Λ∗ )
+n − 2l
+≥
+.
+and
+∗
+1/n
+V (Λ )
+(n − 1)(n−2l−1)/2n
+
+Following [15, p. 224]’s suggestion, we consider Craig’s
+lattices with parameter l = ⌊n/2 log(n + 1)⌉ so that, for
+sufficiently large n,
+r
+r
+
+λ1 (Λ)
+2π
+n
++
+o(1)
+≥
+log n
+2πe
+V (Λ)1/n
+and
+
+√
+λ1 (Λ∗ )
+≥ e + o(1).
+∗
+1/n
+V (Λ )
+
+From Banaszczyk’s transference bound [24]:
+√
+τ (Λ)
+n
+√
+≤
+.
+1/n
+2 e + o(1)
+V (Λ)
+Therefore, using a natural reduction, conditions (i) and (ii) in
+Proposition 1 become
+p
+p
+p ≥ c1 ( log n)1/δ and p ≥ c2 (n log n)1+ν ,
+
+for some constants c1 , c2 and any positive ν. We can further
+optimize the rate by equalizing the coefficients from where we
+get
+log log n
+.
+(23)
+δ∼
+2 log n + log log n
+⌊n/2(n+1)⌉
+
+Corollary 4. Let Λ = An
+and let φp be a natural
+reduction, as described in Example 2. Let ε > 0, n sufficiently
+large and let the rate be as in (23). There exists a code C with
+parameters
+
+
+p
+n, δn, O((n log n)1+ν ) ,
+
+for any positive ν, such that Λp (C) has packing density
+arbitrarily close to (1 − ε)/2m−1 .
+
+We close this subsection with a comment on the absolute
+family size of a reduction. If the set of all (n, k, p) codes is
+considered, then the search space for a dense lattice is given
+by the Gaussian binomial:
+hni
+
+k p
+
+=
+
+k−1
+Y
+
+pn − pi
+∼ pk(n−k) .
+k − pi
+p
+i=1
+
+(24)
+
+Plugging the bounds for p in Proposition 1 gives an upper
+bound on the exhaustive search complexity. On Table 1 we
+provide a comparison of the parameters of some constructions
+in the literature in terms of rank of the base lattice Λ, code
+parameters, alphabet-size and log of the family-size (contrary
+to a statement in [13], [14], the complexity of Rush’s construction is exp(cn2 log n) rather than exp(n log n), and therefore
+the gains of averaging over double-circulant codes/cyclotomic
+lattices are even higher than the ones stated).
+B. Packing Efficiency
+A cruder measure of goodness, which is suitable for coding
+applications, is the packing efficiency [25]. Define ρeff (Λ) =
+(V (Λ)/Vm )1/m as the radius of a ball whose volume is V (Λ).
+The Minkowski bound can be rephrased in terms of packing
+efficiency, as
+1
+ρ(Λ)
+≥ .
+(25)
+ρeff (Λ)
+2
+A “packing-good” family of lattices is such that its packing
+efficiency is arbitrarily close to 1/2. As shown in [25, Sec.
+IV], it is possible to find families with good asymptotic
+packing efficiency using Loeliger’s construction, provided
+that p = O(m1/2+β ), for any positive small β. Similarly,
+we can show that Craig’s lattices constructions can achieve
+packing efficiency arbitrarily close to 1/2 with alphabet-size
+p = O((log m)1/2+β ).
+VII. F INAL D ISCUSSION
+Applications. As observed by Loeliger [10], random ensembles of lattices are not only good in terms of packing
+density, but are also sphere-bound achieving when used as
+infinite constellations for the AWGN channel. Indeed, Rush [9]
+and Loeliger’s [10] Construction A Z-lattices are ubiquitous
+in applications to information transmission over Gaussian
+channels and networks. However, for other communication
+problems, such as information transmission in the presence
+of fading and multiple antennas, it is desirable to enrich
+the lattices with some algebraic (multiplicative) structure. To
+this purpose, several recent works such as [2], [1], [16], [3]
+present different constructions that attach a linear code to an
+algebraic lattice, but, to date, there is no unified analysis of
+such ensembles. The generalized reductions described here
+provide a method for establishing the “goodness” of all such
+constructions at once. It also provides a simple condition to
+verify if any new construction is “good” (e.g., sphere-bound
+achieving). This was indeed the initial motivation of the author.
+Further Perspectives. The framework considered in this paper
+is used to provide simple alternative (coding-theoretic) proofs
+
+9
+
+Construction
+Construction A over Z [9], [10]
+Random double-circulant [13]
+Cyclotomic lattices [14]
+Craig’s reduction
+
+rank(Λ)
+m=n
+m=n
+m = 2Φ(l), l ∈ N
+m=n
+
+(n, k)
+(n, δn), δ ∼ 1/3
+(n, n/2)
+(2, 1)
+log n
+(n, δn), δ ∼ 2 loglog
+n+log log n
+
+p
+n3/2
+n2 log n
+3
+l (log l)Φ(l)
+n(log n)1/2
+
+Log family size
+n2 log n
+n log n
+m log m
+n2 log log n
+
+Table 1. Parameters of different effective families contaning dense lattices. The rates δ are up to lower order terms, and the log family-sizes up to constants
+and lower order terms. Φ(l) denotes Euler’s totient function.
+
+and improvements on previous refinements on the best packing
+density. It not only implies the existence of dense lattices, but
+also of structured lattices, with the structured inherited from
+the underlying reduction.
+The question whether it is possible to improve on the
+cn log log n/2n−1 asymptotic behavior of cyclotomic fields by
+specializing the reductions (or the family of codes) appropriately is still open. Furthermore, all known lower bounds on ∆n
+are of the form ∆n ≥ 2−n(1+ε(n)) , with ε(n) = O(log n/n),
+which improves only marginally on the Minkowski-Hlawka
+lower bound. According to Gruber [26, p. 388], Hlawka
+believed that no essential improvement can be made, probably
+meaning that the exponent 2 is optimal. Nevertheless, the
+best known upper bound on ∆n , due to Kabatianskii and
+Leveshenstein, is of the form C −n , where C ≈ 1.51. Closing
+this gap is a long-standing open problem.
+ACKNOWLEDGMENTS
+The author would like to thank Cong Ling for his constant
+enthusiasm on the topic and for his suggestions, as well as both
+reviewers for pointing out inaccuracies in the first version of
+the manuscript. He also acknowledges Sueli Costa and JeanClaude Belfiore for fruitful discussions and for hosting him at
+University of Campinas and at Télécom Paristech, where part
+of this work was developed. This work was supported in part
+by FAPESP (fellowship 2014/20602-8).
+R EFERENCES
+[1] W. Kositwattanarerk, S. S. Ong, and F. Oggier. Construction A of
+Lattices Over Number Fields and Block Fading (Wiretap) Coding. IEEE
+Transactions on Information Theory, 61(5):2273–2282, May 2015.
+[2] Y.-C. Huang, K. R. Narayanan, and P.-C. Wang. Adaptive compute-andforward with lattice codes over algebraic integers. arXiv/1501.07740,
+2015.
+[3] A. Campello, C. Ling, and J. C. Belfiore. Algebraic lattice codes
+achieve the capacity of the compound block-fading channel. In IEEE
+International Symposium on Information Theory (ISIT), pages 910–914,
+July 2016.
+[4] Y. C. Huang. Lattice index codes from algebraic number fields. IEEE
+Transactions on Information Theory, 63(4):2098–2112, April 2017.
+[5] J. W. S. Cassels. An Introduction to the Geometry of Numbers. SpringerVerlag, 1997.
+[6] P. M. Gruber and C. G. Lekkerkerker. Geometry of Numbers. NorthHolland, 1987.
+[7] C. L. Siegel. A Mean Value Theorem in Geometry of Numbers. Annals
+of Mathematics, 46(2):340–347, 1945.
+[8] C. A. Rogers. Packing and Covering. Cambridge University Press,
+March 1964.
+[9] J. A. Rush. A lower bound on packing density. Inventiones mathematicae, 98(3):499–509, 1989.
+[10] H.-A. Loeliger. Averaging bounds for lattices and linear codes. IEEE
+Transactions on Information Theory, 43(6):1767–1773, Nov 1997.
+[11] S. Vance. Improved sphere packing lower bounds from hurwitz lattices.
+Advances in Mathematics, 227(5):2144 – 2156, 2011.
+
+[12] A. Venkatesh. A note on sphere packings in high dimension. International Mathematics Research Notices, 2012.
+[13] P. Gaborit and G. Zémor. On the construction of dense lattices with a
+given automorphisms group. Ann. Inst. Fourier (Grenoble), 57(4):1051–
+1062, 2007.
+[14] P. Moustrou. On the density of cyclotomic lattices constructed from
+codes. International Journal of Number Theory, 13(05):1261–1274,
+2017.
+[15] J. H. Conway and N. J. A. Sloane. Sphere-packings, lattices, and groups.
+Springer-Verlag, New York, NY, USA, 1998.
+[16] R. Vehkalahti, W. Kositwattanarerk, and F. Oggier. Constructions A of
+lattices from number fields and division algebras. In IEEE International
+Symposium on Information Theory (ISIT), pages 2326–2330, June 2014.
+[17] C. Ling, L. Luzzi, J.-C. Belfiore, and D. Stehle. Semantically Secure
+Lattice Codes for the Gaussian Wiretap Channel. IEEE Transactions on
+Information Theory, 60(10):6399–6416, Oct 2014.
+[18] I. Stewart and D. Tall. Algebraic Number Theory and Fermat’s Last
+Theorem. CRC Press, 3rd edition, 2001.
+[19] F. Oggier. Introduction to Algebraic Number Theory. Lecture notes
+available on the author’s website http://www1.spms.ntu.edu.sg/ frederique/AA11.pdf, accessed on 26/07/2017.
+[20] J. Neukirch. Algebraic Number Theory, volume 322 of Grundlehren
+der mathematischen Wissenschaften. Springer-Verlag Berlin Heidelberg,
+1999.
+[21] P. Autissier. Variétés abéliennes et théorème de Minkowski-Hlawka.
+Manuscripta Mathematica, 149(3):275–281, 2016.
+[22] J Voight. The arithmetic of quaternion algebras. 2017, (book available
+online https://math.dartmouth.edu/ jvoight/quat-book.pdf), accessed on
+26/07/2017.
+[23] C. Bachoc and C. Batut. Étude algorithmique de réseaux construits avec
+la forme trace. Experiment. Math., 1(3):183–190, 1992.
+[24] W. Banaszczyk. New bounds in some transference theorems in the
+geometry of numbers. Mathematische Annalen, 296(1):625–635, 1993.
+[25] U. Erez, S. Litsyn, and R. Zamir. Lattices which are good for (almost)
+everything. IEEE Transactions on Information Theory, 51(10):3401–
+3416, Oct 2005.
+[26] P. Gruber. Convex and Discrete Geometry. Springer Berlin Heidelberg,
+2007.
+
+

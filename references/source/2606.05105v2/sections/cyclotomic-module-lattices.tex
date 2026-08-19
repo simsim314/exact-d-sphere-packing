@@ -1,0 +1,306 @@
+\section{Cyclotomic lattices}\label{sec:cyclotomic}
+
+\subsection{Cyclotomic lattices and the mean-value formula}
+
+We begin with the arithmetic parameters used throughout the paper.  Let $m>2$
+be an integer, let $\zeta_m$ be a primitive $m$th root of unity, and set
+$K=\Q(\zeta_m)$.
+Thus $K$ is the $m$th cyclotomic field, of degree $\varphi(m)$ over $\Q$,
+where $\varphi$ is Euler's totient function.  Its group of $m$th roots of
+unity is
+\[
+        \mu_m=\{\text{$m$th roots of unity}\}\subset K^\times.
+\]
+This will be the symmetry group of our construction.
+
+We take the growing module rank
+\[
+        r=\lceil(\log\varphi(m))^4\rceil
+\]
+and work with the free rank-$r$ $K$-module $V=K^r$.  Its realification
+$V_\R=V\otimes_\Q\R$ is a real vector space of dimension
+\[
+        N=\dim_\R V_\R=\varphi(m)r.
+\]
+We write $B_N=\{x\in\R^N:\|x\|<1\}$ for the open Euclidean ball of radius
+one.
+
+Set $K_\infty=K\otimes_\Q\R$, the archimedean real algebra obtained from $K$
+by extending scalars from $\Q$ to $\R$.  The field $K$ is totally imaginary,
+so its complex embeddings come in conjugate pairs.  Let
+\[
+        s=\frac{\varphi(m)}2,
+\]
+and choose embeddings $\sigma_1,\dots,\sigma_s$, one from each conjugate pair.
+They give the decompositions
+\[
+        K_\infty\cong\prod_{j=1}^s\C,
+        \qquad\text{and}\qquad
+        V_\R\cong\bigoplus_{j=1}^s\C^r.
+\]
+We write an element $x\in V_\R$ as $x=(x_1,\dots,x_s)$, where each
+$x_j\in\C^r$.  Write $\OK$ for the ring of algebraic integers in $K$.  This
+ring plays the role of $\Z$ inside $K$, and $\OK^r$ plays the role of the
+standard lattice $\Z^r$.
+Equip each factor $\C^r$ with the same scalar multiple of its standard
+Euclidean structure, chosen so that the resulting product Euclidean structure
+on $V_\R$ satisfies
+\[
+        \covol(\OK^r)=\vol(B_N).
+\]
+All norms, Hilbert--Schmidt norms, volumes, and Lebesgue measures below refer
+to this structure.  Thus
+\[
+        \|x\|^2=\sum_{j=1}^s\|x_j\|^2.
+\]
+This scalar rescaling does not change the block proportions, the orthogonal
+decompositions used below, or the orthogonality of the cyclotomic action.
+
+The cyclic group $\mu_m\subset K^\times$ has order $m$.  It acts on $K^r$ by
+coordinatewise scalar multiplication:
+\[
+        \zeta\cdot(y_1,\dots,y_r)
+        =(\zeta y_1,\dots,\zeta y_r).
+\]
+Extending this action $\R$-linearly to $V_\R=K^r\otimes_\Q\R$, and using the
+block decomposition above, gives
+\[
+        \zeta\cdot(x_1,\dots,x_s)
+        =\bigl(\sigma_1(\zeta)x_1,\dots,\sigma_s(\zeta)x_s\bigr).
+\]
+The action is orthogonal for the rescaled Euclidean structure, since
+$|\sigma(\zeta)|=1$ for every complex embedding $\sigma$ and every
+$\zeta\in\mu_m$.  It is free away from the origin: if $h\in\mu_m$ and $h\ne1$,
+then $h-1$ is nonzero in the field $K$, hence multiplication by $h-1$ is
+invertible on $K^r$ and on $V_\R$.  Thus $hx=x$ implies $x=0$, and every
+nonzero $\mu_m$-orbit has exactly $m$ points.
+
+The product decomposition of $K_\infty$ gives
+\[
+        \operatorname{SL}_r(K_\infty)
+        \cong\prod_{j=1}^s\operatorname{SL}_r(\C).
+\]
+An element $g\in\operatorname{SL}_r(K_\infty)$ can therefore be written as a
+tuple
+\[
+        g=(g_1,\dots,g_s),
+\]
+where each $g_j\in\operatorname{SL}_r(\C)$,
+and its action on $V_\R\cong\bigoplus_{j=1}^s\C^r$ is simply
+\[
+        g\cdot(x_1,\dots,x_s)=(g_1x_1,\dots,g_sx_s).
+\]
+Thus $\operatorname{SL}_r(K_\infty)$ is the group of determinant-one
+$K_\infty$-linear changes of coordinates.  Applying such a change of
+coordinates to the standard module $\OK^r$ gives a lattice
+\[
+        \Lambda_g=g\OK^r\subset V_\R.
+\]
+
+A matrix $\gamma\in\operatorname{SL}_r(\OK)$ merely changes the $\OK$-basis of
+$\OK^r$, so $\gamma\OK^r=\OK^r$.  Consequently,
+\[
+        \Lambda_{g\gamma}=g\gamma\OK^r=g\OK^r=\Lambda_g.
+\]
+Thus the map $g\mapsto\Lambda_g$ factors through the left cosets
+$g\operatorname{SL}_r(\OK)$, and the parameter space for these lattices is
+the quotient
+\[
+        \operatorname{SL}_r(K_\infty)/\operatorname{SL}_r(\OK).
+\]
+Each coset determines a lattice $\Lambda_g$.  By the
+Borel--Harish-Chandra~\cite{BorelHarishChandra} theorem, this quotient has
+finite $\operatorname{SL}_r(K_\infty)$-invariant volume; we normalize Haar
+measure to make it a probability measure, denoted $\mu$.
+
+Since $g$ is $K_\infty$-linear, it commutes with scalar multiplication by
+$\mu_m$, so $\Lambda_g$ is $\mu_m$-stable.  Moreover,
+\[
+        \det\nolimits_\R(g)=\prod_{j=1}^s|\det\nolimits_\C(g_j)|^2=1.
+\]
+Thus $g$ preserves covolume, and hence
+\[
+        \covol(\Lambda_g)=\covol(\OK^r)=\vol(B_N).
+\]
+
+For later use we record the number-field Siegel mean formula.  Related work on
+number-field module lattices
+includes higher-moment formulas
+of Gargava, Serban, and Viazovska~\cite{GSV}, as well
+as shortest-vector estimates of Gargava, Serban, Viazovska, and
+Viglino~\cite{GSVV}.  The formula below appears
+in the rank-two setting in Venkatesh~\cite{Venkatesh} and in the
+division-algebra setting in Gargava~\cite[Theorem~16]{Gargava}.  The
+form needed here also follows by taking the first-moment case in
+Kim~\cite[the corollary following Theorem~1.2 and subsequent discussion]{Kim}.
+Kim first states the corresponding corollary under a class-number-one
+assumption and then explains that the same formula holds on any fixed
+Steinitz-class component.  We apply this extension to the component containing
+the free module $\OK^r$.
+
+\begin{theorem}\label{thm:siegel}
+Let $r\ge2$.  Recall that $\Lambda_g=g\OK^r$, and let $\mu$ denote the
+normalized $\operatorname{SL}_r(K_\infty)$-invariant probability measure
+on $\operatorname{SL}_r(K_\infty)/\operatorname{SL}_r(\OK)$.  Then, for every
+nonnegative Borel function $f:V_\R\to[0,\infty]$,
+\[
+        \int_{\operatorname{SL}_r(K_\infty)/\operatorname{SL}_r(\OK)}
+        \sum_{0\ne v\in\Lambda_g}f(v)\,d\mu(g)
+        =\frac1{\covol(\OK^r)}\int_{V_\R}f(x)\,dx.
+\]
+Here $dx$ is the Lebesgue measure for the Euclidean structure fixed above.
+\end{theorem}
+
+\subsection{Invariant quadratic forms}
+
+We use a space of quadratic forms compatible with the cyclotomic structure.  Here
+$\Sym V_\R$ denotes the real vector space of symmetric bilinear forms on
+$V_\R$, identified with self-adjoint matrices using the Euclidean structure
+fixed above.  Set
+\[
+        \mathcal Q_K
+        =\{A\in\Sym V_\R:A\text{ is }K_\infty\text{-linear}\}.
+\]
+Under the decomposition $V_\R\cong\bigoplus_{j=1}^s\C^r$, this is the space
+of block-diagonal self-adjoint operators
+\[
+        \mathcal Q_K\cong\bigoplus_{j=1}^s\Herm(\C^r),
+\]
+where $\Herm(\C^r)$ denotes the real vector space of Hermitian $r\times r$
+matrices.  In particular,
+\[
+        \dim_\R\mathcal Q_K
+        =sr^2=\frac{\varphi(m)r^2}{2}=\frac{Nr}{2}.
+\]
+Every $A\in\mathcal Q_K$ is $\mu_m$-invariant.  Indeed, $A$ commutes with
+scalar multiplication by $\zeta\in\mu_m$, and this scalar multiplication is
+orthogonal.  Hence
+\[
+        A[\zeta x]
+        =\langle A\zeta x,\zeta x\rangle
+        =\langle\zeta Ax,\zeta x\rangle
+        =\langle Ax,x\rangle
+        =A[x].
+\]
+Thus every positive-definite $A\in\mathcal Q_K$ defines a $\mu_m$-stable
+ellipsoid.  Also, $\Id\in\mathcal Q_K$, as required for the scalar initial
+matrix in the stochastic construction.  We equip $\Sym V_\R$ with the
+Hilbert--Schmidt inner product
+\[
+        \langle A,B\rangle_{\HS}=\Tr(AB).
+\]
+
+The following arithmetic lattice theorem is the main technical result of the
+paper.  After showing that it implies Theorem~\ref{thm:main}, the remainder of
+the paper is devoted to its proof.
+
+\begin{theorem}[Arithmetic lattice ellipsoid]\label{thm:arithmetic-lattice}
+There is a universal constant $c>0$ such that,
+for all sufficiently large integers $m$, there exist a $\mu_m$-stable lattice
+$\Lambda\subset V_\R$ of covolume $\vol(B_N)$ and an ellipsoid $E\subset V_\R$
+such that
+\[
+        E\cap\Lambda=\{0\}
+        \qquad\text{and}\qquad
+        \vol(E)\ge cmNr\vol(B_N).
+\]
+\end{theorem}
+
+We explain how this theorem implies the packing bound stated in the
+introduction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Now specialize to
+\[
+        m=\prod_{p\le x}p
+\]
+as $x\to\infty$.  By Theorem~\ref{thm:arithmetic-lattice}, and since
+$N=\varphi(m)r$,
+\[
+        \frac{\vol(E)}{\covol(\Lambda)}
+        \ge cmNr
+        =cN^2\frac{m}{\varphi(m)}.
+\]
+The Mertens product theorem and the prime number theorem give
+\[
+        \frac{m}{\varphi(m)}
+        \asymp\log x
+        \asymp\log\log m.
+\]
+Moreover,
+$N=\varphi(m)\lceil(\log\varphi(m))^4\rceil$ and
+$m/\varphi(m)=O(\log x)$ imply that
+$\log N\sim\log m$.  Hence $\log\log N\sim\log\log m$.
+
+The translates of $E/2$ by $\Lambda$ are disjoint.  After an invertible linear
+change of variables, they form a lattice sphere packing of density
+\[
+        \frac{\vol(E/2)}{\covol(\Lambda)}
+        \ge cN^2\log\log N\,2^{-N}.
+\]
+This proves the result along the infinite sequence of dimensions obtained by
+this choice of $m$.
+\end{proof}
+
+It remains to prove Theorem~\ref{thm:arithmetic-lattice}.  We next record the
+pointwise projection formula used in the stochastic estimates.
+
+For $x\ne0$, write
+\[
+        x=(x_1,\dots,x_s)\in\bigoplus_{j=1}^s\C^r.
+\]
+For each block, put
+\[
+        p_j=\frac{\|x_j\|^2}{\|x\|^2}.
+\]
+Thus $\sum_jp_j=1$.  Let
+\[
+        \Pi_K:\Sym V_\R\to\mathcal Q_K
+\]
+denote Hilbert--Schmidt orthogonal projection.
+
+\begin{lemma}[Projected rank-one norm]\label{lem:projection}
+For every nonzero $x\in V_\R$,
+\[
+        \left\|\Pi_K(x\otimes x)\right\|_{\HS}^2
+        =\frac12\sum_{j=1}^s\|x_j\|^4.
+\]
+Consequently, if
+\[
+        \beta(x)^2=
+        \frac{\left\|\Pi_K(x\otimes x)\right\|_{\HS}^2}{\|x\|^4},
+\]
+then
+\[
+        \beta(x)^2=\frac12\sum_{j=1}^s p_j^2.
+\]
+Consequently,
+\[
+        \frac1{2s}\le \beta(x)^2\le\frac12.
+\]
+In particular, $\beta(x)>0$ for every nonzero $x$.
+\end{lemma}
+
+\begin{proof}
+On one block $\C^r$, the orthogonal projection of $u\otimes u$ onto the
+Hermitian operators is
+\[
+        \frac12\bigl(u\otimes u+(iu)\otimes(iu)\bigr).
+\]
+Indeed, the displayed expression is the average of $u\otimes u$ under the
+order-four group generated by multiplication by $i$.  Since $u\perp iu$,
+\[
+        \left\|\frac12\bigl(u\otimes u+(iu)\otimes(iu)\bigr)\right\|_{\HS}^2
+        =\frac14\|u\otimes u\|_{\HS}^2+
+         \frac14\|(iu)\otimes(iu)\|_{\HS}^2
+        =\frac12\|u\|^4.
+\]
+Since every operator in $\mathcal Q_K$ is block diagonal, the off-diagonal
+blocks of $x\otimes x$ are orthogonal to $\mathcal Q_K$ and hence vanish under
+$\Pi_K$.
+Summing over the $s$ diagonal blocks gives the claimed identity.  The bounds
+on $\beta(x)^2$ follow from
+\[
+        \frac1s\le\sum_{j=1}^sp_j^2\le1.\qedhere
+\]
+\end{proof}

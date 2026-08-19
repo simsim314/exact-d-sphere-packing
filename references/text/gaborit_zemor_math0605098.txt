@@ -1,0 +1,642 @@
+arXiv:math/0605098v2 [math.NT] 28 May 2006
+
+On the construction of dense lattices with a given
+automorphism group
+Philippe Gaborit and Gilles Zémor
+May 23, 2006
+Abstract
+We consider the problem of constructing dense lattices of Rn with a given non trivial
+automorphism group. We exhibit a family of such lattices of density at least cn2−n , which
+matches, up to a multiplicative constant, the best known density of a lattice packing.
+For an infinite sequence of dimensions n, we exhibit a finite set of lattices that come
+with an automorphism group of size n, and a constant proportion of which achieves the
+aforementioned lower bound on the largest packing density. The algorithmic complexity
+for exhibiting a basis of such a lattice is of order exp(n log n), which improves upon
+previous theorems that yield an equivalent lattice packing density. The method developed
+here involves applying Leech and Sloane’s Construction A to a special class of codes with
+a given automorphism group, namely the class of double circulant codes.
+
+Keywords: Lattice packings, Minkowski-Hlawka lower bound, automorphism group, double
+circulant codes.
+Mathematics Subject Classification: 11H31,94B15.
+
+1
+
+Introduction
+
+A lattice packing of Euclidean balls in Rn is a family of disjoint Euclidean balls of equal
+radius centered on the points of some non degenerate lattice. The proportion of the space
+covered by these Euclidean balls is called the density of the packing. When balls of volume
+V are packed by a lattice Λ, the corresponding density is V. det(Λ)−1 , where det(Λ) denotes
+the determinant of the lattice, i.e. the volume of a fundamental region.
+The classical Minkowski-Hlawka Theorem states that for n greater than 1 there exist lattice
+packings with density at least 21−n ζ(n). This lower bound on the lattice packing density was
+later improved by a linear factor to a quantity of the form cn2−n for constant c. This
+improvement is originally due to Rogers [8] with c = 2e−1 . The constant c was successively
+improved by Davenport and Rogers [3] to c = 1.68 and eventually by Ball [1] to c = 2.
+In the meantime, Rush [9], building upon a technique of Rush and Sloane [10], essentially
+recovered the original Minkowski-Hlawka lower bound on the largest density of a sphere
+packing using coding theory arguments together with the Leech-Sloane Construction A for
+lattices. While this did not achieve the improved density of the form cn2−n , it had the
+alternative advantage of being more effective than the proofs of the above results. Rush’s
+construction exhibits in a natural way a finite number of lattices among which dense ones
+exist. This number, though still too large to be in any way practical, is much smaller than what
+can be derived by applying the original proofs of the results highlighted above: consequently,
+1
+
+the algorithmic complexity of Rush’s construction is of the form exp(n log n) which is a
+substantial improvement over the preceding ones (see [2], p.18).
+Recently, the cn2n improved lower bound on the minimum density was made as effective
+as Rush’s lattice construction, with c = 0.01, for (non-lattice) sphere packings by Krivelevich,
+Litsyn and Vardy in [7]. They use an elegant graph theory method that enables them to find
+dense packings with a time (and space) complexity exp(n log n).
+In this paper, we again make the cn2n lower bound as effective, with c ≈ 0.06, without
+paying the price of losing lattice structure. In fact, the dense lattice packings that we exhibit
+have additional algebraic structure, namely they come together with an automorphism group
+of size n. This additional structure is not a by-product of our method but is an essential
+reason for the improved density. This is a small step towards showing that, in the asymptotic
+setting, algebraic constructions can compete with unstructuredness, and maybe even stand
+out.
+The starting point of our approach is similar to that of [10] and [9], namely relies upon
+construction A to transform codes in Fnp into lattices of Rn . The specificity of the Rush-Sloane
+method is to consider codes designed for a metric which is unconventional in Fnp but specially
+adapted to the Euclidean metric in Rn . However, instead of indiscriminately looking for the
+best codes for this metric in the whole space Fnp , we depart from [10, 9] by restricting our
+attention to an exponentially smaller set of codes, namely a class that has a given automorphism group (double circulant codes), and prove that a constant fraction of them yield lattices
+with improved density. Similar codes were also used in a coding theory context to improve
+the classical Gilbert-Varshamov bound for linear codes by a linear factor [4]. Exhibiting a
+lattice basis has algorithmic (time) complexity exp(n log n).
+The paper is organized as follows: in Section 2, we show how dense lattices are constructed
+from “dense” codes and we formulate our main results, Theorem 1 and Corollary 2. In
+Section 3 we show how to obtain good double circulant codes.
+
+2
+
+From dense codes to dense lattices
+
+Let Sn denote the Euclidean ball of radius 1 in Rn , we have:
+Vol (Sn ) =
+
+π (n/2)
+.
+(n/2)!
+
+(1)
+
+Let Sn (d) denote the Euclidean ball of radius d in Rn , so that we have
+Vol (Sn (d)) = dn Vol (Sn ) .
+Let ρ ∈ R be the radius of a Euclidean ball of volume pn/2 for p any positive number, i.e.
+Vol (Sn (ρ)) = pn/2 . By (1) and Stirling’s formula we have:
+r
+pn
+ρ=
+(1 + o(1))
+(2)
+2eπ
+where o(1) will always be understood to mean a quantity that vanishes as n goes to infinity.
+For Λ a lattice of dimension n it is customary to define its minimum norm by
+( n
+)
+X
+x2i , (x1 , · · · , xn ) ∈ Λ \ {0} .
+µ(Λ) = min
+i=1
+
+2
+
+The lattice Λ defines a packing of Rn by spheres of Euclidean radius
+of this packing is given by:
+
+√
+Vol Sn ( µ/2)
+Vol (Sn ) µn/2
+=
+,
+∆=
+det(Λ)
+2n det(Λ)
+
+√
+
+µ/2 and the density
+
+(3)
+
+where det(Λ) stands for the determinant of Λ.
+From now on let p be a prime. We identify elements z of Fp with elements z of Z such
+that
+p−1
+p−1
+−
+≤z≤
+.
+2
+2
+With this convention, following [10, 9], we introduce the norm of a vector x = (x1 , · · · , xn )
+in Fnp as the non-negative real number
+q
+kxk2 = x21 + · · · + x2n .
+Let Bn,p (d) denote the set of vectors x ∈ Fnp such that kxk2 ≤ d. We shall only be dealing
+with values of d such that d < p/2 so that we shall always have:
+|Bn,p (d)| = |Zn ∩ Sn (d)|
+hence, by fitting the sphere Sn (d) inside a union of n-cubes of volume 1,
+ 
+ 
+√ 
+√ 
+n
+n
+≤ |Bn,p (d)| ≤ Vol Sn d +
+.
+Vol Sn d −
+2
+2
+
+(4)
+
+(5)
+
+Let us call a [n, k, d, p] code a k-dimensional subspace C of Fnp such that d equals the minimum
+of the norm kxk2 of a nonzero codevector x ∈ C. We will refer to d as the minimum norm of
+the code C.
+Recall that Construction A associates to a code C the lattice:
+Ap (C) = {(x1 , ..., xn ) ∈ Zn | (x1 mod p, ..., xn mod p) ∈ C}.
+It is readily seen that this lattice has minimum norm µ = min(d2 , p2 ) and determinant pn−k .
+In the following, we will always ensure that d ≤ p so that the [n, k, d, p] code C yields by
+construction A a lattice of Rn of norm d2 with density (3):
+∆=
+
+1 Vol (Sn (d))
+.
+2n
+pn−k
+
+(6)
+
+By (5) this gives a density
+1 |Bn,p (d)|
+∆≥ n
+2
+pn−k
+
+
+
+√ −n
+n
+1+
+.
+2d
+
+(7)
+
+We shall prove
+Theorem 1 There exists a constant c, such that for any n = 2q, q a large enough prime,
+there exists a prime p, n2 log n < p ≤ (n2 log2 n)5.5 , and an [n, n/2, d, p] code C such that
+|Bn,p (d)| ≥ cnpn/2 .
+Furthermore, the automorphism group of C contains a subgroup isomorphic to Z/2Z × Z/qZ.
+3
+
+The condition n2 log n < p in Theorem 1 will ensure that the term (1 +
+tends to 1 when n tends to infinity. This will enable us to obtain:
+
+√
+
+n/2d)−n in (7)
+
+Corollary 2 There exists a constant c, such that for any n = 2q, q a large enough prime,
+there exists a lattice of Rn with density at least cn/2n and whose automorphism group contains
+a subgroup isomorphic to Z/2Z×Z/qZ. Such a lattice can be constructed with time complexity
+exp(n log n)).
+The numerical value of the constant c in Theorem 1 and Corollary 2 can be estimated to
+be at least (2 − 1/e)(2 + e2 π)−1 ≈ 0.064.
+
+3
+
+Double circulant codes and random choice
+
+A p-ary double circulant code is a [2q, q, d, p] linear code C with a parity-check matrix of the
+form H = [Iq | A] where Iq is the q × q identity matrix and
+
+
+a1 a2 . . .
+aq
+ aq a1 . . . aq−1 
+
+
+
+A=
+aq−1 aq . . . aq−2  .
+ . . . . . . . . . . . . . . . . . . . .
+a2 a3 . . .
+a1
+
+q
+This simply means that C is the kernel of the mapping x 7→ x tH from F2q
+p to Fp .
+We will only consider the case when q is a prime. Let n = 2q. There is a natural action
+of the group G = Z/2Z × Z/qZ on the space Fnp of vectors x = (x1 . . . xq , xq+1 . . . x2q )
+
+G × Fnp → Fnp
+
+(g, x) 7→ g · x
+
+where (0, 1)·x = (xq , x1 . . . xq−1 , x2q , xq+1 , . . . x2q−1 ) and (1, 0)·x = −x. The double circulant
+code C is invariant under this group action and so is the norm of any vector x. Note that
+construction A applied to the code C will clearly yield a lattice whose automorphism group
+contains G.
+To show that double circulant codes with a large minimum norm d exist, we shall study the
+typical behaviour of d when a double circulant code is chosen at random. We now formalize
+this:
+Consider the random double circulant code Crand obtained by choosing the the first row of
+A, the vector (a1 . . . aq ), with a uniform distribution in Fqp . We are interested in the random
+variable X(w) equal to the number of nonzero codevectors of Crand of norm not more than
+w. In other words we define
+X
+X(w) =
+Xx
+x∈Bn,p (w)\{0}
+
+where Xx is the Bernoulli random variable equal to 1 if x ∈ Crand and equal to zero otherwise.
+Our strategy is to study the maximum value of w for which we can claim P(X(w) > 0) < 1,
+this will prove the existence of codes of parameters [n, n/2, d > w, p].
+The core remark is now that, if y = g · x, then
+Xy = Xx .
+4
+
+′ (w) be a set of representatives of the orbits of the elements of B
+Let now Bn,p
+n,p (w), i.e. for
+′
+any x ∈ Bn,p (w), |{g · x, g ∈ G} ∩ Bn,p (w)| = 1. We clearly have X(w) > 0 if and only if
+X ′ (w) > 0 where
+X
+X ′ (w) =
+Xx .
+′ (w)\{0}
+x∈Bn,p
+
+Denote by ℓ(x) the length (size) of the orbit of x, i.e. ℓ(x) = #{g · x, g ∈ G}. We have
+X ′ (w) =
+
+X
+
+x∈Bn,p (w)\{0}
+
+Xx
+ℓ(x)
+
+(8)
+
+By writing P(X(w) > 0) = P(X ′ (w) > 0) ≤ E [X ′ (w)], together with (8) we obtain
+P(X(w) > 0) ≤
+
+X X E [Xx ]
+.
+λ
+
+(9)
+
+λ|n kxk2 ≤w
+ℓ(x)=λ
+
+Since n = 2q = |G| and q is a prime, possible values of λ in (9) are 1, 2, q, n. Note that
+ℓ(0) = 1, ℓ(x) = 2 for x of the form x = (α(1, 1, . . . 1), β(1, 1, . . . 1)) and ℓ(x) ≥ q for all other
+vectors. In fact a closer look shows that ℓ(x) = q is not possible. For this to happen, one of
+the two halves of x, call it y, would have all its q cyclic shifts distinct, and the property that
+−y equals some cyclic shift of y. But then it would be possible to partition the set of cyclic
+shifts of y into pairs of opposite vectors, but q is odd, a contradiction. Therefore Inequality
+(9) gets rewritten as
+P(X(w) > 0) ≤
+
+X
+
+x=(α(1,1,...1),β(1,1,...1))
+0<kxk2 ≤w
+
+E [Xx ]
++
+2
+
+X
+
+ℓ(x)=n
+0<kxk2 ≤w
+
+E [Xx ]
+.
+n
+
+(10)
+
+We now switch to evaluating the right hand side of (10).
+
+3.1
+
+Syndrome distribution
+
+We need to study carefully the quantities E [Xx ] = P(x ∈ Crand ), for x ∈ Bn,p (w). For x ∈ Fnp ,
+let us write x = (xL , xR ) with xL , xR ∈ Fqp . Consider the syndrome function σ
+σ : Fnp → Fqp
+
+x 7→ σ(x) = x tH = σL (x) + σR (x)
+
+where σL (x) = xL and σR (x) = xR tA.
+For any vector u = (u0 , . . . , uq−1 ) of Fqp , denote by u(Z) = u0 + u1 Z + · · · + uq−1 Z q−1 its
+polynomial representation in the ring R = Fp [Z]/(Z q − 1). For any u ∈ Fqp , let C(u) denote
+the cyclic code of length q generated by the polynomial representation of u (i.e. C(u) is the
+ideal generated by u(Z) in the ring R). We have:
+Lemma 3 The right syndrome σR (x) of any given x ∈ Fnp is uniformly distributed in the
+cyclic code C(xR ). Therefore, the probability P(x ∈ Crand ) that x is a codevector of the random
+code Crand is
+• P(x ∈ Crand ) = 1/|C(xR )| if xL ∈ C(xR ),
+• P(x ∈ Crand ) = 0
+if xL 6∈ C(xR ).
+5
+
+Proof: A little thought shows that σR (x) has polynomial representation equal to xR (Z)a(Z),
+where a = (a1 , aq , aq−1 , . . . , a2 ) is the transpose of the first column of A. Therefore, the image
+of the mapping
+ψ : Fqp → Fqp
+
+a 7→ σR (x)
+
+for fixed x, is the cyclic code C(xR ). Since this mapping is linear, every element of C(xR )
+has the same number of preimages (namely Kerψ), therefore when the distribution of a is
+uniform in Fqp , the distribution of σR (x) is uniform in the code C(xR ).
+
+3.2
+
+The choice of p and the cyclic codes C(xR )
+
+The right hand side of (10) will be easiest to study if there are as few as possible cyclic codes
+in Fqp , i.e. if the ring R has as few as possible invertible elements, equivalently if Z q − 1
+has as few as possible divisors in Fp [Z]. The next lemma tells us how to ensure this, while
+simultaneously bounding from above the size of p, so as to retain some control over the overall
+contruction complexity.
+Lemma 4 For any n = 2q large enough, there exists a prime p in the range n2 log n ≤ p ≤
+(n2 log2 n)5.5 for which the the factorization of Z q − 1 into irreducible polynomials of Fp [Z] is
+Z q − 1 = (Z − 1)(1 + Z + Z 2 + · · · + Z q−1 ).
+Proof:
+We just need to find p in the required range such that (p mod q) is a primitive
+element in Z/qZ.
+Let Q = q 2 p where p is a prime such that 4 log n ≤ p ≤ 4 log2 n: p exists for q large
+enough, and we have n2 log n ≤ Q ≤ n2 log2 n.
+Let α < q be a positive integer that is a primitive element in Z/qZ. Since q is prime we have
+q 6= 0 mod p so that we may choose ε1 ∈ {1, 2} and ε2 ∈ {0, 1} such that r = (1+ε1 q)(α+ε2 q)
+is coprime to p and therefore to Q. Note also that r is smaller than Q for q large enough, not
+prime, and equal to α mod q. By Linnik’s Theorem on least primes in arithmetic progressions,
+there exists a prime p such that p = r mod Q and p ≤ QL for a constant L. We have
+p = r = α mod q. Note that since r is not prime we have Q < p in addition to p ≤ QL . By
+a result of Heath-Brown [5] we have L ≤ 5.5.
+For p as in Lemma 4 we therefore have exactly two non-trivial cyclic codes over Fp of
+length q, namely C1 , the subspace generated by the all-one vector (or the generator polynomial
+1 + Z + · · · + Z q−1 ) and its dual, C1⊥ , with generator polynomial Z − 1.
+Now Lemma 3 implies that there are exactly two types of non-zero vectors of Fnp such that
+P(x ∈ Crand ) is different from zero and from 1/pq , namely:
+• vectors x such that xL ∈ C1 and xR ∈ C1 , we call them vectors of type 1. For these
+vectors we have P(x ∈ Crand ) = 1/p.
+• vectors x such that xL ∈ C1⊥ and xR ∈ C1⊥ , we call them vectors of type 2. For these
+vectors we have P(x ∈ Crand ) = 1/pq−1 .
+Next, we study the number of these exceptional vectors to evaluate their contribution to the
+upper bound (10).
+6
+
+3.3
+
+Number of vectors of type 1 and type 2 in Bn,p (ρ)
+
+Suppose w = ρ(1 + o(1)) where ρ is defined by Sn (ρ) = pq (see (2)). Note that in Lemma 4
+√
+we have chosen p such that (2) implies n/ρ = o(1/n). Therefore, (5) implies in turn that
+|Bn,p (w)| = Vol (Sn (w)) (1 + o(1)).
+
+(11)
+
+A vector of type 1 in Bn,p (w) is a vector x such that
+xL = α(1, 1, . . . , 1)
+
+and
+
+xR = β(1, 1, . . . , 1).
+
+The number N1 (w) of possible values of (α, β) such that kxk2 ≤ w is,
+N1 (w) = #{(α, β) ∈ F2p | α2
+
+n
+n
++ β 2 ≤ w2 }.
+2
+2
+
+Therefore, for w < (p − 1)/2 (which is always going to be satisfied for n large enough and p
+chosen as in Lemma 4),
+N1 (w) = #{(α, β) ∈ Z2 | α2 + β 2 ≤
+
+2w2
+}
+n
+
+and, bounding from above by the area of a 2-dimensional disc,
+N1 (w) ≤ π w
+
+r
+
+!2
+2 √
++ 2 .
+n
+
+Therefore (2) gives
+
+p
+(1 + o(1)).
+(12)
+e
+We now switch to evaluating the cardinality N2 (w) of the set A of vectors of type 2 in
+Bn,p (w). Now let B be the set of vectors y of Fnp obtained by the following procedure:
+N1 (w) ≤
+
+1. choose x = (x1 . . . xn ) ∈ A
+2. choose i, j with 1 ≤ i ≤ q, q + 1 ≤ j ≤ 2q
+√
+√
+3. choose two integers l, r such that |l| ≤ ⌈ tp⌉ and |r| ≤ ⌈ tp⌉, where t is a constant to
+be determined later
+4. define y = (y1 . . . yn ) by yi = l, yj = r and yh = xh for h 6= i, j.
+We now define the bipartite graph with vertex set A ∪ B by putting an edge between x ∈ A
+and y ∈ B if y is obtained from B by the above procedure. Let E be the set of edges of
+√
+this graph. The degree of a vertex x ∈ A is clearly q 2 (2⌈ tp⌉ + 1)2 ≥ 4tpq 2 so that we have
+|E| ≥ |A|4tpq 2 . Recall that x is of type 2 means that x1 +· · ·+xq = 0 and xq+1 +· · ·+x2q = 0.
+Now let y ∈ B. There is at most one way of modifying two given coordinates i, j, 1 ≤ i ≤ q,
+q + 1 ≤ j ≤ 2q, so as to obtain a vector x ∈ A. In other words the degree of a vertex y ∈ B
+is at most q 2 and |E| ≤ |B|q 2 . We have therefore
+|A| ≤
+
+1
+|B|.
+4tp
+7
+
+(13)
+
+Now notice that if x ∈ A and y ∈ B are adjacent in the bipartite graph we have
+√
+kyk22 ≤ kxk22 + 2⌈ tp⌉2
+p
+√
+so that B ⊂ Bn,p (w′ ) with w′ = w2 + 2⌈ tp⌉2 . Since w = ρ(1 + o(1)), this gives
+p
+w′ = w 1 + 2tpρ−2 (1 + o(1)).
+
+(14)
+
+In particular we have w′ = ρ(1 + o(1)) so that, applying (11), we get
+
+|B| ≤ |Bn,p (w′ )| = Vol Sn (w′ ) (1 + o(1)) = Vol (Sn ) w′n (1 + o(1))
+= Vol (Sn (w))
+
+w′n
+w′n
+(1
++
+o(1))
+=
+|B
+(w)|
+(1 + o(1)).
+n,p
+wn
+wn
+
+Now (14) and (2) give:
+
+
+4teπ
+|B| ≤ |Bn,p (w)| 1 +
+n
+
+n/2
+
+(1 + o(1)).
+
+Together with (13) we obtain the following bound on N2 (w) = |A|:
+N2 (w) ≤
+
+e2teπ
+|Bn,p (w)|(1 + o(1)).
+4tp
+
+Now choose t = (2eπ)−1 so as to minimize e2teπ /4tp and we get:
+N2 (w) ≤
+
+3.4
+
+e2 π
+|Bn,p (w)|(1 + o(1)).
+2p
+
+(15)
+
+Proof of Theorem 1 and Corollary 2
+
+We are now ready to prove the main result.
+Proof of Theorem 1: Choose p as in Lemma 4 and choose w such that Vol (Sn (w)) = cnpn/2 ,
+c a constant to be determined later. This clearly implies w = ρ(1 + o(1)) so that, by (11), we
+have |Bn,p (w)| = cnpn/2 (1 + o(1)). The upper bounds (12) and (15) apply and (10) yields:
+p−1
+p1−n/2
+p−n/2
++ N2 (w)
++ |Bn,p (w)|
+2
+n
+n
+e2 π
+1
++
+c + c + o(1).
+≤
+2e
+2
+
+P(X(w) > 0) ≤ N1 (w)
+
+We obtain therefore P(X(w) > 0) < 1 for n large enough and
+c<
+
+2 − 1e
+≈ 0.064.
+2 + e2 π
+
+We have proved that for such a value of c, some double circulant codes with minimum norm
+d ≥ w must exist.
+Proof of Corollary 2: Let C be the code in Theorem 1. By inequality (5), since cnpn/2 ≤
+√
+|Bn,p (d)|, the quantity d+ n/2 must be greater than the radius of a Euclidean ball of volume
+8
+
+√
+cnpn/2 . As before, by equality (2), the code’s minimum norm d must be greater than pn
+√
+−n
+multiplied by a constant, so that the term (1 + n/2d) in (7) converges to 1 when n → ∞,
+√
+since p/n → ∞. Therefore (7) yields the announced density for the lattice deduced from
+the code C by construction A.
+Construction A preserves the automorphism group of the code in the lattice. The construction complexity is simply that of going over all double circulant codes of length n over Fp
+n
+n
+(there are p 2 of them), and checking, by exhaustive search over the p 2 codevectors, whether
+they contain a vector of norm less than the required bound. The resulting complexity equals
+therefore pn times quantities of a lesser order of magnitude, i.e. pn(1+o(1)) which is not more,
+by Lemma 4, than 22L(1+o(1))n log2 (n) .
+
+4
+
+Concluding comments
+• The proof of Theorem 1 shows that, by lowering the value of c, we can make all the
+contributions to the probability of the existence of a codevector of weight ≤ w vanish,
+except for the codevectors of type 1. In other words, for small values of the constant c,
+the asymptotic probability that the double circulant code-random lattice yields a packing of density less than cn2−n equals the non-vanishing probability (not more than
+1
+1 − 2e
+) that codevectors of type 1 exist. When this happens, not only does the packing
+density drop below cn2−n , but it drops below the Minkowski density altogether. In
+contrast, typical random lattice packings have a density of order 1/2n [11].
+• The action of the automorphism group of the lattices presented here is not transitive
+on the set of coordinates, it has two orbits. Can one construct dense lattices with a
+transitive automorphism group ?
+• The automorphism group here has size (at least) n. Could alternative constructions
+yield an automorphism group of guaranteed larger size (potentially resulting in increased
+packing densities) ?
+
+References
+[1] K. Ball, A lower bound for the optimal density of lattice packings in Inter. Math. Resear.
+Notices, Vol 10 (1992), 217-221.
+[2] J. Conway and N.J.A. Sloane, Sphere packings, lattices and groups, (Third Edition)
+Springer-Verlag, New-York, (1988).
+[3] H. Davenport and C. A. Rogers, Hlawka’s theorem in the geometry of numbers in Duke
+Math. J., 14 (1947), 367-375.
+[4] P. Gaborit and G. Zémor, Asymptotic improvement of the Gilbert-Varshamov bound for
+linear codes, submitted (2006).
+[5] D.R. Heath-Brown, Zero-free regions for Dirichlet L-functions and the least prime in an
+arithmetic progression in Proc. London Math. Soc. (3) 64 (1992), 265–338.
+
+9
+
+[6] G. Kabatianskiy and V. Levenstein, Bounds for packings on a sphere and in space in
+Problemy Peredachi Informatsii, Vol. 14 (1978), 3-25, translated in Problems of information transmission 14 (1978),1-17.
+[7] M. Krivelevich, S. Litsyn and A. Vardy, A Lower Bound on the Density of Sphere
+Packings via Graph Theory in Inter. Math. Resear. Notices, no. 43 (2004), 2271–2279.
+[8] C. A. Rogers, Existence theorems in the geometry of numbers in Annals Math. 48 (1947),
+994-1002.
+[9] J. A. Rush, A lower bound on packing density in Inven. Math. 98 (1989), 499-509.
+[10] J. A. Rush and N. J. A. Sloane, An improvement to the Minkowski-Hlawka bound for
+packing superballs in Mathematika, 34 (1987), 8-18.
+[11] S. Shlosman and M. Tsfasman, Random lattices and random sphere packings: typical
+properties in Mosc. Math. J. 1, no. 1 (2001), 73–89.
+
+10
+
+

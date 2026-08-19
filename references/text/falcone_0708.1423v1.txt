@@ -1,0 +1,190 @@
+                                          A property of cyclotomic polynomials 1
+                                          Giovanni Falcone2
+                                          Dipartimento di Metodi e Modelli Matematici
+arXiv:0708.1423v1 [math.NT] 10 Aug 2007
+
+
+
+
+                                          Viale delle Scienze Ed. 8, I-90128 Palermo (Italy)
+                                          gfalcone@unipa.it
+
+
+
+                                                                                      Abstract
+                                                Given two cyclotomic polynomials Φn (x) and Φm (x), n 6= m, we determine the
+                                                minimal natural number k such that we can write
+                                                                            k = a(x)Φn (x) + b(x)Φm (x),
+
+                                                with a(x) and b(x) integer polynomials.
+
+
+
+
+                                          In June 2000 the author of this note gave a talk at the conference ”Combi-
+                                          natorics 2000” in Gaeta (Italy), titled Dividing Cyclotomic Polynomials.
+                                          The content of that talk was proposed to the American Mathematical
+                                          Monthly as Problem 10914 in Volume 109, January 2002, and a compos-
+                                          ite solution by R. Stong and N. Komanda was published on Volume 110,
+                                          October 2003. The problem was also solved by R. Chapman, C. P. Ru-
+                                          pert, the GCHQ Problem Solving Group and the proposer, whose original
+                                          solution is given in this note.
+
+
+                                          A property of cyclotomic polynomials. We denote, as usual, with
+
+                                          Φk (x) the cyclotomic polynomial (with integer coefficients) of index k,
+                                          defined inductively through the identity
+                                                                              Y
+                                                                    xm − 1 =      Φk (x),
+
+                                          where k runs among the divisors of m.
+                                             The basic properties of cyclotomic polynomials are well known, as well
+                                          as the role they play in several branches of Mathematics. Here we just
+                                          recall that Φm (1) = p, if m is a p-power (p prime), Φm (1) = 1 otherwise.
+                                             Given two different cyclotomic polynomials Φm (x), Φn (x), we can find
+                                          two polynomials s(x), t(x) ∈ Q[x] such that
+                                                                        1 = s(x)Φm (x) + t(x)Φn (x),
+                                          Φm (x) and Φn (x) being irreducible as element of the euclidean ring Q[x].
+                                          Since the ring Z[x] is a unique factorization domain, but not a euclidean
+                                            1 AMS MCS 11C08.
+                                            2 Supported by M.I.U.R., Università di Palermo.
+
+
+
+
+                                                                                           1
+ring, here this property fails. But the existence of an integer k and of
+two integer polynomials a(x), b(x) ∈ Z[x], such that
+                       k = a(x)Φm (x) + b(x)Φn (x),
+is manifestly guaranteed.
+
+    This note is essentially an integration of [1], where we used cyclotomic
+polynomials to define minimal polynomials of finite automorphisms of
+groups. The knowledge of the integer k is useful in order to give a unique
+definition of the minimal polynomial for elements of finite order in a ring,
+as well as a decomposition of a group, on which a finite automorphism
+is acting, into the direct sum of invariant subgroups. We refer to [1] for
+more details.
+    According to [1], the following proposition holds good:
+
+Proposition. Let m > n be two integers. If n does not divide m then
+two polynomial a(x), b(x) ∈ Z[x] exist, such that
+                       1 = a(x)Φm (x) + b(x)Φn (x).
+
+
+   In order to evaluate k we can confine ourself then to the case in which
+n is a divisor of m:
+
+Proposition. Let Φm (x), Φn (x) be two cyclotomic polynomials, and let
+n be a divisor of m. Then two polynomials a(x), b(x) ∈ Z[x] exist, such
+that
+                     k = a(x)Φm (x) + b(x)Φn (x),
+where k = 1, if mn
+                    is not a prime-power, or k = p, if mn
+                                                          = pt (p a prime).
+In the latter case, p is the smallest positive integer with that property.
+
+Proof. Note that, since n divides m, then Φm (x) is a divisor of the
+polynomial Φ mn (xn ). In fact, if ω ∈ C is a primitive m-th root of unity,
+then ω generates a cyclic group of order m and ω n generates a cyclic
+group of order mn
+                  , that is ω n is a primitive m
+                                               n
+                                                 -th root of unity, hence
+                                Φ mn (ω n ) = 0.
+Each root of Φm (x) is then a root of Φ mn (xn ). Since Φm (x) is irreducible,
+this means that Φm (x) is a divisor of Φ mn (xn ), even over Z[x] by Gauß’
+Lemma.
+   Write Φ mn (xn ) = a(x)Φm (x) and let σ ∈ C be a primitive n-th root of
+unity, so we have
+                   a(σ)Φm (σ) = Φ mn (σ n ) = Φ mn (1) = k,
+
+                                       2
+where k = 1, if m
+                n
+                  is not a prime-power, or k = p, if m
+                                                     n
+                                                       = pt (p prime).
+  Divide a(x)Φm (x) by Φn (x) and write
+                       a(x)Φm (x) = b(x)Φn (x) + r(x),
+where r(x) is an integer polynomial of lower degree than the one of Φn (x).
+We get
+                                k = r(σ),
+but this is possible only if r(x) is a constant (equal to k), since the degree
+of r(x) − k is lower than the one of the irreducible polynomial Φn (x).
+   In order to prove that, if m n
+                                   = pt (p prime), no other natural number
+0 < k < p is such that
+
+                         k = a(x)Φm (x) + b(x)Φn (x),
+we note that Φm (x) and Φn (x) have, in this case, the same roots on a
+field K of characteristic p (see the following Note), and for such a root
+α ∈ K we would have
+
+                      k = a(α)Φm (α) + b(α)Φn (α) = 0,
+a contradiction.                                                                                   ✷
+
+Note. Let K be a field of characteristic p, α ∈ K and h = kpr , p not
+dividing k. Then
+                    Φh (α) = 0 ⇐⇒ Φk (α) = 0.
+In fact, one can immediatily see that on Z[x] the following two properties
+of cyclotomic polynomials hold good:
+i) if p is a prime, not dividing n, then Φn (x)Φpn (x) and Φn (xp ) have
+precisely the same roots, hence
+                                             Φn (xp )
+                               Φpn (x) =              ;
+                                             Φn (x)
+ii) if n = pr11 · · · prss is the prime factorization of n, then
+                                                (r1 −1)      (r −1)
+                      Φn (x) = Φp1 ···ps (x(p1            ···ps s     )
+                                                                          ).
+                                                                                    (r1 −1)   (rs −1)
+In fact ω is a primitive n-th root of unity if and only if ω (p1         ···ps  )
+
+is a primitive (p1 · · · ps )-th root of unity.
+     Now let k = pr11 · · · prss be the prime factorization of k, then h = kpr =
+pr11 · · · prss pr is the prime factorization of h and we have
+                                             (r1 −1)      (r −1) (r−1)
+                                                       ···ps s
+                   Φh (x) = Φp1 ···psp (x(p1                    p      )
+                                                                               ).
+
+                                         3
+                       (r1 −1)      (r −1)
+                                 ···ps s
+Put for short y = x(p1                       )
+                                                 , and rewrite
+                                                               Φp1 ···ps (y p )
+                                                                                    r
+                                                 p(r−1)
+               Φh (x) = Φp1 ···ps p (y                     )=                       .
+                                                              Φp1 ···ps (y p(r−1) )
+Since we are evaluating on a field of characteristic p, we have now
+                       Φp1 ···ps (y)p
+                                                  r
+                                                             p(r−1) (p−1)
+             Φh (x) =                (r−1)
+                                           = Φp 1 ···p   (y)              .
+                      Φp1 ···ps (y)p
+                                                       s
+
+
+
+But we have, as well
+                                             (r1 −1)         (r −1)
+             Φk (x) = Φp1 ···ps (x(p1                     ···ps s     )
+                                                                          ) = Φp1 ···ps (y),
+
+so we are done.
+
+
+References
+  [1] G. Falcone ”Cyclotomic polynomials and finite automorphisms of
+      groups”, Geom. Dedicata 84 (2001), Nos. 1-3, 235-244
+
+
+
+
+                                                      4
+

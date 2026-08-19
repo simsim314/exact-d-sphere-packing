@@ -1,0 +1,617 @@
+     A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION
+
+
+                                  AKSHAY VENKATESH
+
+
+        Abstract. We improve on the lower bounds for the optimal density of sphere
+        packings. In all sufficiently large dimensions the improvement is by a factor
+        of at least 10, 000; along a sparse sequence of dimensions ni we improve the
+        density by roughly log log ni .
+
+
+
+
+                                   1. Introduction
+    Minkowski proved (cf. [6]) that there is an origin-centered ellipsoid E ⊂ Rn
+of volume 1, containing no nonzero integer vector (that is to say: E ∩ Zn = {0}).
+Here, by origin-centered ellipsoid, we mean the image under a linear transformation
+of the standard unit ball. Write cn for the largest volume of such an ellipsoid, that
+is to say:
+   cn = sup{volume(E) : E is an origin-centered ellipsoid and E ∩ Zn = {0}}.
+The first substantial improvement on Minkowski’s work was given by Rogers in
+1947 (see [11]): he showed that cn > 0.73n for large enough n. Subsequent work –
+for example [4, 1, 17]; see also [5, 9] – have improved the constant modestly: it is
+known by work of K. Ball [1] that always
+                                      cn ≥ 2(n − 1)
+and cn > 2.2n when n is divisible by 4 (Vance [17]). It is striking that the quoted
+papers use quite different methods and yet all arrive at the same linear improvement
+on Minkowski’s bound.
+   These results yield the best known lower bounds on the sphere packing problem.
+Namely, let S be the ball of volume 1 centered at the origin. We may reformulate
+Minkowski’s result as claiming the existence of a lattice Λ ⊂ Rn of covolume 1 so
+that Λ ∩ S = {0}. The translates λ + S2 : λ ∈ Λ are then disjoint, so Minkowski’s
+result furnishes a periodic sphere packing of density 2−n . Similarly, Ball’s result
+yields a sphere packing of density at least 2(n − 1)2−n in every dimension. This far
+surpasses the density of any “explicitly known” sphere packing.
+   Our goal here is to improve the linear bound by a large constant, and also to
+show that in many dimensions the asymptotic growth can be improved:
+Theorem 1. There exist infinitely many dimensions n for which cn > 12 n·log log n.
+Also, in every sufficiently large dimension, cn > 65963n.
+                                                                                        2
+   The constant 65963 here could be replaced by any number less than 2 sinh       (πe)
+                                                                              π 2 e3 .
+   The two statements of the theorem are proved in different ways but with the same
+(naive) idea: One considers random lattices but constrained in some algebraic way.
+In the first case, one considers random lattices with automorphism group containing
+Z/kZ. The improvement comes from the fact that the degree of the field extension
+                                      k
+[Q(µk ) : Q] can be as small as log log k ; here Q(µk ) denotes the field obtained by
+                                             1
+2                                AKSHAY VENKATESH
+
+
+adjoining all kth roots of unity to Q. In the second case, one considers “random
+orthogonal lattices”: roughly speaking, a random lattice with fixed discriminant but
+subject to the constraint that all lengths are integers. The improvement comes from
+the fact that integrality sometimes forces vectors to be longer than they otherwise
+would be; we refer to §3.1 for further discussion of this effect. One needs to tweak
+the free parameter (the discriminant) to get the most out of it.
+   One can ask the more general question of packing translates of a general convex
+body. The theorem uses two special properties of the sphere: it is preserved by a
+large subgroup of linear automorphisms and its boundary is defined by a polynomial
+equation.
+   Our improvement is very modest, in particular if one takes into account that
+the best known upper bounds are exponentially greater [7]. However, it seems to
+me quite likely that, in the context of lattice packings, Minkowski’s bound differs
+from the truth only by a polynomial in n. Thus even modest improvements are
+hopefully not without interest.
+   I found this result while trying to understand the geometry of the space of lattices
+in Rn in the limit when n → ∞. This problem, and its relationship to the sphere-
+packing question, seems very interesting, and I hope to return to it elsewhere.
+   Acknowledgements. I am most grateful to Abhinav Kumar for helpful remarks
+and catching errors. I am also very grateful to the referee for a very careful reading
+and many helpful suggestions and corrections.
+
+          2. Random lattices with an action of a cyclic group
+    We give the proof of the first assertion of the theorem.
+    Let K be the cyclotomic field Q(µn ), let o be the ring of integers in K, and let
+V = K 2 , considered as a 2-dimensional vector space over K. We put VR := V ⊗Q R;
+it is a vector space over R of dimension 2ϕ(n), where ϕ(n) is the number of integers
+1 ≤ i ≤ n that are relatively prime to n.
+    Let Λ0 = o2 ⊂ VR ; it is a lattice in VR . Then the group µn of nth roots of
+unity in K acts on VR and this action preserves the lattice Λ0 . Let q0 be a positive
+definite quadratic form on VR stable by µn ⊂ K × . It exists by “averaging.”
+    Let G = SL2 (K ⊗ R). It acts naturally on VR . Let Γ = SL2 (o) ⊂ G. Endow
+G/Γ with the G-invariant probability measure, which we denote by µ; endow VR
+with the Lebesgue measure for which Λ0 has covolume 1.
+    For f ∈ Cc (VR ) and Λ ⊂ VR any lattice, we put
+                                            X
+                                Ef (Λ) =          f (v).
+                                          v∈Λ−{0}
+
+Lemma 1. With these notations, we have
+                   Z                        Z
+                           Ef (gΛ0 )dµ(g) =              f (x)dx.
+                         g∈G/Γ                      VR
+
+   Such results are well-known; we give a proof for completeness Rbelow. In outline,
+one sees by “unfolding” that the left-hand side is proportional to f : the key point
+here is that for every v ∈ Λ0 − {0}, the orbit G.v is all of VR , up to a set of measure
+0. We compute the constant of proportionality by taking f to be (a continuous
+approximation to) the characteristic function of a large ball of radius R and taking
+R to ∞.
+                  A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION                               3
+
+
+   Thus, if the ellipsoid E = {x ∈ VR : q0 (x) ≤ T } has volume less than n, it
+follows from (*) that there exists a lattice Λ = gΛ0 so that the size of Λ ∩ E − {0} is
+less than n; since E is µn invariant and µn acts without fixed points, Λ ∩ E = {0}.
+   Thus we have proved that there is a lattice Λ of covolume 1 in dimension 2ϕ(n)
+and an ellipsoid of volume n − ε so that Λ ∩ E = {0}. This means, in the notation
+of the introduction, that c2ϕ(n) ≥ n.
+   If we take n = p<X p to be the product of all primes less than X, then log   n
+                   Q
+                                                                               X →1
+as X → ∞ (for short we write log n ∼ X) and also ϕ(n) = n · p<X (1 − p−1 ) ∼
+                                                                   Q
+
+e−γ log log
+        n
+            n . Here γ = 0.577 . . . is Euler’s constant, and we have used Merten’s
+theorem [10]. This proves the first assertion of the theorem.
+
+Proof. (of Lemma 1) As we have mentioned, such results are “well-known”; we
+make no claim to originality, and this proof is essentially the same as that of Siegel
+[12] for the analogous question with SLn (Z) (see especially final remarks of that
+paper).
+   Take R a real number with R ≥ 1. Let fR be the characteristic function of a
+ball q0 ≤ R2 and let ER = EfR and ER = REfRR . We will in a moment show that
+                                   Z
+(1)                                     ER < ∞
+                                        G/Γ
+
+and indeed, we shall show that ER is dominated, uniformly in R, by an integrable
+function on G/Γ. In particular, Ef is integrable for any f ∈ Cc (VR ).
+   Let v1 , . . . , vk , . . . be a complete set of representatives (possibly infinite) for Γ-
+orbits on o2 ; for each i, let Γi be the stabilizer of vi in Γ. Then
+    Z                               Z            X                 XZ
+           Ef (gΛ0 )dµ(g) =             dµ(g)          f (gγvi ) =          dµ(g)f (gvi ),
+      G/Γ                      G/Γ         i,γ∈Γ/Γi              i   G/Γi
+
+where the measure on G/Γi is that induced by µ.
+   Now, the map G/Γi → VR is easily seen to be proper; it pushes forward the
+measure
+R          on G to someR positive multiple of the measure on VR : that is to say,
+  G/Γi
+       f (gvi )dµ(g) = ci VR f (x)dx for some ci > 0. Indeed, the left-hand side –
+restricted to continuous functions of compact support on the orbit Gvi of vi in VR
+– defines a G-invariant measure on this orbit; up to scaling, Lebesgue measure is
+the only possibility.
+R Now, for an arbitrary P nonzero f ∈ Cc (R)Pwith f ≥ 0, it follows from (1) that
+      E < ∞, so also
+  G/Γ f
+                          ci < ∞. Write c = ci , so that
+                           Z                    Z
+(2)                           Ef (gΛ0 )dµ(g) = c f (x)dx.
+
+A
+R simple approximation argument shows that (2) continues to hold for f = fR . So
+  ER = c for any R; since ER → 1 pointwise, we take limits in (2) to conclude that
+c = 1. This limiting process is justified by the remark after (1).
+   It remains to show (1), as well as the subsequent statement concerning ER . Write
+d = ϕ(n), so that K ⊗ R is isomorphic to C⊕d/2 . Fix a compact subset Ω ⊂ K ⊗ R
+and let U be a maximal compact subgroup of SL2 (K ⊗ R).
+   For t ∈ (K ⊗ R)× and x ∈ K ⊗ R we define elements of SL2 (K ⊗ R) via
+                                                         
+                                t     0                 1 0
+                     a(t) =                 , n(x) =           .
+                                0 t−1                   x 1
+4                                AKSHAY VENKATESH
+
+                                      x7→1⊗x
+   There is a natural inclusion R ,→ K ⊗ R and also a “norm” map Norm :
+K ⊗ R → R i.e., the product of squared absolute values in each coordinate. Let
+(K ⊗ R)(1) be the kernel of this norm map.
+   According to reduction theory (see [2, §12, §13] for a general formulation, which
+covers the present context) there is a finite subset F ⊂ SL2 (K), some positive real
+T > 0 and compact sets Ω ⊂ K ⊗ R, Ω0 ⊂ (K ⊗ R)(1) such that the “Siegel set”
+             ST := U · {a(tt0 ) : t ∈ (T, ∞), t0 ∈ Ω0 } · {n(x) : x ∈ Ω} · F
+surjects onto G/Γ.
+   Take κ ∈ U, t ∈ (T, ∞), t0 ∈ Ω0 , ω ∈ Ω, f ∈ F . Then the lattice
+                                Λ := κa(tt0 )n(ω)f · o2
+– considered as a lattice in VR – has the property that
+                                R d
+(3)          |ER (Λ)| d (1 +     ) (1 + Rt)d and |ER (Λ)| d (1 + t)d .
+                                t
+   In fact, we may find an integer M so that f · o2 ⊂ M −1 o2 for every f ∈ F . Our
+claim (3) will follow from the following fact: κa(tt0 )n(ω)·o2 – again, considered as a
+lattice in VR – has a reduced basis consisting of d vectors of length  t and d vectors
+of length  t−1 . Indeed, κa(tt0 )n(ω) = κa(t0 )n(t−2 ω)a(t) and κa(t0 )n(t−2 ω) lies
+in a compact subset of G depending only on T, ω. Our assertion is reduced to the
+corresponding assertion about the successive minima for the lattice a(t).o2 ⊂ VR ,
+where it is easy to check.
+   The restriction of Haar measure to the set S is of the form
+                                du · d× t0 · t−2d d× t · dx,
+where du, d× t0 , d× t, dx are respectively Haar measures on U, (K ⊗ R)(1) , R× , and
+the additive group of KR ⊗ R. Now (1), and the statement on ER after (1), follow
+at once from (3), since t>1 (1 + t)d t−2d d× t < ∞.                                 
+
+                        3. Random orthogonal lattices
+    We now give the proof of the second assertion of the main theorem. It is signif-
+icantly more involved and accordingly we give in §3.1 a fairly complete discussion
+of the main ideas.
+    We work with quadratic forms in n variables, or lattices in Rn . It is convenient
+to set k = n/2 ∈ 12 Z. We write simply k! for Γ(k + 1), even if k is not integral. We
+write A ∼ B when the ratio A/B approaches 1 as the dimension approaches ∞.
+The symbol ≈ is occasionally used but without a mathematically precise meaning:
+it should be understood simply as the colloquial “is approximately equal to.”
+    In high dimension n = 2k, the volume of a sphere of radius 1 is π k /k!, which
+is very small. We willpbe more interested of spheres of volume around 1, which
+happens at radius ≈ k/(πe). All the “action” will occur on spheres of radius
+                                                              k
+very close to this, indeed, when the square of the radius is πe + O(log k).
+
+3.1. Notation and discussion. Recall that the jth successive minima γj of a
+quadratic form q on
+                  pa free abelian group Λ is, by definition, the smallest number
+for which {x ∈ Λ : q(x) ≤ γj } spans a real subspace of dimension ≥ j.
+                   A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION                                   5
+
+
+   If Λ is a lattice equipped with a quadratic form q on Λ ⊗ R, with successive
+                                                                         0
+minima γ1 ≤ · · · ≤ γn , then Minkowski proved 1 that there is a lattice
+                                                                   p Λ ⊂ Λ ⊗ R,
+of the same covolume as Λ, with no nonzero vectors in the sphere q(x) < Γ. Here
+Γ := (γ1 . . . γn )1/n is the geometric mean of the γi .
+   It’s convenient to define the jth volume-minima Vj to be the volume of the set
+√
+  q ≤ γj , and to think about the volume-minima instead of the γj . One reason is
+that the volume-minima are invariant under the rescaling q ← Aq, for any positive
+real A; so thinking about volume-minima helps us compare more easily quadratic
+forms of different discriminant. Phrased in terms of volume-minima, Minkowski’s
+result says:
+         There is a lattice Λ0 of the same covolume
+                                                 √  as Λ, such that Λ0 − {0}
+                                                 n
+         is disjoint from an ellipsoid of volume V1 . . . Vn .
+   What do the volume-minima behave like for a “random” lattice of covolume
+1? The answer is independent of the quadratic form q and is given by a paper of
+Södergren [15, §6] : in large dimensions, the first few volume-minima of a random
+lattice behaves like a Poisson point process on the line with mean 1/2. In particular,
+the expected value of the first, second, third ... volume-minima is 2, 4, 6, . . . . Thus
+one might expect – applying Minkowski’s result, and assuming that the validity of
+Södergren’s result extends to all minima – one would obtain a lattice of covolume
+1 disjoint from an ellipsoid of volume
+                            p
+                            n
+                              2 · 4 · 6 · 8 · . . . (2n) ≈ (2n)/e.
+This is precisely what Rogers proved [11]. A direct way of proving it would be
+to push through the above analysis to show that the jth volume-minima typically
+does not differ too far from 2j.
+   A very similar phenomenon happens if, instead of choosing a random lattice
+with respect to the SLn (R)-invariant probability measure, we take Zn and a ran-
+dom integral quadratic form Q of a fixed discriminant D. (To make this precise,
+one samples the quadratic form Q from a genus Q of quadratic forms to be defined
+shortly.) For random Q one has a pretty good idea of the size of the successive
+minima of Q. The main difference with the prior discussion is that the require-
+ment γj2 ∈ 2Z puts restrictions on the volume-minima; roughly speaking, some get
+rounded up and some get rounded down. In order to make this work, we need to
+choose D so that the effect of forcing integrality is to “round up” most of the γj2
+rather than “round down.”
+   We now implement this; although the analysis looks ugly, all the phenomena are
+already captured in the discussion above.
+   Remark. Here is a plausible strategy for doing better. It is overwhelmingly
+likely, it seems, that for any δ < 1 and with r = [δn], the rth minima γr has the
+                                     √
+property that the size of the set { q ≤ γr } is as small as it can be – namely, 2r
+– and moreover the vectors x1 , . . . , xr (choose one from each pair ±x) inside this
+sphere may be P extended
+                       P to a Z-basis x1 , . . . , xn of the ambient lattice. In that case
+the lattice { ai xi :     ai ≡ 0 mod 2} has covolume twice that of Λ and possesses
+
+    1This is the same argument by which Minkowski reduces the theorem on successive minima to
+existence of vectors in a large enough balanced convex set. It would be interesting to understand
+the geometric effect of the (not well defined) operation Λ 7→ Λ0 on the space of lattices. It seems
+like it would be very strongly “contracting.”
+6                                    AKSHAY VENKATESH
+
+
+no vectors in the sphere of volume Vr . If this were to be carried through in the setup
+considered below, this should lead to a significant improvement in the constant.
+
+3.2. A genus of quadratic forms. For any positive definite quadratic form Q
+on Zn , the discriminant of Q is defined to be the determinant of the Gram matrix
+hei , ej i of the associated bilinear form hx, yi := Q(x+y)−Q(x)−Q(y)
+                                                            2         . Then the volume
+V (T ) of the set {Q(x) ≤ T } satisfies
+                                              1    πk T k
+                               V (T ) = p                 .
+                                            disc(Q) k!
+   Write n = 8a+b with 1 ≤ b ≤ 8, and suppose D is an integer for which 2b |D. We
+call such D admissible. Let Q be a set of representatives for isomorphism classes
+in the genus of the quadratic form
+                                                   D
+                          E8⊕a ⊕ h2x2 i⊕(b−1) ⊕ h b−1 x2 i.
+                                                 2
+(Here E8 is the quadratic form corresponding to the E8 lattice; see [3, §8, Chapter
+4] for background.)
+   The pertinent features of Q are that:
+      - every q ∈ Q is even (i.e. q(Zn ) ⊂ 2Z);
+      - every q ∈ Q has discriminant D.
+   Let NQ (m) be the number of representations of an even integer m by Q. We
+introduce the (weighted) average representation number:
+                                       NQ (m)|Aut(Q)|−1
+                                  P
+                        NQ (m) = QP                −1
+                                        Q |Aut(Q)|
+
+We will require the following estimate:
+Lemma 2.
+                                     2kmk−1 π k
+(4)                       NQ (m) =       √      · (1 + O(2−k/2 ))
+                                       k! D
+Proof. TheQmass formula of Minkowski–Siegel–Smith (see [8, Chapter 6]) gives
+NQ (m) = p νp (m). Here νp (m) is the density, at m, of the pushforward of (addi-
+tive) Haar probability measure on Znp via Q : Znp → Zp for p finite; for p infinite,
+we replace Zp by R and Haar probability measure by Lebesgue measure.
+   In particular,
+                                      d
+                               ν∞ =          V (t),
+                                      dt t=m
+                k   k−1
+and so ν∞ = kπ√Dk!
+               m
+                    . As for p 6= ∞, we have, whenever m ∈ 2Z
+                             
+                             1,
+                                            (p, 2mD) = 1
+                                      5−k
+(5)                νp (m) = 1 + O(p       ), p 6= 2       .
+                               2 + O(2−k ), p = 2.
+                             
+                             
+
+The implicit constants in (5) do not depend on D. The fact that ν2 (m) is very
+close to 2 arises from the fact that the quadratic form only represents even values,
+and each such value is represented twice as often as one might expect.
+                    A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION                                   7
+
+
+  To prove (5) for odd p, we note that if q, q 0 are quadratic forms with local
+densities νp , νp0 , and Vp is the local density for q ⊕ q 0 , then
+                            sup |Vp (m) − 1| ≤ sup |νp (m) − 1|
+                           m∈Zp                    m∈Zp
+
+because the measure Vp (m)dm is obtained by additive convolution of νp (m)dm and
+νp0 (m)dm.
+     But, for the quadratic form E8⊕a , the local density at p for representations of the
+integer 2m equals
+                                         r
+                                                     !
+                                        X
+(6)                  νp (E8⊕a , 2m) =       p−i(4a−1) · (1 − p−4a ).
+                                            i=0
+
+where r is the highest power of p dividing m. This is well-known; for p not equal to
+2 it is [13, Hilfsatz 16]; for p = 2 more general results are derived by T. Yang [18].2
+   Thus |νp (m) − 1| is bounded by O(p1−4a ), and 4a − 1 ≥ k − 5.
+   The proof for even p is similar, with the convolutions taking place on the additive
+group 2Z2 rather than on Z2 .                                                        
+   Now we study the behavior of NQ (m) for m near the “transitional point”: the
+point where NQ (m) exceeds 2n.
+                                                     k−1 k
+   Let µ be the smallest real value for which 2km    √ π (that is, the approximation
+                                                   k! D
+to NQ (m) furnished above) exceeds 2n = 4k, i.e. µ is the solution to
+                                        2kµk−1 π k
+                                            √      = 4k.
+                                          k! D
+                       k
+   Roughly µ is near πe  . We will need a more precise version. Using Stirling’s
+                            √
+formula in the version x! = 2πx · xx e−x (1 + O(x−1 )), with x = k − 1, we see:
+                 √
+      µ = (2k! Dπ −k )1/k−1
+                 r
+                    2D(k − 1) 1/k−1 k − 1
+         = (2k                 )      ·       (1 + O(k −2 ))
+                        π                πe
+                                    r
+                            1         16k 2 D(k − 1)       log2 (k)
+(7)      = (k − 1)/πe +         log                  + O(           ) for D < k.
+                           πe               2π                k
+the assumption D < k in the last equation is simply to give a nice form to the error
+term.
+   Therefore, under this assumption that D < k, we have in particular µ ∼ k/πe
+and the volume V (µ) satisfies
+                    V (µ)    1 π k µk    1  √
+(8)                       = √         = √ 2 Dµ ∼ (2πe)−1 .
+                     2n    2n D k!     2n D
+   Let m0 be the largest even integer less than µ, and m1 = m0 + 2 the smallest
+even integer ≥ µ. This is a “transitional point”: we expect that, for “most” Q ∈ Q,
+{x ∈ Zn : Q(x) ≤ m0 } doesn’t contain a basis for Rn , but {x ∈ Zn : Q(x) ≤ m1 }
+usually does.
+
+   2The quoted reference [18] discusses a much more general case. One may alternately use the
+“Siegel-Weil” formula, which identifies the product of local densities with a Fourier coefficient of
+an Eisenstein series of weight 4k for SL2 (Z), together with the knowledge of p 6= 2, to deduce the
+values for p = 2.
+8                                  AKSHAY VENKATESH
+
+
+3.3. The proof. We follow a method used by Rogers [11]: it avoids explicitly
+verifying that NQ (m) are usually near their mean values NQ (m), which makes
+the proof shorter but also less revealing. We will suppose in all our estimates
+that D < k, so that we can apply (7); this will indeed be the case for our final
+application. Throughout the proof we use the abbreviation C = eπe .
+   When m is near the transitional point m0 , an increase m ← m + 1 increases
+                                      1 k
+                                        
+V (m) by a multiplicative factor 1 + m    ≈ eπe = C. A similar result holds true
+for NQ (m). Thus, putting s = µ − m0 ∈ (0, 2], we expect
+NQ (m1 ) ≈ (2n) · C 2−s , NQ (m1 − 2) ≈ (2n) · C −s , NQ (m1 − 4) ≈ (2n) · C −2−s
+and so on; also, V (m1 )/V (m1 − 2) ≈ C 2 and V (m1 )/V (m1 − 4) ≈ C 4 and so on.
+   One checks easily that these approximations are good in the sense that, for
+0 ≤ j ≤ (log k)2 , say, we have
+       1                       V (m1 )                                     
+(9)      NQ (m1 − 2j) log               = C 2−2j−s log(C 2j ) 1 + O(k −1/2 ) .
+      2n                    V (m1 − 2j)
+We verify this at the end of the proof. The constant in O(k −1/2 ) may depend on
+D.                                        −2 2
+   Let s0 be the solution to C −s = (1−C     )
+                                      2 log C . Numerically, s0 ≈ 0.3323 . . . . This is
+               P∞
+chosen so that j=1 log(C 2j ) · C 2−2j−s0 = 1; indeed, this sum is
+
+                                                                             C −s0
+        (0 + log(C 2 )C −s0 + log(C 4 )C −s0 −2 + . . . ) = (2 log C) ·                .
+                                                                          (1 − C −2 )2
+  Now it is possible to choose D so that s is very close to s0 , as one sees from (7).
+More exactly:
+Lemma 3. For any δ < 1 there exists a constant D0 (δ) with the following property:
+   In any sufficiently large dimension, there exists an admissible D ≤ D0 (δ) such
+that δ ≤ C s−s0 ≤ δ −1 and
+                             X                δV (m1 )
+(10)                              NQ (m) log           < 2n.
+                         even m<m
+                                               V (m)
+                                    1
+
+
+  We give the proof below in §3.4, to avoid interrupting the flow of the exposition.
+  Fix 1/2 < δ < 1; we will let it approach 1 at the end of the argument. Choosing
+D as in Lemma 3, there exists a quadratic form Q0 ∈ Q(D) for which
+                             X                        δV (m1 )
+                                        NQ0 (m) log            < 2n.
+                         even m<m1
+                                                       V (m)
+
+All the summands are non-negative, as long as the dimension is large enough; we
+assume that this is so in what follows. So we may discard any subset of terms on
+the left-hand side and still the sum is less than 2n.
+    Let Vj be the jth volume-minima for (Zn , Q0 ), that is to say, the volume of the
+ellipsoid Q0 (x) ≤ γj2 where γj are the usual minima. Let j be the largest index for
+which Vj < V (m1 ), and set V 0 = δV (m1 )/e. Then:
+                                 j
+                                 X                  V0
+                                        2(1 + log      ) < 2n,
+                                 i=1
+                                                    Vi
+                 A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION                            9
+
+
+and so
+                                 j
+                                 X            V0
+                                        log      < (n − j).
+                                  i=1
+                                              Vi
+                                                                      0
+The remaining Vj+1 , . . . , Vn all are ≥ V (m1 ); in particular, log VVi ≤ −1 for i > j.
+So
+                                        X       V0
+                                            log    < 0,
+                                                Vi
+                                        i≤n
+     √
+i.e. n V1 . . . Vn ≥ V 0 . Minkowski’s theorem [6], as quoted earlier, implies that there
+is a lattice of covolume 1 disjoint from the sphere of volume V 0 .
+    But
+                                                       C 2−s0                  2
+                 δV (m1 )           V (µ)                                2 sinh (πe)
+        V0 =               ∼ δC 2−s        ∼ δC s0 −s           2n   ≥ δ               2n
+                    e                 e                 2πe2                  π 2 e3
+where we used:
+       - the previously noted fact – see (8) – that V2n    (µ)
+                                                                ∼ (2πe)−1 ;
+       - the assumption that C s−s0 lies between δ and δ −1 ;
+                                                                −1 2            2
+       - the fact that C 2−s0 equals, by definition, (C−C  2 log C
+                                                                   )
+                                                                      = 2 sinhπe(πe) .
+  Since δ can be made arbitrarily close to 1, the proof is complete.
+3.4. Proof of (9) and Lemma 3.
+Proof. (of (9)): Recall that we are supposing that D < k, so that (7) applies.
+  Now, if j ≤ (log k)2 , we have
+                                                   k−1
+  NQ (m1 − 2j)                       µ − s + 2 − 2j
+                 = (1 + O(2−k/2 ))
+        2n                                 µ
+                                                                                
+                                                    2 − 2j − s
+                   = (1 + O(2−k/2 )) exp log(1 +               )(πeµ + O(log k))
+                                                        µ
+                  −1/2
+which is (1 + O(k
+                      )) · C 2−2j−s
+                                    under our assumptions. As for the second factor
+      V (m1 )                2j
+log V (m 1 −2j)
+                = −k log(1 − m1
+                                ) , it is given by:
+            2jk
+                + O(k −1/2 ) = 2πej + O(k −1/2 ) = log(C 2j ) + O(k −1/2 ).
+            m1
+   This concludes the proof of (9), but for later use let us note a simple bound,
+valid when j > (log k)2 :
+                               V (m1 ) NQ (m1 − 2j)
+(11)                  log                           = O(k −2 ).
+                            V (m1 − 2j)     2n
+              V (m1 )                                         NQ (m1 −2j)
+Indeed, log V (m 1 −2j)
+                        < log VV(m 1)                2
+                                 (2) < k log m1 < O(k ); also     2n      = O(k −10 ).
+                                                                                   
+Proof. (of Lemma 3):
+   Let us agree to write {x}0 for the fractional part of x if x is not an integer, and
+1 if x is an integer.
+   Then s = 2{µ/2}0 ; by (7) we may write
+                                         log D      log2 (k) 0
+(12)                        s = 2{α +          + O(         )} ,
+                                          4πe          k
+10                                    AKSHAY VENKATESH
+
+
+where α depends only on the dimension. Recall that we must assume that D < k
+for the validity of the error term in this estimate.
+   Choose ε so small that C s−s0 ∈ (1, δ −1 ) whenever s ∈ (s0 , s0 + 10ε). This choice
+depends only on δ.
+   Next, choose D0 so that the set 2{log(D)/4πe} : D ≤ D0 , 256|D} is ε-dense
+in the interval [0, 1]. (We say a set S ⊂ [0, 1] is ε-dense if any x ∈ [0, 1] satisfies
+|x − s| < ε for some s ∈ S.) The condition that 256 divides D is to ensure that D
+is admissible. Again, D0 depends only on δ.
+   Then, in every sufficiently large dimension – that is, taking k so large that the
+factor O(log2 (k)/k) in (12) is less than ε – we may choose admissible D ≤ D0 in
+such a way that C s−s0 ∈ (1, δ −1 ).
+   With this choice of D, we have
+                         X
+(13)                        log(C 2j )C 2−2j−s = C s0 −s ∈ (δ, 1).
+
+   It remains to analyze (10), i.e. even m<m1 NQ (m) log δVV (m      1)
+                                     P
+                                                                   (m) , and show that it
+is less than 2n in large enough dimension. That follows from the following three
+facts, all valid in any large enough dimension:
+             1     X                          V (m1 )
+                         NQ (m1 − 2j) log                 = O(k −1/2 )
+            2n         2
+                                           V (m 1 − 2j)
+                 j≥(log k)
+
+             1      X                                V (m1 )
+                              NQ (m1 − 2j) log                   < 1 + O(k −1/2 ),
+            2n                                    V (m1 − 2j)
+                 j<(log k)2
+                                  1     X
+                                             NQ (m) log δ        <    C −3 log δ.
+                                 2n even m<m
+                                              1
+
+Indeed, the first follows from (11); the second claim from (9) and (13); in the third
+claim, all terms on the left are negative and the term with m = m1 − 2 is less than
+C −3 log δ.                                                                        
+
+                                         References
+[1] K. Ball, A lower bound for the optimal density of lattice packings. Internat. Math. Res. Notices
+    10 (1992), 217–221.
+[2] Introduction aux groupes arithmtiques. Publications de l’Institut de Mathmatique de
+    l’Universit de Strasbourg, XV. Actualits Scientifiques et Industrielles, No. 1341 Hermann,
+    Paris 1969.
+[3] J. Conway and N. Sloane. Sphere packings, lattices and groups. Grundlehren der Mathematis-
+    chen Wissenschaft, 290. Springer-Verlag, New York, 1999.
+[4] H. Davenport and C. Rogers, Hlawka’s theorem in the geometry of numbers. Duke Math. J.
+    (1947), 367–375.
+[5] Gaborit and Zémor. On the construction of dense lattices with a given automorphisms group.
+    Ann. Inst. Fourier (Grenoble) 57 (2007), no. 4, 10511062.
+[6] Hlawka, Edmund. Zur Geometrie der Zahlen. Math. Z. 49, (1943). 285312.
+[7] Kabatjanskii and Levenshtein. Bounds for packings on the sphere and in space. Problemy
+    Peredaci Informacii 14 (1978), no. 1, 325.
+[8] Y. Kitaoka. Arithmetic of quadratic forms. Cambridge Tracts in Mathematics, 106. Cambridge
+    University Press, Cambridge, 1993.
+[9] Krivelevich, Litsyn and Vardy. A lower bound on the density of sphere packings via graph
+    theory. Internat. Math. Res. Notices 43 (2004) 2271–2279.
+[10] G. Hardy. Note on a theorem of Mertens. J. London Math. Soc. (1927), 70–72.
+[11] C. Rogers. Existence theorems in the geometry of numbers. Annals of Mathematics (1947),
+    994–1002.
+                   A NOTE ON SPHERE PACKINGS IN HIGH DIMENSION                                11
+
+
+[12] C. L. Siegel. A mean value theorem in geometry of numbers. Ann. of Math. (2) 46, (1945).
+    340 – 347.
+[13] C. L. Siegel. Uber Die Analytische Theorie Der Quadratischen Formen. Annals of Mathe-
+    matics, 36, (1935), 527-606
+[14] A. Södergren. On the Posson distribution of lengths of lattice vectors in a random lattice.
+    Math Z., in press.
+[15] A. Södergren. On the distribution of angles between the N shortest vectors in a random
+    lattice. Journal LMS, in press.
+[16] T. A. Springer. Reduction theory over global fields. Proc. Indian Acad. Sci. Math. Sci. 104
+    (1994), no. 1, 207216.
+[17] S. Vance. Improved sphere packing lower bounds from Hurwitz lattices. Advances in Math,
+    in press.
+[18] T. Yang. An Explicit Formula for Local Densities of Quadratic Forms. Journal of Number
+    Theory 72, (1998), 309–356.
+
+   Stanford University
+

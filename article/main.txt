@@ -1,0 +1,1131 @@
+    A New State-of-the-Art Lattice Sphere-Packing Lower Bound
+                     in Every Large Dimension
+                                            Research draft
+
+                                           August 17, 2026
+
+
+                                                   Abstract
+         For a positive integer d, let ∆L
+                                        d denote the maximum density of a lattice sphere packing
+      in d-dimensional Euclidean space. We prove that there are universal constants c > 0 and d0
+      such that, for every integer d ≥ d0 ,
+
+                                          κ −d              log(5/4)
+                      ∆L      2
+                       d ≥ c d (log log d) 2   ,      κ=              ≈ 0.000757109.
+                                                           128 log 10
+      The exponent is deliberately conservative. Its importance is that it is positive: the factor
+      (log log d)κ grows without bound. To our knowledge, this is the first unbounded multiplicative
+      improvement over the quadratic lower bound that holds in every sufficiently large integer
+      dimension.
+          The proof connects two recent ideas. Klartag’s stochastic method enlarges a lattice-free
+      ball into a much larger ellipsoid. Abuya–Gargava–Zhao showed that a large cyclic symmetry
+      makes this process more efficient, because a whole orbit of contact points costs only one
+      deformation constraint; their extra gain, however, was available only in special dimensions.
+          To reach an arbitrary target dimension d, we choose a structured cyclic block of dimension
+      C, take R copies, and append a leftover block of dimension a, so that d = CR + a. This is a
+      direct-sum decomposition. The main difficulty is that a vector confined to only some cyclic
+      components can have a much smaller orbit, destroying the symmetry saving. We therefore do
+      not assemble the cyclic components independently. A single integral polynomial construction
+      keeps them tied together by congruence relations, even though it splits into cyclotomic
+      components over the rational numbers. Cyclotomic resultants measure the strength of this
+      arithmetic glue. After a carefully chosen rescaling, the expected number of short vectors
+      that miss one or more components is exponentially small in R. A finite Construction-A
+      averaging argument then supplies a suitable lattice, and the orbit-weighted stochastic process
+      completes the proof.
+
+
+1     Introduction
+A lattice is a repeating grid of points: in d dimensions it consists of all integer combinations of d
+independent vectors. A lattice sphere packing places an equal ball at every lattice point. The
+balls may touch at their boundaries, but their interiors may not overlap. The fraction of space
+covered by the balls is the packing density, and its maximum over all lattices in dimension d is
+denoted by ∆L   d.
+
+Definition 1.1 (asymptotic comparison). For positive functions X(t) and Y (t), write X ≫ Y
+if X(t) ≥ cY (t) for all sufficiently large t, with a constant c > 0 uniform in any auxiliary
+parameters. Write X ≍ Y if both X ≫ Y and Y ≫ X.
+
+1.1    The state of the art
+Klartag proved
+                                                   2 −d
+                                              ∆L
+                                               d ≫d 2
+
+
+                                                      1
+for every positive integer d [5]. This is the strongest previous lower bound that applies uniformly
+in every dimension.
+    Abuya, Gargava, and Zhao (AGZ) subsequently obtained the stronger estimate
+                                                       −N
+                                    ∆L    2
+                                     N ≫ N log log N 2
+
+along an infinite sequence of dimensions [1]. Here N denotes one of those special dimensions.
+Their construction uses an integer m, which is the order of a cyclic symmetry, and a positive
+integer r, which is a module rank. Its dimension is N = φ(m)r, where φ(m) is Euler’s totient
+function. This divisibility requirement is why their log log N improvement does not immediately
+cover every integer dimension.
+    Our theorem gives a smaller but still unbounded extra factor in every sufficiently large
+exact dimension. It therefore improves the all-dimensional state of the art. On the special
+AGZ subsequence their full log log N factor remains stronger. The novelty here is removing the
+dimension restriction while retaining a factor that tends to infinity.
+
+Theorem 1.2. There are absolute constants c > 0 and d0 such that, for all integers d ≥ d0 ,
+
+                                    κ −d             log(5/4)
+                ∆L      2
+                 d ≥ c d (log log d) 2 ,       κ=              ≈ 7.57109 × 10−4 .
+                                                    128 log 10
+
+Remark 1.3 (meaning of the exponent). Numerically, κ ≈ 0.000757109, or about 1/1321.
+Thus the new factor grows extremely slowly and is not intended as a practical finite-dimensional
+improvement. The qualitative advance is that it grows without bound while the estimate holds for
+every sufficiently large integer dimension. The proof sacrifices constants repeatedly in order to
+keep the argument transparent and uniform; optimizing κ is a separate problem.
+
+1.2   How the two stochastic papers fit together
+Klartag supplies the analytic engine. He begins with a lattice-free ball and lets its defining
+quadratic form perform a constrained Brownian motion. New lattice points may touch the
+boundary, but no nonzero lattice point enters the ellipsoid. As long as many deformation
+directions remain, the expected determinant falls, so the volume of the lattice-free ellipsoid
+grows. This produces the factor d2 .
+    AGZ supply the symmetry saving. If a cyclic group preserves both the lattice and every
+allowed ellipsoid, one contact point arrives together with its entire cyclic orbit. Every point in
+that orbit gives the same linear constraint on an invariant quadratic form. In informal terms, the
+process receives many boundary contacts while paying for only one lost deformation direction.
+A cyclotomic field of degree φ(m) has a cyclic action of order m, and the ratio m/φ(m) can
+be as large as a constant times log log m. This explains both their gain and their restricted
+dimensions.
+
+1.3   Why exact dimensions are hard: the meaning of the glue
+Merely reaching every integer dimension is easy: one could place several cyclic lattices side by
+side and append ordinary coordinates until their dimensions add up to the desired number. That
+simple construction loses the reason symmetry was useful. A vector could live entirely inside
+one small piece. It would then have only the symmetry orbit of that piece, yet its contact with
+the ellipsoid would still consume a deformation direction. Too many such vectors would end the
+stochastic growth before the promised volume gain appeared.
+    The present paper is an arithmetic adapter between the Klartag and AGZ mechanisms. It
+replaces one irreducible cyclotomic module by several cyclotomic components, but does not
+allow those components to vary independently. By arithmetic glue we mean the congruence
+
+
+                                                2
+relations created by requiring all component coordinates to come from one integer polynomial.
+Concretely, a vector has the form
+                                                         
+                                f (ζn1 ), f (ζn2 ), . . . , f ∈ Z[X],
+
+rather than being an arbitrary tuple chosen separately in each component. If one coordinate
+vanishes, then f is divisible by the corresponding cyclotomic polynomial. That divisibility
+restricts its values in the remaining components. Cyclotomic resultants measure the exact index,
+or arithmetic cost, of those restrictions.
+    The set of components in which a vector is nonzero is called its support. The central difficulty
+is to control every proper support simultaneously. After many small gadgets are combined, there
+are enormously many ways for a vector to omit components; checking the gadgets one at a
+time would not be enough. The weighted resultant graph records how much glue is cut by each
+support. The three-component inequality gives a fixed local penalty, and entropy subadditivity
+proves that this penalty survives the full product. At rank R, vectors with a proper support are
+consequently intended to have exponentially small total mean.
+    The total degree of the glued product is denoted by C, and the order of its generic cyclic orbit
+by M . Given the desired dimension d, we take R full copies and put the leftover a = d − CR,
+where 0 ≤ a < C, into a trivial component. In algebraic language the resulting module is
+AR ⊕ Za . The complete copies retain their arithmetic glue, while the remainder is small enough
+to be absorbed by the error estimates. The stochastic process then uses the true orbit size of
+every support: generic vectors deliver the large-orbit gain, and the smaller-orbit vectors have
+negligible total cost.
+
+1.4   Bird’s-eye view of the construction
+The proof can be followed through six conceptual steps.
+
+   1. We build one small arithmetic gadget from the three cyclotomic conductors 1, p, and bp,
+      where b and p are primes of comparable size. Its generic orbit is slightly larger than its
+      total dimension.
+
+   2. We combine many independent gadgets. An entropy inequality proves inductively that the
+      penalty for every exceptional support survives the product with a fixed strict margin.
+
+   3. The product has total degree C and generic orbit M , with M/C tending slowly to infinity.
+
+   4. We write the target dimension as d = CR + a. The module AR ⊕ Za uses R copies of the
+      product order A and a trivial directions. This absorbs the exact-dimensional remainder
+      without weakening any arithmetic coupling between nontrivial components.
+
+   5. A finite family of Construction-A lattices has the required average number of vectors
+      on every rational support. The strict support margin makes the sum of all exceptional
+      contributions exponentially small.
+
+   6. We run the Klartag–AGZ stochastic ellipsoid process, counting every contact orbit once.
+      The deformation space has order dR degrees of freedom, so the final volume gain has order
+      M q, where q is the exact number of allowed deformation directions. Since q has order dR
+      and R has order d/C, this is of order d2 (M/C).
+
+1.5   Where the small exponent comes from
+The small exponent in Theorem 1.2 is not mysterious; it records a deliberately conservative
+prime-counting argument. At scale Xh = 10h , we use primes b between Xh and 5Xh /4, pairing
+
+
+                                                 3
+them with larger primes p between 15Xh /2 and 8Xh . Each pair increases the logarithm of the
+orbit-to-degree ratio by at least 1/(32b). Mertens’ theorem for reciprocals of primes shows that
+the total increase contributed by block h is at least
+                                               log(5/4)
+                                                          .
+                                              64 h log 10
+Adding the first H blocks therefore makes the ratio grow like a positive power of H. Meanwhile
+the degree of the construction satisfies log C ≍ 10H , so H has the same order as log log C, and
+eventually as log log d.
+   The direct block calculation gives the exponent log(5/4)/(64 log 10) = 2κ, including a fixed
+multiplicative constant that accounts for the finitely many omitted starting blocks. The technical
+argument proves H = (log log d)/ log 10 + O(1), so it first obtains the stronger factor (log log d)2κ .
+We state the weaker exponent
+                                          log(5/4)
+                                   κ=               ≈ 0.000757109.
+                                         128 log 10
+This deliberate slack handles all fixed constants without hiding an asymptotic loss. The base 10
+and the prime intervals are conveniences, not intrinsic barriers.
+
+1.6    Technical roadmap
+The remainder of the paper keeps the full technical argument. We first derive exact index
+formulas for reducible cyclotomic orders. We then prove the three-component inequality and
+its tensorization. Prime blocks create the unbounded orbit-to-degree ratio, and the module
+AR ⊕ Za realizes every exact dimension. A supportwise Construction-A mean formula controls
+all exceptional vectors. Finally, a general angular concentration lemma and an orbit-weighted
+version of the Klartag–AGZ process convert the arithmetic gain into packing density.
+
+
+2     Cyclotomic polynomial orders
+For a positive integer n, let Φn (X) be the n-th cyclotomic polynomial: its roots are the primitive
+n-th roots of unity. Fix one such root ζn = e2πi/n . Let N be a finite set of distinct positive
+integers, which we call conductors, and set
+                                       Y
+                              F (X) =      Φn (X),     A = Z[X]/(F ).
+                                      n∈N
+
+Thus A is the integral polynomial order obtained by imposing the single relation F (X) = 0.
+Evaluating a polynomial at every ζn gives a canonical finite-index embedding
+                                               M
+                                    A ,→ O :=      Z[ζn ].
+                                                    n∈N
+
+Definition 2.1 (degree, cyclic order, and support). For each conductor n ∈ N , its component
+degree is cn = φ(n), where φ is Euler’s totient function. Define
+                                 X
+                            C=       cn ,     M = lcm{n : n ∈ N }.
+                                   n∈N
+
+We call C the total degree and M the cyclic order. Their ratio M/C is the orbit-to-degree
+efficiency of the construction.
+     For a subset S ⊂ N , write
+                             M                                 X
+                      OS =      Z[ζn ], VS = OS ⊗Z Q,    cS =    cn .
+                             n∈S                                        n∈S
+
+A vector has exact rational support S if precisely its components indexed by S are nonzero.
+
+                                                   4
+   For two monic integer polynomials f and g, their resultant Res(f, g) is the determinant of
+the Sylvester matrix. Its absolute value measures the integral failure of the Chinese-remainder
+map for the two factors.
+Lemma 2.2 (support index). Let
+                                                Y
+                                    Iall =             | Res(Φm , Φn )|.
+                                             {m,n}⊂N
+
+Then
+                                               [O : A] = Iall .
+Moreover,
+                                [OS : A ∩ VS ] = Iinternal (S)Icross (S),
+where the two factors are the products of the resultants on pairs internal to S, and on pairs with
+exactly one endpoint in S, respectively.
+Proof. The first statement is the determinant of the integral Chinese-remainder map.QFor the
+second, an integral polynomial representing an element of A ∩ VS is divisible by n∈S   / Φn ,
+since the cyclotomic polynomials are monic and irreducible in Z[X]. Multiplication by this
+complementary polynomial on the order generated by the factors in S has determinant equal to
+the product of the crossing resultants. The latter order has index equal to the product of its
+internal resultants. Multiplying the two indices proves the formula.
+
+    Recall that Euler’s totient φ(n) is the degree of Φn . We use Apostol’s resultant formula [2]:
+for distinct m, n,
+                           (
+                            ℓφ(min{m,n}) , max{m, n}/ min{m, n} is a positive power of ℓ,
+        | Res(Φm , Φn )| =
+                            1,              otherwise.
+
+    Write I = log Iall . Give component n a length multiplier eyn , subject to n cn yn = 0, so
+                                                                                  P
+that these component scales do not change the full covolume.
+    For an integer k ≥ 1, let Bk be the Euclidean unit ball in Rk , and let vk = vol(Bk ) be its
+volume. The covolume of a lattice is the volume of one of its fundamental cells. Let R be a
+positive integer and take R copies of the order A. After this lattice is rescaled to covolume vCR ,
+the leading logarithmic mean for a proper support S, per copy of A, is
+                                   cS      C     cS            X
+                           A(S) =     log     + I − Iinc (S) −      cn yn ,                    (1)
+                                    2      cS    C
+                                                                       n∈S
+
+where Iinc (S) is the logarithm of the product of all resultant indices on edges internal to or
+crossing out of S; equivalently, Iinc = Iinternal + Icross . The positive cS I/C term is essential: it is
+the global rescaling cost created by the index of the full order.
+
+
+3      A strict three-node inequality
+Let b, p be odd primes satisfying
+                                                6b ≤ p ≤ 8b.
+Use conductors 1, p, bp. Their degrees and total degree are
+
+              c0 = 1,      c1 = p − 1,         c2 = (b − 1)(p − 1),          C = b(p − 1) + 1.
+
+We label these components by 0, 1, 2, respectively. The resultant graph is the path
+                                             log p   (p−1) log b
+                                         1 ←−→ p ←−−−−−→ bp.
+
+                                                       5
+An edge label is the logarithm of the corresponding resultant index. Put I = log p + (p − 1) log b
+and
+                                                w     C
+                                        h(w) = log .
+                                                2     w
+Before component scaling, define
+                                                     cS
+                                  A(S) = h(cS ) +       I − Iinc (S).
+                                                     C
+                                                             P
+For numbers z0 , z1 , z2 , use the additive notation z(S) = i∈S zi .
+
+Lemma 3.1 (strict factor inequality). There are numbers z0 , z1 , z2 , with z0 + z1 + z2 = 0, such
+that
+                                     A(S) − z(S) ≤ −δ0
+for every nonempty proper S ⊂ {0, 1, 2}, where
+                                                 1    6
+                                          δ0 =     log > 0.
+                                                 4    e
+Proof. Set                                                          
+                               1                        C
+                            t=     log C + (C − 1) log      − 2 log p
+                               4                       C −1
+and
+               z0 = A({0}) − t,    z1 = A({0, 1}) − A({0}),       z2 = −A({0, 1}) + t.
+Their sum is zero. Direct substitution gives equality A(S) − z(S) = t for S = {0}, {0, 1}, {1, 2}.
+   For the other supports one obtains
+
+                        A({1}) − z1 = h(p − 1) − h(p) + h(1) − log p,                          (2)
+                  [A({2}) − z2 ] − t = h(C − p) + h(p) − h(1) − h(C − 1)
+                                       + log p − (p − 1) log b,                                (3)
+                A({0, 2}) − z0 − z2 = h(C − p + 1) + h(p) − h(1) − (p − 1) log b.              (4)
+
+Now h′ (w) = (log(C/w) − 1)/2, and
+
+                               C/p = b − (b − 1)/p ≥ 3 − 2/18 > e.
+
+Thus h(p − 1) ≤ h(p). Also
+
+                            h(1) − log p = 12 log(C/p2 ) < 0 < h(C − 1).
+
+Since t = [h(1) + h(C − 1) − log p]/2, (2) is at most t.
+   We use
+                                                              x2
+                                  w log(1 + x/w) ≤ x −
+                                                           2(w + x)
+and log(1 + y) ≥ y − y 2 /2. These give
+
+                            p   p2                     1    1                    p
+               h(C − p) ≤     −    ,   h(C − 1) ≥        −        ,     h(p) ≤     log b.
+                            2 4C                       2 4(C − 1)                2
+
+Using b(p − 1) ≤ C ≤ bp, 18 ≤ p ≤ 8b, the right side of (3) is at most
+                                       p                             p
+                           U2 (b, p) := (1 − log b) + log b + 0.573 − .
+                                       2                             4b
+
+
+
+                                                   6
+For b = 3, the coefficient of p in U2 (3, p) is (1 − log 3)/2 − 1/12 < 0, and direct substitution
+gives U2 (3, 18) < −0.7. Hence U2 (3, p) < −0.7 for every p ≥ 18. For b ≥ 5, the coefficient
+(1 − log b)/2 − 1/(4b) is again negative. Using p ≥ 6b, we obtain
+
+                           U2 (b, p) ≤ G2 (b) := 3b(1 − log b) + log b − 0.927.
+
+Now G′2 (b) = −3 log b + 1/b < 0 for b ≥ 5, and G2 (5) < −8. Thus (3) is nonpositive.
+  Similarly, after discarding the negative term −h(1), (4) is at most
+
+                                  p                      1 (p − 1)2
+                                    (1 − log b) + log b − −         .
+                                  2                      2    4C
+For b = 3, p ≥ 18, use C ≤ bp to bound the last term above by −(p − 1)2 /(4bp). With b = 3, call
+the resulting upper bound
+
+                                    p                     1 (p − 1)2
+                            G3 (p) = (1 − log 3) + log 3 − −         .
+                                    2                     2   12p
+Its derivative is                                        
+                                 1 − log 3     1        1
+                       G′3 (p) =           −         1− 2 <0           (p ≥ 18),
+                                      2        12      p
+and G3 (18) < −1.62.
+   For b ≥ 5, dropping the last negative term leaves
+                                            p                     1
+                                 W3 (b, p) = (1 − log b) + log b − .
+                                            2                     2
+Throughout b ≥ 5, p ≥ 6b ≥ 30,
+
+                           ∂W3   1 − log b              ∂W3   1 − p/2
+                               =           < 0,             =         < 0.
+                            ∂p      2                    ∂b      b
+
+Consequently W3 (b, p) ≤ W3 (5, 30) < −8. On the other hand
+                                                      
+                                 1    C    1      1 17
+                            t > log 2 ≥ log              > −0.54.
+                                 4    p    4      8 18
+
+This proves that all six scaled rates are at most t.
+   Finally,
+                                      1     eC    1  e
+                                  t < log 2 ≤ log = −δ0 ,
+                                      4     p     4  6
+which completes the proof.
+
+    The length scales in (1) are yi = zi /ci . The generic orbit-to-degree ratio of this factor is
+
+                                      bp              b−1
+                                              =1+              > 1.
+                                 b(p − 1) + 1     b(p − 1) + 1
+
+4    Tensorization
+Take k factors with pairwise disjoint primes. In factor j, choose a node from {1, pj , bj pj }; the
+global conductor is the product of all choices. Let Xj be the three-node set, with integer weights
+cj (xj ), and let
+                      Y                Y                 Y
+                  X=     Xj , c(x) =       cj (xj ), C =    Cj , µ(x) = c(x)/C.
+                       j                   j                  j
+
+
+                                                    7
+                                                                              P
+Thus a product node is a tuple x = (x1 , . . . , xk ). For S ⊂ X, write cS = x∈S c(x). The product
+formula for C agrees exactly with the sum in Definition 2.1: pairwise disjoint factor primes and
+multiplicativity of Euler’s totient give
+                     X             X Y                    Y X                Y
+                        c(x) =                cj (xj ) =          cj (xj ) =   Cj .
+                                                                    j xj ∈Xj
+                                     Q
+                    x∈X         x∈       j Xj
+                                                j                                        j
+
+Apostol’s formula makes the resultant graph the weighted Cartesian product of the factor paths.
+We spell out the weight because it is essential for what follows. Let nj (u) be the conductor
+represented by a node u of factor j, and let n−j (y) be the product of the conductors selected in
+all the other coordinates. If u, v form a local edge whose conductor ratio is a power of the prime
+ℓ, then pairwise disjointness of the factor primes and Apostol’s formula give
+                                         
+   log Res Φnj (u)n−j (y) , Φnj (v)n−j (y) = φ(n−j (y)) φ(min{nj (u), nj (v)}) log ℓ = c(y)wj (u, v),
+
+where wj (u, v) is the local logarithmic edge weight. Thus the other coordinates do not merely
+replicate a local edge: their cyclotomic degree multiplies its resultant weight. In particular,
+                                    X X                  X C
+                                I=              c(y)Ij =         Ij .                           (5)
+                                          Q                   Cj
+                                         j   y∈     i̸=j Xi
+                                                                          j
+
+   We now fix the notation used in the tensorization proof. In factor j, µj (xj ) = cj (xj )/Cj is
+the probability weight of a node, Ij is the sum of all edge weights, and Ejinc (B) P
+                                                                                   is the sum of
+edge weights having at least one endpoint in a node set B. We also write zj (B) = xj ∈B zj (xj ).
+For a nonnegative function f on a finite probability space with measure µ, define
+
+                             Entµ (f ) = Eµ [f log f ] − Eµ [f ] log Eµ [f ].
+
+The same symbols without a subscript j refer to the full product. The notation x−j means all
+coordinates of x except coordinate j.
+Lemma 4.1 (tensorized support inequality). Let zj be the factor potentials from Lemma 3.1,
+and put
+                                          X zj (xj )
+                                  y(x) =              .
+                                             cj (xj )
+                                           j
+     P
+Then x c(x)y(x) = 0, and every nonempty proper S ⊂ X satisfies
+                          cS     C   cS              X
+                             log    + I − Iinc (S) −   c(x)y(x) ≤ −δ0 .
+                           2     cS  C
+                                                                    x∈S
+
+Proof. For a factor define
+                                                                               Cj
+                      Dj (B) = Ejinc (B) − µj (B)Ij + zj (B) −                    Entµj (1B ).
+                                                                               2
+By LemmaQ3.1, Dj (B) ≥ δ0 for nonempty proper B, and it is zero for the empty and full fibers.
+   If y ∈ i̸=j Xi , let c(y) be its product integer weight and let Sy ⊂ Xj be the fiber. The
+Cartesian product gives the exact identities
+                                            XX
+                                E inc (S) =       c(y)Ejinc (Sy ),
+                                                       j      y
+                                                     XX
+                                     µ(S)I =                      c(y)µj (Sy )Ij ,
+                                                       j      y
+                                                     XX
+                                         z(S) =                   c(y)zj (Sy ).
+                                                       j      y
+
+
+
+                                                              8
+Entropy tensorization for the product measure gives
+                                           X
+                              Entµ (1S ) ≤   Ex−j Entµj (1Sx−j ).
+                                               j
+
+After multiplication by C/2, the product deficit is therefore at least
+                                     XX
+                                             c(y)Dj (Sy ).
+                                         j    y
+
+The Cartesian product graph is connected. A nontrivial S has a boundary edge and hence a
+nontrivial fiber. Since c(y) ≥ 1, the last display is at least δ0 .
+
+
+5    Prime blocks and exact dimensions
+Set Xh = 10h . For every sufficiently large h, take all primes
+                                         b ∈ [Xh , 5Xh /4]
+and pair them injectively with primes
+                                        p ∈ [15Xh /2, 8Xh ].
+The prime number theorem guarantees the injection, because the two counts are asymptotic to
+Xh /(4 log Xh ) and Xh /(2 log Xh ), respectively. Every pair satisfies 6b ≤ p ≤ 8b, and the blocks
+are pairwise disjoint.
+Lemma 5.1 (unbounded efficiency). Let CH , MH be the total degree and cyclic order through
+block H. Then
+                             MH                                 log(5/4)
+                                  ≫ (log log CH )κ ,     κ=               .
+                             CH                                128 log 10
+Proof. For one pair,
+                                        bp                 b−1
+                                                =1+                  .
+                                  b(p − 1) + 1         b(p − 1) + 1
+The last fraction is at least 1/(16b), and log(1 + x) ≥ x/2 for 0 ≤ x ≤ 1. Mertens’ theorem for
+prime reciprocals gives, for all sufficiently large h,
+                                          X       1    log(5/4)
+                                                     ≥           .
+                                                  b    2h log 10
+                                    Xh ≤b≤5Xh /4
+                                       b prime
+
+Summation over the blocks gives
+                                                   log(5/4)
+                             log(MH /CH ) ≥                  log H − O(1).
+                                                   64 log 10
+Since the coefficient is 2κ, there is a constant c0 > 0 such that
+                                             MH
+                                                ≥ c0 H 2κ                                       (6)
+                                             CH
+for every sufficiently large H.                                                          Q
+    Here CH is a product, not a sum over factors: by the identity in Section 4, CH = j Cj .
+A factor in block h has Cj = bj (pj − 1) + 1, and hence log Cj = 2 log XhP+ O(1). There are
+Θ(Xh / log Xh ) factors in that block, so it contributes Θ(Xh ) to log CH = j log Cj . Summing
+the geometric sequence of blocks, there are constants A, B > 0 such that
+                                    A10H ≤ log CH ≤ B10H                                        (7)
+for every sufficiently large H. Thus log log CH = H log 10 + O(1). Combining this identity with
+(6), and using (log log CH )2κ ≥ (log log CH )κ for large H, proves the stated estimate.
+
+                                                     9
+    Discard finitely many initial blocks so that every factor degree is at least 310 . Fix the first
+retained index H0 . For every sufficiently large d, the index H0 satisfies CH  4 log d ≤ d, while
+                                                                                0
+CH → ∞ with H. Hence there is a largest H ≥ H0 such that
+                                            4
+                                           CH log d ≤ d.                                         (8)
+
+Write C = CH , M = MH , and
+
+                                   d = CR + a,        0 ≤ a < C.
+
+Here R and a are the quotient and remainder when d is divided by C. Let A be the product-
+polynomial order associated with all conductors through block H. Use the integral module
+
+                                          L = AR ⊕ Za ,                                          (9)
+
+where the last summand lies in the trivial conductor component. Let τ act by multiplication by
+X          R                          a
+Q on A and by the identity on Z . Then τ is an integral automorphism of order M = MH =
+   j bj pj . Indeed, on the cyclotomic summand indexed by a conductor n, multiplication by X
+becomes multiplication by ζn . Q  Since every conductor in N occurs, the minimal polynomial on
+the full rational space is F = n∈N Φn , and the order of τ is lcm{n : n ∈ N } = M . Thus the
+trivial multiplicity is R + a, every other multiplicity is R, and every resultant edge has exactly R
+channels. Since d/C ≥ C 3 log d → ∞, the identity R = ⌊d/C⌋ gives, for all sufficiently large d,
+
+                                             d  1
+                                      R≥       ≥ C 3 log d.
+                                            2C  2
+The maximal choice of H, together with (7), implies
+
+                                       M/C ≫ (log log d)κ .                                    (10)
+
+Indeed, maximality gives
+
+                      4 log CH + log log d ≤ log d < 4 log CH+1 + log log d.
+
+Applying (7) at H and H + 1 yields
+
+                                 log d − log log d         log d
+                                                   < 10H ≤       .
+                                       40B                  4A
+Consequently
+                                 log log d
+                            H=             + O(1),      log CH ≍ log d.
+                                  log 10
+In particular, CH ≥ dη for some fixed η > 0 and every sufficiently large d. Moreover, (6) gives
+
+                           M
+                             ≥ c0 H 2κ ≫ (log log d)2κ ≫ (log log d)κ ,
+                           C
+which proves (10) without an implicit exponent loss. Finally,
+                                      √           √
+                             log d      2 log d     2 log d
+                              √ ≤         3/2
+                                                ≤    3η/2
+                                                            −→ 0.
+                               R       C           d
+
+
+
+
+                                                 10
+6    A supportwise Construction-A mean
+We next establish the finite averaging formula. It combines the balanced families of Loeliger
+[6], the generalized reduction framework of Campello [3], and the cyclotomic specialization of
+Moustrou [7].
+     We first describe the objects in the statement. A number field Ki is a finite extension of
+the rational numbers, and OKi denotes its ring of algebraic integers. The real vector space
+(Ki ⊗Q R)ri is the Minkowski embedding of ri copies of that field. Reducing OKi modulo a prime
+ideal Pi produces a finite field; its number of elements will be denoted by Qi . A codimension-ℓi
+linear subspace of FrQii is the linear code used in Construction A.
+
+Lemma 6.1 (semisimple Construction-A mean). Fix number fields K0 , . . . , Km , with K0 = Q,
+and integer ranks ri ≥ 2. Put
+                                                                         m
+                                                                         M
+                                 Vi = (Ki ⊗Q R)ri ,            V =             Vi .
+                                                                         i=0
+          L ri
+                   be a full lattice. For S ̸= ∅, put VS = i∈S Vi , LS = L ∩ VS , and let L◦S be the
+                                                           L
+Let L ⊂ i OK     i
+vectors nonzero in every active component.
+    For every i, choose prime ideals Pi of pairwise distinct rational characteristics, all coprime
+to the finitely many indices
+                                            
+                               M rj
+                                   OKj : LS      (∅ ̸= S ⊂ {0, . . . , m}),
+                              j∈S
+
+                                                     ri        ri
+and with residue cardinality Qi → ∞. Write ϕi : L → OK  i
+                                                          /Pi OK  i
+                                                                    ≃ FrQii for projection followed
+by reduction. Choose independently a uniform codimension-ℓi subspace
+
+                                       Ci ⊂ FrQii ,        1 ≤ ℓi < ri ,
+
+and define their simultaneous code preimage by
+
+                              ΛC = {v ∈ L : ϕi (v) ∈ Ci for every i}.
+
+Scale Vi in length by
+                                                      −ℓ / dimR Vi
+                                            αi = Qi i                .
+          L
+If DQ =     i αi IdVi , then, for every nonnegative compactly supported Riemann-integrable f on
+VS ,                                                                            Z
+                                        X                     1
+                        lim      EC            f (DQ v) =                              f (x) dx.
+                     min Qi →∞               ◦
+                                                          covol(LS)               VS
+                                      v∈ΛC ∩LS
+
+Here EC is expectation over the independent uniform choices of the codes Ci . All the scaled code
+lattices have covolume covol(L).
+                                                      r
+Proof. If a rational prime ℓ does not divide [ j∈S OKjj : LS ], tensoring the inclusion with Fℓ is
+                                               L
+an isomorphism. Reduction to the i-th residue field is consequently onto. Because the rational
+characteristics are distinct, the Chinese remainder theorem makes these maps jointly surjective,
+both on L and on every LS . There are infinitely many prime ideals avoiding any fixed finite set,
+so the required choices exist.
+    A nonzero vector in FrQ belongs to a uniformly random codimension-ℓ subspace with proba-
+bility
+                                        Qr−ℓ − 1
+                           θ(Q, r, ℓ) =          ,   Qℓ θ(Q, r, ℓ) −→ 1.
+                                         Qr − 1
+
+                                                      11
+For v ∈ L◦S , independence gives
+                                               Y                         
+                             Pr(v ∈ ΛC ) =       θi + (1 − θi )1{ϕi (v)=0} .
+                                               i∈S
+
+Expand over subsets J ⊂ S. The J = ∅ term is
+                                        !
+                                  Y       X
+                                     θi      f (DQ v).
+                                             i∈S     v∈L◦S
+
+The lattice Riemann-sum theorem gives
+                                                             Z
+                                                1
+                                                                                                     Q−ℓ
+                         X                                                                     Y
+          det(DQ |VS )          f (DQ v) −→                       f,          det(DQ |VS ) =          i .
+                                                                                                         i
+                                            covol(LS )       VS
+                         v∈LS                                                                  i∈S
+
+Together with Qℓi i θi → 1, this gives the required main term. Removing
+                                                                  Q           the proper coordinate
+subspaces does not change it. Indeed, after multiplication by i∈S θi , the contribution with
+component i missing is O(Q−ℓ    i
+                             i ), by the same Riemann-sum bound in the remaining coordinates;
+a finite union bound applies.
+    If J ̸= ∅, choose i ∈ J. Exact support gives vi =     ̸ 0, while ϕi (vi ) = 0 places a nonzero
+algebraic coordinate in Pi . The algebraic norm and AM–GM imply, for a fixed positive constant
+c(Ki , L),
+                                                       1/[K :Q]
+                                     ∥vi ∥ ≥ c(Ki , L)Qi i .
+After the component scaling,
+                                                      (r −ℓi )/([Ki :Q]ri )
+                            ∥DQ vi ∥ ≥ c(Ki , L)Qi i                          −→ ∞.
+
+Every J ̸= ∅ term is consequently absent from the fixed compact support of f for all sufficiently
+large Qi .
+    Finally, joint surjectivity shows that the code preimage has index i Qℓi i , while the determi-
+                                                                      Q
+nant of DQ is its reciprocal.
+
+    For cyclotomic Ki , the cyclic generator acts on each residue field by a scalar. Every code Ci
+is therefore invariant, so the complete finite ensemble preserves the cyclic action.
+
+
+7    Uniform suppression of singular supports
+Normalize the maximal product order to have component covolumes one. For the exact module
+(9), Lemma 2.2 gives
+                            covol(LS ) = Iinternal (S)R Icross (S)R
+before the fixed component and global scalings.
+   Let yx be the tensor scale from Lemma 4.1. The symbol x = 0 will denote the global node
+obtained by choosing conductor 1 in every factor. Only this trivial multiplicity changes in the
+exact-dimensional module. Put
+                                      ay0
+                                  η=      ,     yex = yx − η.
+                                       d
+Then                                   X
+                                        (Rcx + a1{x=0} )e
+                                                        yx = 0.
+                                        x
+Here 1{x=0} is one at the trivial node and zero elsewhere. For a support S, set
+
+                                  c = cS ,    ε = 1{0∈S} ,       s = Rc + aε.
+
+                                                      12
+Thus s is the real dimension of the support in the exact-dimensional module. After normalizing
+the full covolume to vd , Lemma 6.1 says that the limiting logarithmic mean in the unit ball
+equals
+                                          s         s
+                          L(S) = log vs − log vd + RI − RIinc (S)
+                                    X     d         d
+                                 −      (Rcx + a1{x=0} )e
+                                                        yx .                                 (11)
+                                       x∈S
+
+Lemma 7.1 (uniform support suppression). For every nonempty proper S, and all sufficiently
+large d,
+                                                   3
+                                        L(S) ≤ − δ0 R.
+                                                   4
+Uniformly throughout the stochastic contact shell used below, the mean number of singular vectors
+is at most
+                                         exp(−δ0 R/3).
+
+Proof. Stirling’s formula, uniformly for 1 ≤ s < d, gives
+                                         s         s   d
+                              log vs −     log vd ≤ log + K log d.
+                                         d         2   s
+Here and below K > 0 denotes a universal constant whose value may increase from one occurrence
+to the next. The mean-value theorem compares its leading term with
+                                               c    C
+                                              R log
+                                               2    c
+at cost at most K(a + 1) log d. Also
+                                         s   c   aI
+                                  RI       −   ≤    ≤ a log M.
+                                         d C     C
+The scale perturbation costs at most 2a|y0 |. The explicit factor formula gives a uniform bound
+on the trivial factor scale. Indeed, in one factor y0 = A({0}) − t, while
+                                          1                 17    C  1
+                        h(1) − log p =      log(C/p2 ),         ≤ 2 ≤ ,
+                                          2                 144  p   6
+and both I/C and t are bounded. The tensor potential is additive, so |y0 | ≪ k ≪ log C. Also
+bp ≤ (18/17)Cj in every factor, which gives log M ≪ log C. Applying Lemma 4.1 in (11),
+
+                                   L(S) ≤ −δ0 R + KC log d.
+
+The parameter choice (8) makes this error uniform and negligible, since
+                                       KC log d  2K
+                                                ≤ 2 −→ 0.
+                                         R       C
+This proves the first claim.
+    Let T denote the terminal time selected in the final section. It will satisfy dT ≪ log d/R.
+For every time 0 < t ≤ T , operator-norm localization places every possible new contact in a ball
+of radius ρT satisfying                             r
+                                               −1      log d
+                                     log ρT ≪ d +            .
+                                                         R
+Replacing the unit ball by this ball adds at most
+                                              p
+                                 s log ρT ≪ C R log d = o(R)
+
+                                                 13
+to L(S). The last relation follows explicitly from
+                                √             r          √
+                              C R log d          log d     2
+                                         =C            ≤ √ −→ 0.
+                                  R                R      C
+In particular, for every sufficiently large d, this loss is at most δ0 R/12.
+    Let k be the number of retained     three-node factors. There are 3k rational components and
+           k
+at most 23 supports. Since C = kj=1 Cj and every retained factor has Cj ≥ 310 ,
+                                    Q
+
+
+                                    C ≥ 310k ,        3k ≤ C 1/10 .
+
+Thus the logarithm of the number of supports is at most (log 2)C 1/10 = o(R), because R ≥
+C 3 log d/2. Summing the proper-support estimates therefore costs at most another δ0 R/3 in the
+exponent for sufficiently large d. Starting from −3δ0 R/4, the shell and support-counting losses
+therefore leave at most −δ0 R/3, proving the second claim.
+
+
+8    Invariant forms and the stochastic process
+The real isotypic decomposition consists of a trivial real block of dimension R + a, and (C − 1)/2
+complex blocks of complex dimension R. The complex blocks are indexed by conjugate pairs
+of embeddings, denoted by σ. Write Herm(CR ) for the real vector space of R-by-R Hermitian
+matrices, and write Idk for the identity operator on a k-dimensional space. We use the following
+space of allowed quadratic forms:
+                                                  M
+                                  Q = R IdR+a ⊕        Herm(CR ).                             (12)
+                                                      σ
+
+This space contains Idd , is invariant under the cyclic action, and is closed under inversion on its
+positive cone. Its dimension is
+                                              C −1 2
+                                      q =1+         R ≍ dR.                                    (13)
+                                                 2
+   For the next lemma, Sym(Rd ) denotes the real symmetric d-by-d matrices. Their Hilbert–
+Schmidt inner product is ⟨A, B⟩HS = Tr(AB), with associated norm ∥ · ∥HS . For a vector ω,
+ω ⊗ ω is the rank-one matrix ωω T .
+
+Lemma 8.1 (angular projection moment). Let Q ⊂ Sym(Rd ) contain the identity, let Π be
+Hilbert–Schmidt projection onto Q, and put q = dim Q. If ω is uniform on the unit sphere
+S d−1 ⊂ Rd , then
+                                                       2q + d
+                                   E∥Π(ω ⊗ ω)∥2HS =            .
+                                                      d(d + 2)
+                                          √
+If reff = (2q + d)/d, then, for 0 ≤ λ ≤ c reff ,
+                                                           
+                                      d(d + 2)
+                             E exp λ           ∥Π(ω ⊗ ω)∥HS ≤ Keλ ,
+                                                          2
+                                       2q + d
+
+where c, K > 0 are universal constants.
+
+Proof. For symmetric B, rotational invariance gives
+
+                                             2 Tr(B 2 ) + Tr(B)2
+                                  EB[ω]2 =                       .
+                                                  d(d + 2)
+
+Sum over an orthonormal basis of Q. Since Π(Id) = Id, the trace-square sum is ∥Π(Id)∥2HS = d.
+
+
+                                                 14
+   Put                                      s
+                                                d(d + 2)
+                                  F (ω) =                ∥Π(ω ⊗ ω)∥HS .
+                                                 2q + d
+The first assertion gives EF 2 = 1, hence EF ≤ 1. The unnormalized norm is 2-Lipschitz, because
+
+                                   ∥u ⊗ u − v ⊗ v∥HS ≤ 2∥u − v∥.
+
+Spherical concentration therefore gives, for Y = (F − 1)+ ,
+                                                                              2
+                        Pr(Y > s) ≤ K exp(−creff s2 ),             Eecreff Y ≤ K.
+
+The elementary inequality
+                                                   −1/2            √
+                             (1 + u)2 ≤ 1 + 2reff         + (1 +       reff /2)u2
+                        √
+now gives, for 0 ≤ λ ≤ c reff ,
+                                       2                      2
+                                  EeλF ≤ eλ+O(1) Eecreff Y ≤ Keλ .
+
+
+
+  We use the contact-preserving process of Klartag and its invariant-subspace formulation in
+AGZ. For completeness, we record precisely the modifications needed for variable orbit sizes.
+
+Lemma 8.2 (exact orbit size). Let 0 ̸= x belong to a τ -stable sublattice of L, before or after
+any componentwise scalar rescaling, and suppose that x has exact rational support S. Its orbit
+under ⟨τ ⟩ has size
+                                   o(x) = lcm{n : n ∈ S}.
+In particular, every vector of full rational support has orbit M .
+
+Proof. On the n-th cyclotomic summand, τ j is multiplication by ζnj . If the component xn is
+nonzero, then τ j xn = xn exactly when ζnj = 1, or n | j. The extra trivial coordinates impose no
+further condition. Intersecting these divisibility conditions proves the formula. The full support
+contains the conductor M itself.
+
+    Fix a cyclically invariant lattice Λ of covolume vd . For a positive-definite matrix A ∈ Q,
+define its open ellipsoid by
+                                  EA = {x ∈ Rd : ⟨Ax, x⟩ < 1}.
+We call A lattice-free if EA ∩ Λ = {0}. Its active deformation space is
+
+                      FA = {B ∈ Q : ⟨Bx, x⟩ = 0 for every x ∈ ∂EA ∩ Λ}.
+
+The Klartag–AGZ process is a positive-definite matrix-valued process (At )t≥0 that starts from
+a lattice-free ball, performs Brownian motion projected to FAt , and preserves every contact
+already made. Expectation over this Brownian motion is denoted by EBr .
+    For a nonzero lattice vector x, let o(x) be its exact orbit size from Lemma 8.2. The contact
+functional below counts every vector with weight 1/o(x), so a full orbit has total weight one.
+The symbol 1Rt (x) equals one when x lies in the set Rt and zero otherwise:
+
+                                                           a0 − ∥x∥−2
+                                      X 1                             
+                           Kt (Λ) =            1R (x)Φ            √      .
+                                           o(x) t            β(x) t
+                                    0̸=x∈Λ
+
+
+
+
+                                                     15
+Here t > 0 is time and a0 = (1 − 1/d)−2 , so the initial ellipsoid is the ball of radius 1 − 1/d. The
+directional variance factor is
+                                              ∥Π(x ⊗ x)∥2HS
+                                    β(x)2 =                    ,
+                                                   ∥x∥4
+where Π is the Hilbert–Schmidt projection onto Q. Furthermore, Φ(u) = Pr{Z ≥ u} for a
+standard normal random variable Z, and the operator-norm contact shell is
+                                                             
+                                   1                 1       
+                        Rt = x : √ ≤ ∥x∥ ≤ q              √ .
+                                    a0
+                                                  a0 − Cop dt
+                            
+
+Here Cop is the absolute constant in the operator-norm localization estimate, and the time range
+below makes the denominator positive.
+
+Proposition 8.3 (orbit-weighted stochastic estimate). Let Λ be cyclically invariant, of covolume
+vd , and suppose the radius-(1 − 1/d) ball is Λ-free. The process in Q satisfies
+                                                             X          1
+                                        dim FAt ≥ q −
+                                                                       o(x)
+                                                           x∈∂EAt ∩Λ
+
+and                                       X          1
+                                  EBr                    ≤ 2Kt (Λ) + e−cd .
+                                                    o(x)
+                                        x∈∂EAt ∩Λ
+
+For every T > 0 with dT ≤ c,
+                                  Z T                                             √
+                                                                                               
+                      qT   1                     X          1              qT               −2d
+   EBr log det AT ≤ −    +               EBr                    dt + O 1 +    + qT dT + qT e      .
+                       2   2       0                       o(x)             d
+                                               x∈∂EAt ∩Λ
+
+
+Proof. All points in one cyclic orbit impose the same contact equation ⟨Bx, x⟩ = 0 on invariant
+quadratic forms. The contact set is a union of orbits, and summing 1/o(x) over an orbit gives
+one. The common kernel of the contact equations in the q-dimensional space Q therefore has
+the claimed dimension.
+   For a fixed nonzero x, the quadratic variation of At [x] is at most
+
+                                       t∥Π(x ⊗ x)∥2HS = tβ(x)2 ∥x∥4 .
+
+The scalar martingale reflection bound used by Klartag and AGZ consequently bounds its contact
+probability by twice the Gaussian tail occurring in Kt . On the event
+                                                         √
+                                    ∥At − a0 Id ∥op ≤ Cop dt,
+
+every possible contact belongs to Rt . Summing the fixed-vector estimate with weight 1/o(x)
+proves the second assertion on this event. Its complement has probability at most e−2d , while a
+lattice-free ellipsoid has at most 2(2d − 1) lattice points on its boundary [5, Appendix A]; this
+gives the e−cd remainder.
+    The Itô calculation for log det At takes place in the Euclidean space Q. The inverse-closed
+property of (12) ensures A−1  t ∈ Q. If {Bj } is an orthonormal basis of the active space FAt , its
+second-order contribution is
+                            1X                           1
+                          −      Tr(A−1      −1                −2
+                                      t Bj At Bj ) ≤ − ∥At ∥op dim FAt .
+                            2                            2
+                              j
+
+
+
+
+                                                       16
+                           mean zero. On the preceding operator-norm event, a0 = 1 + O(d−1 )
+The stochastic integral has√
+and ∥At ∥−2
+         op = 1 + O(d
+                      −1 + dt); on its complement use 0 ≤ dim F
+                                                               At ≤ q. Time integration gives
+
+                                 Z T                                 √
+                                                                                  
+                             1                                qT               −2d
+          EBr log det AT ≤ −           EBr dim FAt dt + O 1 +    + qT dT + qT e      .
+                             2    0                            d
+Insert the dimension estimate. The existence and positivity of the contact-preserving process
+and the integrability needed here are exactly the fixed-subspace arguments of Klartag and AGZ;
+the only new bookkeeping is the displayed exact orbit count.
+
+
+9    Completion of the proof
+Let Elattices denote expectation over the finite Construction-A ensemble from Lemma 6.1, and
+let the superscript gen mean that the sum is restricted to vectors of full rational support. Define
+the contact-growth rate
+                                               d(2q + d)
+                                         γ=              .
+                                               8(d + 2)
+The radial shell calculation of AGZ and Lemma 8.1 give, for the generic full rational support,
+                                                             K γt
+                                         Elattices Ktgen ≤     e
+                                                             M
+uniformly up to the stopping time below. Here are the parameter checks. For a direction ω, the
+AGZ radial change of variables bounds the normalized shell integral by
+                                        √     d2 t
+                                                              
+                                                             2
+                           exp (1 + O( dt))        ∥Π(ω ⊗ ω)∥HS .
+                                               8
+The exponent is                                √
+                                        (1 + O( dt))γt F (ω)2
+                                                             √
+with F from Lemma 8.1. Now reff ≍ R, log(M q) = O(log d) = o( R), and the radial error
+contributes                               √ 
+                             O (log d)3/2 / R = o(1)
+
+to the exponent. Thus Lemma 8.1 applies with λ = (1 + o(1))γt. The supportwise mean
+Lemma 6.1 supplies the factor 1/M , since full-support vectors have orbit M .
+    By Lemma 7.1, the complete singular-support contribution is at most e−cR for a universal
+c > 0; we abbreviate such a bound by e−Ω(R) . Choose the terminal time
+                                                      
+                                           −1       Mγ
+                                    T = γ log
+                                                    K0
+with K0 a sufficiently large absolute constant. Then
+                                              Z T
+                                                           1
+                                    Elattices     Kt dt <     .
+                                               0          100
+The same supportwise mean gives expected nonzero-vector count less than
+
+                                 (1 − 1/d)d + e−Ω(R) < e−1 + o(1)
+
+in the initial ball.
+    For each fixed d, the family of supports is finite. On each support use the indicator of the
+initial ball and the compactly supported, Riemann-integrable function obtained by integrating
+its Kt -summand over 0 < t < T . We may therefore take the auxiliary prime ideals in Lemma 6.1
+
+                                                   17
+sufficiently large that the finite Construction-A ensemble is simultaneously as close to all these
+limits as desired. Markov’s inequality and the union bound e−1 + 1/10 < 1 then select one
+cyclically invariant lattice Λ for which the initial ball is free and
+                                       Z T
+                                                            1
+                                             Kt (Λ) dt ≤      .
+                                        0                  10
+
+     Run the process of Proposition 8.3. The integrated expected orbit contact count is O(1), so
+
+                                                       qT
+                                 EBr log det AT ≤ −       + O(1).
+                                                        2
+Indeed qT = O(log d), dT = O(log d/R) = o(1), and hence the explicit error in Proposition 8.3 is
+                                                r       !
+                                   log d          log d
+                           O 1+          + log d          = O(1).
+                                     d              R
+
+Some realization consequently yields a lattice-free ellipsoid E with
+
+                                      vol(E)
+                                             ≫ (M γ)q/(4γ) .
+                                        vd
+Now
+                                  q   2q(d + 2)
+                                    =           = 1 − O(R−1 ),
+                                 4γ   d(2q + d)
+and log(M γ) = O(log d) = o(R). Hence
+
+                                        vol(E) ≫ M q vd .
+
+From (13) and d = CR + a,
+                                                   M
+                                            M q ≫ d2  .
+                                                   C
+The translates of E/2 form a lattice packing; after a linear change of variables,
+
+                                                   M −d
+                                        ∆L
+                                         d ≫d
+                                             2
+                                                     2 .
+                                                   C
+Finally apply (10). This proves Theorem 1.2.
+
+
+10      Concluding remarks
+The exponent κ was chosen conservatively. Optimizing the prime blocks or the one-factor interval
+changes it, but no optimization is needed for an unbounded all-dimensional improvement. The
+structural point is the strict tensorized support margin: it makes the exact-dimension residue
+and all small-orbit strata exponentially negligible at the growing module rank.
+    The Construction-A step is deliberately finite. It avoids any appeal to a mean-value theorem
+on a reducible homogeneous arithmetic space, and follows the established philosophy of Loeliger,
+Gaborit–Zemor [4], Moustrou, and Campello.
+
+
+References
+ [1] J. Abuya, N. P. Gargava, and Y. Zhao, Stochastically evolving ellipsoids with symmetries,
+     arXiv:2606.05105v2, 2026.
+
+
+                                                 18
+[2] T. M. Apostol, Resultants of cyclotomic polynomials, Proc. Amer. Math. Soc. 24 (1970),
+    457–462.
+
+[3] A. Campello, Random ensembles of lattices from generalized reductions, IEEE Trans. Inform.
+    Theory 64 (2018), 5231–5239.
+
+[4] P. Gaborit and G. Zemor, On the construction of dense lattices with a given automorphism
+    group, Ann. Inst. Fourier 57 (2007), 1051–1062.
+
+[5] B. Klartag, Lattice packing of spheres in high dimensions using a stochastically evolving
+    ellipsoid, arXiv:2504.05042v2, 2026.
+
+[6] H.-A. Loeliger, Averaging bounds for lattices and linear codes, IEEE Trans. Inform. Theory
+    43 (1997), 1767–1773.
+
+[7] P. Moustrou, On the density of cyclotomic lattices constructed from codes, Int. J. Number
+    Theory 13 (2017), 1261–1274.
+
+
+
+
+                                             19
+

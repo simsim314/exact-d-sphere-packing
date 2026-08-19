@@ -1,0 +1,10 @@
+tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+article/build/
+article/*.aux
+article/*.log
+article/*.out
+experiments/runs/

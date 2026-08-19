@@ -1,0 +1,152 @@
+\section{Selecting a stopping time and a good lattice}
+
+Proposition~\ref{prop:avgK} suggests choosing the stopping time so that its
+averaged contact bound remains small while $NrT$ is as large as possible.
+Increase $C_{\ref{prop:avgK}}$ if necessary so that
+$C_{\ref{prop:avgK}}\ge1$, and set
+\begin{equation}
+        T=\frac8{Nr}\log\left(\frac{mNr}{800C_{\ref{prop:avgK}}}\right).
+\label{eq:chosen-time}
+\end{equation}
+For all sufficiently large integers $m$, this time is positive and lies in
+the range of Proposition~\ref{prop:avgK}.  Moreover,
+\[
+        \frac1m\int_0^T\exp(Nrt/8)\,dt
+        \le\frac1{100C_{\ref{prop:avgK}}}.
+\]
+We now select a lattice for which the corresponding integral is small.  Apart
+from the arithmetic lattice ensemble, this is the same selection argument
+used by Klartag~\cite[proof of Proposition~5.1]{Klartag}.
+
+\begin{proposition}[Good lattice]\label{prop:good-lattice}
+For all sufficiently large integers $m$, there exists a $\mu_m$-stable
+lattice $\Lambda\subset V_\R$ of covolume $\vol(B_N)$ such that $a_0\Id$ is
+$\Lambda$-free and
+\[
+        \int_0^T K_t(\Lambda)\,dt\le\frac1{10}.
+\]
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:avgK} gives
+\[
+        \E_{\Lambda_g}K_t(\Lambda_g)
+        \le \frac{C_{\ref{prop:avgK}}}{m}\exp(Nrt/8).
+\]
+This holds for every $0<t\le T$.
+Extend $K_t$ by zero at $t=0$.  Since $\Lambda_g=g\OK^r$, the map
+$(g,t)\mapsto K_t(\Lambda_g)$ is nonnegative and Borel: locally after lifting
+from the quotient to $\operatorname{SL}_r(K_\infty)$, it is a
+countable sum of nonnegative Borel functions indexed by
+$\OK^r\setminus\{0\}$.  Hence Tonelli's theorem gives
+\[
+        \E_{\Lambda_g}\int_0^T K_t(\Lambda_g)\,dt
+        =\int_0^T\E_{\Lambda_g}K_t(\Lambda_g)\,dt
+        \le \frac{C_{\ref{prop:avgK}}}{m}\int_0^T
+        \exp\left(\frac{Nrt}{8}\right)\,dt
+        \le \frac{C_{\ref{prop:avgK}}}{m}\cdot\frac8{Nr}
+        \exp\left(\frac{NrT}{8}\right)=\frac1{100}.
+\]
+Thus
+\begin{equation}
+        \E_{\Lambda_g}\int_0^T K_t(\Lambda_g)\,dt\le\frac1{100}.
+\label{eq:Ksmallavg}
+\end{equation}
+
+By Theorem~\ref{thm:siegel},
+\[
+        \E_{\Lambda_g}
+        \#\{0\ne x\in\Lambda_g:\|x\|\le1-1/N\}
+        =(1-1/N)^N<e^{-1}.
+\]
+Thus the probability that the closed ball of radius $1-1/N$ contains a nonzero
+lattice point is at most $e^{-1}$.  By Markov's inequality
+and~\eqref{eq:Ksmallavg},
+\[
+        \Prob\left(\int_0^T K_t(\Lambda_g)\,dt>\frac1{10}\right)
+        \le\frac1{10}.
+\]
+Since $e^{-1}+1/10<1$, there exists a $\mu_m$-stable lattice $\Lambda$ of
+covolume $\vol(B_N)$ such that
+\[
+        \{0\ne x\in\Lambda:\|x\|\le1-1/N\}=\varnothing
+\]
+and
+\begin{equation}
+        \int_0^T K_t(\Lambda)\,dt\le\frac1{10}.
+\label{eq:goodK}
+\end{equation}
+For this lattice, the ball $\{x:\|x\|<1-1/N\}$ is $\Lambda$-free.  Since
+$a_0=(1-1/N)^{-2}$, this ball is $\calE_{a_0\Id}$, so $a_0\Id$ is
+$\Lambda$-free.
+
+\end{proof}
+
+We now complete the proof of the main technical result,
+Theorem~\ref{thm:arithmetic-lattice}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic-lattice}]
+Let $\Lambda$ be the lattice selected in Proposition~\ref{prop:good-lattice},
+and run the process of Proposition~\ref{prop:process} from $A_0=a_0\Id$ up to
+the time $T$ defined in~\eqref{eq:chosen-time}.  We have
+\[
+        NT=\frac8r\log\left(\frac{mNr}{800C_{\ref{prop:avgK}}}\right)=o(1).
+\]
+Thus $a_0-C_{\ref{lem:opnorm}}\sqrt{NT}>0$ for all sufficiently large $m$, so the
+shell $R_t$ and Lemma~\ref{lem:contact-vs-K} are valid for every $0<t\le T$;
+the endpoint $t=0$ is irrelevant for the time integral.
+
+By Lemma~\ref{lem:contact-vs-K} and~\eqref{eq:goodK},
+\begin{equation}
+        \int_0^T\E
+        \frac{|\partial\calE_{A_t}\cap\Lambda|}{m}\,dt
+        \le 2\int_0^T K_t(\Lambda)\,dt
+        +Te^{-c_{\ref{lem:contact-vs-K}}N}
+        =O(1).
+\label{eq:Cint}
+\end{equation}
+
+Using~\eqref{eq:Cint} in Proposition~\ref{prop:det-drift}, we obtain, for all
+sufficiently large $m$,
+\[
+        \E\log\det A_T
+        \le -\frac{NrT}{4}+O(1).
+\]
+Since
+\[
+        \frac{NrT}{2}=4\log\left(\frac{mNr}{800C_{\ref{prop:avgK}}}\right)
+        =4\log(mNr)+O(1),
+\]
+we have
+\[
+        \E\log\det A_T
+        \le -2\log(mNr)+O(1).
+\]
+The random variable $\log\det A_T$ is integrable by the argument in
+Proposition~\ref{prop:det-drift}.  Hence at least one Brownian realization
+satisfies
+\[
+        \log\det A_T\le -2\log(mNr)+O(1),
+\]
+and hence
+\begin{equation}
+        \det A_T=O\left((mNr)^{-2}\right).
+\label{eq:detfinal}
+\end{equation}
+The ellipsoid
+\[
+        E=\calE_{A_T}=\{x:A_T[x]<1\}
+\]
+satisfies $E\cap\Lambda=\{0\}$ by construction.  The final conversion from a
+determinant bound to a large lattice-free ellipsoid is immediate.  Its
+volume is
+\[
+        \vol(E)=\det(A_T)^{-1/2}\vol(B_N).
+\]
+By~\eqref{eq:detfinal},
+\[
+        \vol(E)
+        \ge cmNr\vol(B_N).
+\]
+This proves the theorem.
+\end{proof}

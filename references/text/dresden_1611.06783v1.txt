@@ -1,0 +1,997 @@
+                                                       CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY
+
+                                                     BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+arXiv:1611.06783v2 [math.NT] 9 Jan 2017
+
+
+
+
+                                                  Abstract. The nth cyclotomic polynomial Φn (x) is the minimal polynomial of an nth prim-
+                                                  itive root of unity. Hence Φn (x) is trivially zero at primitive nth roots of unity. Using ﬁnite
+                                                  Fourier analysis we derive a formula for Φn (x) at the other roots of unity. This allows one
+                                                  to explicitly evaluate Φn (e2πi/m ) with m ∈ {3, 4, 5, 6, 8, 10, 12}. We use this evaluation with
+                                                  m = 5 to give a simple reproof of a result of Vaughan (1975) on the maximum coeﬃcient (in
+                                                  absolute value) of Φn (x). We also obtain a formula for Φ′n (e2πi/m )/Φn (e2πi/m ) with n 6= m,
+                                                  which is eﬀectively applied to m ∈ {3, 4, 6}. Furthermore, we compute the resultant of two
+                                                  cyclotomic polynomials in a novel very short way.
+
+
+                                                                                      1. Introduction
+                                             The study of cyclotomic polynomials Φn has a long and venerable history1. In this paper
+                                          we mainly focus on two aspects: values at roots of unity and heights. These two aspects
+                                          are related. In order to explain the connection we have to recall the notion of height. Let
+                                          f (x) = a0 + a1 x + a2 x2 + . . . + ad xd be a polynomial of degree d = deg f . Then its height
+                                          H(f ) is deﬁned as H(f ) = max0≤j≤d |aj |. Now if z is on the unit circle, then for n > 1 we
+                                          obviously have
+                                                                                 P
+                                                                                    0≤j≤d |an (j)|    |Φn (z)|   |Φn (z)|
+                                          (1)                 An := H(Φn ) ≥                       ≥           ≥          ,
+                                                                                      d+1            ϕ(n) + 1      n
+                                                           P
+                                          where Φn (x) = dj=0 an (j)xj and d = deg Φn = ϕ(n), with ϕ Euler’s totient function. This
+                                          inequality shows that if we can pinpoint any z on the unit circle for which |Φn (z)| is large,
+                                          then we can obtain a non-trivial lower bound for An (cf. Bzdȩga [3]).
+                                             In this paper we show that there is an inﬁnite sequence of integers n such that |Φn (zn )| is
+                                          large, with zn an appropriately chosen primitive ﬁfth root of unity. It is easy to deduce (see
+                                          the proof of Theorem 33) that for this sequence log log An ≥ (log 2 + o(1))log n/log log n as
+                                          n tends to inﬁnity, which reproves a result of Vaughan [17]. The inﬁnite sequence is found
+                                          using Theorem 1, our main result.
+                                             We evaluate Φn (e2πi/m ) for m ∈ {1, 2, 3, 4, 5, 6} and every n ≥ 1 in, respectively, Lemmas
+                                          4, 7, 23, 24, 28 and 25. For m ∈ {1, 2} these results are folklore and we recapitulate them
+                                          for the convenience of the reader. For m ∈ {3, 4, 6} the results were obtained by Motose [14],
+                                          but they need some small corrections (for details see the beginning of Section 5). We reprove
+                                          these results using a diﬀerent method which has the advantage of reducing the number of cases
+                                          being considered. Using a computer algebra package we veriﬁed our results for n ≤ 5000. We
+                                          note that the ﬁeld Q(e2πi/m ) is of degree at most 2 if and only if m ∈ {1, 2, 3, 4, 6}.
+                                             Our main result expresses Φn (ξm ), with ξm an arbitrary primitive mth root of unity, in
+
+                                            Date: August 2016.
+                                            Mathematics Subject Classification (2000). 11N37, 11Y60
+                                            1Even involving poems, e.g. I. Schur’s proof of the irreducibility of Φ (x) set to rhyme [5, pp. 38-41].
+                                                                                                                   n
+                                                                                                 1
+2            BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+terms of the set of Dirichlet characters modulo m. This result allows one to explicitly evaluate
+Φn (ξm ) also for m ∈ {5, 8, 10, 12} (values of m not covered in the literature so far).
+Theorem 1. Let n, m > 1 be coprime integers. By G(m) we denote the multiplicative group
+                 b
+modulo m and by G(m) = Hom((Z/mZ)∗ , C∗ ) the set of Dirichlet characters modulo m. For
+        b
+all χ ∈ G(m) let                     X
+                                                         g
+                          Cχ (ξm ) =       χ(g) log(1 − ξm ),
+                                         g∈G(m)
+where we take the logarithm with imaginary part in (−π, π]. Then
+                                                                   
+                                    1   X                 Y
+                 Φn (ξm ) = exp             Cχ (ξm )χ(n) (1 − χ(p)) .
+                                  ϕ(m)
+                                           b
+                                         χ∈G(m)              p|n
+
+   The theorem is especially easy to use if G(m) b   only consists of the trivial and quadratic
+                                               ∗
+characters. This occurs precisely if (Z/mZ) is a direct product of cyclic groups of order two.
+It is elementary to classify those m and one ﬁnds that m ∈ {1, 2, 3, 4, 6, 8, 12, 24}.
+   A variant of Theorem 1 for Φ′n (ξm )/Φn (ξm ) is also obtained (Theorem 31). It is used to
+evaluate Φ′n (ξm )/Φn (ξm ) for m ∈ {3, 4, 6}.
+   Kronecker polynomials are monic products of cyclotomic polynomials and a monomial. For
+them some of our results can be applied (see Section 8).
+   A question related to computing Φn (ξm ) is that of determining its degree as an algebraic
+integer. This was considered in extenso by Kurshan and Odlyzko [9]. Their work uses Gauss
+and Ramanujan sums, the non-vanishing of Dirichlet L-series at 1, and the construction of
+Dirichlet characters with special properties.
+
+                                      2. Preliminaries
+   We recall some relevant material on cyclotomic ﬁelds as several of our results can be re-
+formulated in terms of cyclotomic ﬁelds. Most books on algebraic number theory contain a
+chapter on cyclotomic ﬁelds, for the advanced theory see, e.g., Lang [10]. Furthermore we
+consider elementary properties of self-reciprocal polynomials and the (generalized) Jordan
+totient function.
+   The results in Section 2.6 and Lemma 14 in Section 2.7 are our own, but given their el-
+ementary nature they have been quite likely observed before. The proof of Theorem 9 is
+new.
+                                                                     c
+2.1. Important notation. We write double exponents not as ab , but as (a)∧ bc in those
+cases where we think it enhances the readability.
+   Throughout we use the letters p and q to denote primes. For a natural number n we will
+refer to the exponent of p in the prime factorization of n by νp (n), i.e., pνp (n) k n.
+   A primitive nth root of unity is a complex number z satisfying z n = 1, but not z d = 1
+for any d < n. We let ξn denote any primitive nth root of unity. It is of the form ζnj with
+1 ≤ j ≤ n, (j, n) = 1 and ζn = e2πi/n .
+2.2. Cyclotomic polynomials. In this section we recall some material on cyclotomic poly-
+nomials we will need later in the paper. For proofs see, e.g., Thangadurai [16].
+   A deﬁnition of the nth cyclotomic polynomial is
+                                          Y
+(2)                         Φn (x) =             (x − ζnj ) ∈ C[x].
+                                     1≤j≤n, (j,n)=1
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                            3
+
+
+It is monic of degree ϕ(n), has integer coeﬃcients and is irreducible over Q. In Q[x] we have
+the factorization into irreducibles
+                                               Y
+(3)                                   xn − 1 =    Φd (x).
+                                                     d|n
+
+By Möbius inversion we obtain from this that
+                                          Y
+(4)                              Φn (x) =   (xd − 1)µ(n/d) ,
+                                              d |n
+
+with µ the Möbius function.
+  Lemma 2 and Corollary 3 summarize some further properties of Φn (x).
+Lemma 2. We have
+a) Φpn (x) = Φn (xp ) if p | n;
+b) Φpn (x) = Φn (xp )/Φn (x) if p ∤ n;
+c) Φn (x) = xϕ(n) Φn (1/x) for n > 1.
+Corollary 3. We have
+                                     
+                                           ϕ(n) Φ (x)
+                                     (−1)        2n                 if 2 ∤ n;
+                            Φn (−x) = (−1)ϕ(n) Φn/2 (x)              if 2 k n;
+                                     
+                                     
+                                       Φn (x)                        if 4 | n.
+2.3. Calculation of Φn (±1). The evaluation of Φn (1) is a classical result. For completeness
+we formulate the result and give two proofs of it, the ﬁrst taken from Lang [11, p. 74].
+Lemma 4. We have                        
+                                        
+                                        0             if n = 1;
+                                Φn (1) = p             if n = pe ;
+                                        
+                                        
+                                          1            otherwise,
+with p a prime number and e ≥ 1.
+Proof. By (3) we have
+                                     xn − 1          Y
+(5)                                         =                 Φd (x).
+                                     x−1
+                                                 d|n, d>1
+
+Thus
+                                                Y
+(6)                                      n=                Φd (1).
+                                              d|n, d>1
+
+We see that p = Φp (1). Furthermore,
+                          Q             pf = Φp (1)Φp2 (1) · · · Φpf (1). Hence, by induction
+Φpf (1) = p. We infer that d∈Q, d|n Φd (1) = n, where Q is the set of all prime powers > 1.
+Thus for the composite divisors d of n, we have Φd (1) = ±1. Assume inductively that for
+d | n and d < n we have Φd (1) = 1. Then we see from our product that Φn (1) = 1 too.       
+ The reader might recognize the von Mangoldt function Λ in Lemma 4. Recall that the von
+Mangoldt function Λ is deﬁned as
+                                   (
+                                    log p if n = pe , e ≥ 1;
+                            Λ(n) =
+                                    0     otherwise.
+In terms of the von Mangoldt function we can reformulate Lemma 4 in the following way.
+4             BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+Lemma 5. We have Φ1 (1) = 0. For n > 1 we have Φn (1) = eΛ(n) .
+    We will give a reproof of this lemma in which the von Mangoldt function arises naturally.
+Proof of Lemma 5. By Möbius inversion the identity (6) for all n > 1 determines
+                                                                           P          Φm (1)
+uniquely for all m > 1. This means that it is enough to verify that log n = d|n, d>1 Λ(d) for
+                                                              P
+all n > 1. Since Λ(1) = 0 it is enough to verify that log n = d|n Λ(d) for all n > 1. This is
+a well known identity in elementary prime number theory.                                   
+                                                        P
+   The Prime Number Theorem in the equivalent form n≤x Λ(n) ∼ x yields in combination
+with Lemma 5 the following proposition.
+Proposition 6. The Prime Number Theorem is equivalent with the statement that
+                           X
+                                log(Φn (1)) ∼ x, x → ∞.
+                                 2<n≤x
+
+  In a similar vein, Amoroso [1] considered a variant h of the Mahler measure and established
+                      Q
+that the estimate h( n≤x Φn ) ≪ x1/2+ǫ for every ǫ > 0 is equivalent with the Riemann
+Hypothesis.
+2.4. Calculation of Φn (−1). Once one has calculated Φn (1), the evaluation of Φn (−1) fol-
+lows on invoking Corollary 3.
+Lemma 7. We have                        
+                                        
+                                         −2         if n = 1;
+                                        
+                                        0           if n = 2;
+                              Φn (−1) =
+                                        
+                                         p          if n = 2pe ;
+                                        
+                                        
+                                          1          otherwise.
+with p a prime number and e ≥ 1.
+Remark 8. It is also possible to prove this lemma along the lines of the proof of Lemma 4,
+see Motose [14].
+2.5. Cyclotomic fields. Several of the results in this paper can be rephrased in terms of
+cyclotomic ﬁelds. A ﬁeld is said to be cyclotomic if it is of the form Q[x]/(Φm (x)) for some
+m ≥ 1. It is isomorphic to Q(ζm ) which is the one obtained by adjoining ζm to Q. It satisﬁes
+[Q(ζm ) : Q] = deg Φm = ϕ(m) and has Z[ζm ] as its ring of integers.
+   A ﬁeld automorphism σ of Q(ζm ) is completely determined by the image of ζm . This has
+                                                      j
+to be root of unity of order m and hence σ(ζm ) = ζm     with 1 ≤ j ≤ m and (j, m) = 1. It
+follows that Gal(Q(ζm )/Q) ∼          ∗
+                           = (Z/mZ) and that the norm of an algebraic number α in Q(ζm )
+satisﬁes
+                                                 Y
+(7)                          NQ(ζm )/Q (α) =               σj (α),
+                                               1≤j≤m,(j,m)=1
+                                                              j
+where σj denotes the automorphism that sends ζm to ζm           . It also follows that Φm (x), the
+minimal polynomial of ζm , satisﬁes (2).
+                                   j
+   Let (j, m) = 1. We have Φn (ζm    ) = Φn (σj (ζm )) = σj (Φn (ζm )) and so in order to compute
+      j                                                                                         j
+Φn (ζm  ) it is enough to compute Φn (ζm ). In particular if and only if one of the values Φn (ζm )
+is rational, then all of them are equal.
+   Let k be an integer. On combining (7) and (2) we infer that
+(8)                               NQ(ζm )/Q (k − ζm ) = Φm (k).
+                          CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                                        5
+
+
+   The resultant of two monic polynomials f and g having roots α1 , . . . , αk , respectively
+β1 , . . . , βl is given by
+                                      k Y
+                                      Y l              k
+                                                       Y
+                            ρ(f, g) =     (αi − βj ) =   g(αi ).
+                                              i=1 j=1                        i=1
+In particular it follows from (2) that
+                                                               Y
+                                                                                   j
+(9)                                 ρ(Φm , Φn ) =                             Φn (ζm ).
+                                                        1≤j≤m, (j,m)=1
+
+E. Lehmer (1930) [12], Diederichsen (1940) [7], Apostol (1970) and Louboutin (1997) [13] all
+computed the resultant of cyclotomic polynomials (see also Sivaramakrishnan [15, Chapter
+X]). More recently Dresden (2012) [8] gave yet another proof. Here we present a very short
+new proof.
+Theorem 9. If n > m > 1, then
+                         (
+                           pϕ(m)              if n/m = pk for some prime p and k ≥ 1;
+           ρ(Φn , Φm ) =
+                           1                  otherwise.
+Proof. Assume that n > m > 1. Then there exist a prime p such that νp (n) > νp (m). Put
+n = N pe and m = M pf with p ∤ M, N . Obviously e > f ≥ 0.
+  Note that by the Chinese Remainder Theorem every primitive residue j modulo m can be
+uniquely written as
+                                  j ≡ apf + bM (mod m),
+where a and b are primitive residues respectively modulo        f
+                                                     Q M Q and pQ. We will use this fact.
+In order to make the notation shorter we will write j , a and b for the product over
+primitive residues respectively modulo m, M and pf .
+  First we consider the case M 6= N . We have
+                                                     jp          e
+                          Y                   Y ΦN (ζM pf
+                                                          )                  Y ΦN (ζ jpe−f )
+                                    j                                               M
+          ρ(Φn , Φm ) =        Φn (ζm )=                    jp e−1       =                jp   e−f −1
+                           j                   j       ΦN (ζM pf
+                                                                 )           j       ΦN (ζM             )
+                                                   e       e−f                                           !ϕ(pf )
+                          YY                  ap +bM p
+                                         ΦN (ζM                  )            Y ΦN (ζ ape )
+                                                                                     M
+                     =                    ap   e−1 +bM pe−f −1
+                                                                         =                 ap   e−1                = 1.
+                           a    b    ΦN (ζM                          )           a    ΦN (ζM          )
+  For M = N we need to replace the quotients by their limits. Using the L’Hôpital rule and
+the substitution j ≡ apf + bM , we obtain
+                                                           e            ′                  ape
+                            j                  ΦN (z p )        ϕ(pe ) ΦN (ζM )
+                       Φn (ζm ) = lim                e−1   = pζ M             e−1 .
+                                            j Φ (z p
+                                         z→ζm  N         )            Φ′ (ζ ap )      N   M
+ After taking the product over all primitive a modulo m, the derivatives cancel out. So for
+M = N we have
+                             Y Y aϕ(pe )                          P
+                                                      ϕ(pe )ϕ(pf ) a a
+               ρ(Φn , Φm ) =      (pζM     ) = pϕ(m) ζM                = pϕ(m) ,
+                                     a    b
+                               P
+where we used that M |             a a for M       > 2. If M = 2 then ζM = −1, p > 2 and ϕ(pe ) is
+even.                                                                                           
+Corollary 10. Let n > m > 1. The algebraic integer Φn (ζm ) is not a unit in Z[ζm ] if and
+only if n/m is a prime power.
+6             BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+2.6. Self-reciprocal polynomials. A polynomial f of degree d is said to be self-reciprocal
+if f (x) = xd f (1/x). If f (x) = −xd f (1/x), then f is said to be anti-self-reciprocal. Lemma 2c
+says that Φn is self-reciprocal for n ≥ 2. Note that Φ1 is anti-self-reciprocal.
+Lemma 11. Let f ∈ R[x] be a self-reciprocal polynomial. Then for |z| = 1 we have
+                                                           deg f
+                                       f (z) = ±|f (z)|z     2      .
+If f ∈ R[x] is an anti-self-reciprocal polynomial, then for |z| = 1 we have
+                                                            deg f
+                                       f (z) = ±i|f (z)|z     2     .
+Proof. Let d = deg f . If f is self-reciprocal and |z| = 1 we have f (z) = z d f (1/z) = z d f (z).
+Multiplying both sides by f (z) and taking the square root we obtain the ﬁrst claim.
+   If f is anti-self-reciprocal and |z| = 1 we have f (z) = −z d f (1/z) = −z d f (z) and the proof
+is analogous.                                                                                    
+    The behaviour of a self-reciprocal f and its ﬁrst derivative at ±1 is easily determined.
+Proposition 12. Let f be a polynomial of degree d ≥ 1.
+Suppose that f is self-reciprocal.
+a) We have f ′ (1) = f (1)d/2;
+b) If 2 ∤ d, then f (−1) = 0. If 2 | d, then f ′ (−1) = −f (−1)d/2.
+Suppose that f is anti-self-reciprocal.
+a) We have f (1) = 0;
+b) If 2 | d, then f (−1) = 0. If 2 ∤ d, then f ′ (−1) = −f (−1)d/2.
+Proof. If f is self-reciprocal, then f (z) = z d f (1/z). If f is anti-self-reciprocal we have f (z) =
+−z d f (1/z). Diﬀerentiating both sides and substituting z = ±1 gives the result.                    
+  The next result concerns the behaviour of self-reciprocal polynomials in roots of unity other
+than ±1.
+Lemma 13. Let f ∈ Z[x] be a self-reciprocal polynomial of even degree d and m ∈ {3, 4, 6}.
+      −d/2
+Then ξm f (ξm) is an integer.
+                                                                                         −d/2
+Proof. For any m with ϕ(m) = 2 the ﬁeld Q(ξm ) is quadratic. Hence we can write ξm f (ξm ) =
+                                                                                      −1 =
+a + bξm with a and b integers. Since by assumption f is self-reciprocal we have a + bξm
+ d/2   −1 ) = ξ −d/2
+ξm f (ξm        m    f (ξm ) = a + bξm . Hence b = 0 and the result follows.              
+
+2.7. The (generalized) Jordan totient function. Let k ≥ 1 be an integer. The kth Jordan
+totient function is deﬁned by
+                                         X n
+                                Jk (n) =   µ( )dk .
+                                              d
+                                                 d |n
+As Jk is a Dirichlet convolution of multiplicative functions, it is itself multiplicative. One has
+                                                Y        1
+                                    Jk (n) = nk    (1 − k ).
+                                                        p
+                                                  p |n
+
+  Given a character χ and an integer k ≥ 0 we deﬁne
+                                           X n
+(10)                           Jk (χ; n) =   µ( )dk χ(d).
+                                                d
+                                                d |n
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                               7
+
+
+Since Jk (χ; ·) is a Dirichlet convolution of multiplicative functions, it is a multiplicative func-
+tion itself. The next lemma
+                        Q      demonstrates that it is an analogue of the Jordan totient function.
+Recall that rad(n) = p |n p is the radical, sometimes also called the squarefree kernel, of n.
+
+Lemma 14. Let χ be a character modulo m and k ≥ 0 an integer. We have
+               Y                                      k         Y
+                   k(e−1)    e−1 k                n           n
+   Jk (χ; n) =   p        χ(p )(p χ(p) − 1) =            χ           (pk χ(p) − 1).
+               e
+                                                rad(n)      rad(n)
+                p kn                                                                p |n
+                                       Q          k
+If n is squarefree, then Jk (χ; n) =       p |n (p χ(p) − 1). If (m, n) = 1, then
+                                                        Y       χ(p)
+                                                                        
+                                                    k
+                               Jk (χ; n) = χ(n)n               1− k         .
+                                                                  p
+                                                        p |n
+
+Proof. The proof follows by the usual arguments from the elementary theory of arithmetic
+functions.                                                                            
+
+                  3. Cyclotomic values in arbitrary roots of unity
+   Let us consider two positive integers n, m with n > 1 and m ≥ 1. In this section we present
+general facts about the value Φn (ξm ). Clearly Φn (ξm ) = 0 if and only if n = m. Hence we
+study the case n 6= m.
+   The next result is due to Kurshan and Odlyzko [9, Corollary 2.3]. We give a simpler reproof
+of it (suggested to us by Peter Stevenhagen).
+Lemma 15. Let n ≥ 2. The cyclotomic value Φn (ξm ) is non-zero and real if and only if
+m | ϕ(n).
+
+Proof. The number Φn (ξm ) is real if and only if Φn (ξm ) = Φn (ξm ) = Φn (ξm   −1 ). By the
+                                                                       −ϕ(n)
+self-reciprocity of Φn we see that this is equivalent with Φn (ξm ) = ξm     Φn (ξm ), which is
+equivalent with n = m or m|ϕ(n). On noting that n ∤ ϕ(n) and Φn (ξm ) = 0 if and only if
+n = m, the proof is completed.                                                               
+                                                                                ϕ(n)/2
+  Lemma 11 shows that for n ≥ 2 we have Φn (ξm ) = ±|Φn (ξm )|ξm           . The next result
+shows that the sign is given by (−1)ϕ(n/m;n) , where ϕ(x; n) is the number of positive integers
+j ≤ x with (j, n) = 1.
+                      j                                                                           ϕ(n)/2
+Lemma 16. Write ξm = ζm . For n ≥ 2 we have Φn (ξm ) = (−1)ϕ(nj/m;n) |Φn (ξm )|ξm                          .
+Proof. Let us consider the function g(t) = e−itϕ(n)/2 Φn (eit ) with t ∈ [0, 2π). The self reci-
+procity of Φn ensures that g(t) is invariant under conjugation and hence real. Note that g is
+diﬀerentiable. Furthermore, the set of roots of g equals {2πj/n : 1 ≤ j < n, (j, n) = 1}. All
+of the roots are simple. Since g(0) = Φn (1) > 0 we infer that g(t) = (−1)ϕ(nt/(2π);n) |Φn (eit )|,
+which by substituting t = 2πj/m yields the result.                                              
+                               j
+Corollary 17. Write ξm = ζm      . In case Φn (ξm ) ∈ {−1, 1} for some n ≥ 2, then we have
+Φn (ξm ) = (−1)ϕ(nj/m;n)+jϕ(n)/m .
+                   j                                                                     ϕ(n)/2
+Proof. Write ξm = ζm . If Φn (ξm ) ∈ {−1, 1}, then Φn (ξm ) = (−1)ϕ(nj/m;n) ξm   . By Lemma
+                                                                     ϕ(n)/2
+15 we obtain that m | ϕ(n). The result now follows on noting that ξm        = (−1)jϕ(n)/m . 
+8            BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+Lemma 18. Let us assume that there exists p ≡ 1 (mod m) and k ≥ 1 such that n = pk n′
+with p ∤ n′ .
+a) If n′ 6= m, then Φn (ξm ) = 1.
+b) If n′ = m, then Φn (ξm ) = p.
+
+Proof.
+                           k         k−1                                p
+a) We have Φn (x) = Φn′ (xp )/Φn′ (xp ) due to Lemma 2. By noting that ξm = ξm it follows
+that
+                                                           p         k
+                                                     Φn′ (ξm )
+                                     Φn (ξm ) =          p       k−1
+                                                                             = 1.
+                                                   Φn′ (ξm               )
+b) We apply L’Hôpital’s rule and obtain
+                                                        k
+                                                     p −1 ′   p              k
+                                                 pk ξm   Φm (ξm )
+                               Φn (ξm ) =           k−1 −1
+                                                    p                  p         k−1
+                                                                                           = p.                     
+                                              pk−1 ξm            Φ′m (ξm               )
+
+  A version of Lemma 18 has already been stated by Motose [14, Section 4]. Nonetheless, it
+contains a mistake since his lemma claims that Φn (ξm ) = 1 for case b).
+
+Lemma 19. Let us assume that there exists p ≡ −1 (mod m) and k ≥ 1 such that n = pk n′
+with p ∤ n′ .
+                                  (−1)k
+a) If n′ = 1, then Φn (ξm ) = −ξm         .
+                              (−1)k ϕ(n′ )                                            ϕ(n)/2
+b) If n′ 6= m, then Φ
+                   n (ξm ) = ξm            . Furthermore, if n′ ≥ 3, then Φn (ξm ) = ξm      .
+                                      k
+                                 (−1) ϕ(m)
+       ′
+c) If n = m, then Φn (ξm ) = −pξm             .
+
+Proof.
+a) By (3) we have
+                                                             p   k
+                                                            ξm −1
+                                          Φpk (ξm ) =        k−1
+                                                             p
+                                                                                 .
+                                                            ξm           −1
+                                                        p        k           (−1)k
+Assertion a) is easily established on noting that ξm      = ξm .
+                            p k       p k−1
+b) We have Φn (x) = Φn′ (x )/Φn′ (x         ). In light of the self-reciprocity of Φn′ we ﬁnd that
+                                                       
+                                                  (−1)k
+                                         Φ n′ ξm
+                                                             (−1)k ϕ(n′ )
+                                                          = ξm
+                            Φn (ξm ) =               k+1
+                                                                           .
+                                                 (−1)
+                                        Φ n′ ξm
+
+Furthermore, if n′ ≥ 3, then ϕ(n)/2 = pk−1 (p − 1)ϕ(n′ )/2 ≡ (−1)k ϕ(n′ ) (mod m).
+c) L’Hôpital’s rule yields
+                                         k
+                                      p −1 ′   p     k                                              (−1)k
+                                  pk ξm   Φm (ξm )                       2(−1)k             Φ′m (ξm         )
+                  Φn (ξm ) =         pk−1 −1         pk−1
+                                                                     = pξm                       (−1)k+1
+                                                                                                                .
+                               pk−1 ξm         Φ′m (ξm    )                                Φ′m (ξm       )
+
+Assertion c) follows on diﬀerentiating the equality Φm (z) = z ϕ(m) Φm (1/z) giving rise to
+                                     k                  k                                    k+1
+                          Φ′m (ξm
+                                (−1)       (−1) (ϕ(m)−2) ′
+                                     ) = −ξm                 (−1)
+                                                        Φm (ξm                                     ).               
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                             9
+
+
+                              4. The values - general method
+  In this section we present a general method of computing Φn (ξm ). Our ﬁrst step is to
+reduceQto the case where m is coprime to n. In order to do this, we write n = n1 n2 , where
+n1 = pe kn, p ∤ m pe is the largest divisor of n which is coprime to m. By the equations of
+Lemma 2 and by an induction on n2 we have
+                                            Y
+                                                      d µ(n2 /d)
+(11)                             Φn (ξm ) =     Φn1 (ξm )        .
+                                              d |n2
+
+For small n2 this formula is quite eﬀective.
+  Therefore throughout this section we assume that m, n > 1 are coprime.
+Proof of Theorem 1. Note that log(1 − ξmd ) considered as a function d is periodic with period
+
+m and so it can be treated as a function G(m) → C. It follows that
+                                           1     X
+                                   d
+                          log(1 − ξm )=               Cχ (ξm )χ(d).
+                                         ϕ(m)
+                                                        b
+                                                      χ∈G(m)
+
+We ﬁnd that log Φn (ξm ), up to a multiple of 2πi, equals
+                    X n                        1     X
+                                      d
+                        µ( ) log(1 − ξm )=                Cχ (ξm )J0 (χ; n).
+                           d                ϕ(m)
+                     d |n                                 b
+                                                        χ∈G(m)
+
+The proof is completed by invoking Lemma 14 with k = 0.                                     
+Remark 20. A character χ may be omitted if there exists a prime p | n for which χ(p) = 1.
+In particular, the principal character may be omitted. It makes computing Φn (ξm ) using
+Theorem 1 a less daunting task.
+   If we wish only to compute |Φn (ξm )|, then in addition we may omit all characters χ satis-
+fying χ(−1) = −1, since for such characters we have
+                         1 X                     g                    −g
+                                                                          
+              Cχ (ξm ) =          χ(g) log(1 − ξm  ) + χ(−g) log(1 − ξm  ) ∈ iR.
+                         2
+                            g∈G(m)
+
+Corollary 21. Let (m, n) = 1 and n > 1.
+a) If n has any prime divisor q congruent to 1 modulo m, then Φn (ξm ) = 1.
+b) If m ∈ {3, 4, 6} and n has no prime divisor congruent to 1 modulo m then
+                                Φn (ξm ) = −(ξm ) ∧ (−(−2)ω(n)−1 ).
+Proof.                          Q
+a) As χ(p) = χ(1) = 1 we have p|n (1 − χ(p)) = 0, so Φn (ξm ) = e0 = 1.
+b) Note that there is only one non-principal character χ and that it satisﬁes χ(−1) = −1.
+          Q
+Therefore p|n (1 − χ(p)) = 2ω(n) and Cχ (ξm ) = log(1 − ξm ) − log(1 − ξm−1 ). It follows that
+
+                                                             
+                     1                          −1       ω(n)
+    Φn (ξm ) = exp     (log(1 − ξm ) − log(1 − ξm ))χ(n)2       = −(ξm ) ∧ (−(−2)ω(n)−1 ),
+                     2
+as desired.                                                                                 
+Corollary 22. Let m ∈ {5, 8, 10, 12} and n > 1 be coprime with m. Suppose that n has no
+prime divisor ±1 (mod m). Then
+                            log |Φn (ξm )| = (−1)Ω(n)−1 2ω(n)−1 log |γm |,
+10           BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+where                      
+                           
+                           1 + ξm                       if m = 5;
+                                        2
+                       γm = 1 + ξ m + ξ m                if m ∈ {8, 10};
+                           
+                                       2 + ξ3 + ξ4
+                             1 + ξm + ξm     m    m      if m = 12.
+Proof. The only non-principal character for which Cχ (ξm ) has non-zero real part is the qua-
+dratic character χ. We have ℜCχ (ξm ) = −2 log |γm | and by Theorem 1
+                                        1                 Y
+                      log |Φn (ξm )| = − (log |γm |) χ(n)  (1 − χ(p)).
+                                        2
+                                                          p|n
+
+The assumption on n we made implies that χ(p) = −1 for all p | n and hence χ(n) = (−1)Ω(n)
+       Q
+and so p|n (1 − χ(p)) = 2ω(n) .                                                         
+
+               5. Cyclotomic values in roots of unity of low order
+   In this section we apply the obtained results in order to easily compute Φn (ζm ) for m ∈
+{3, 4, 5, 6}. For m ∈ {3, 4, 6} these values have already been computed by Motose [14]. How-
+ever, some of the results in Section 3 allow us to provide shorter proofs. For m ∈ {1, 2} the
+computation is folklore and it was discussed in Section 2.3.
+   In [14] there are some inaccuracies. As we mention in Section 3 in part (1) of the ﬁrst
+lemma one has also to require that m 6= l. This oversight leads to the incorrect assertion in
+Proposition 3 that if p ≡ 1 (mod 3) for some prime divisor p of m, then Φn (ζ3 ) = 1. This is
+false as Φ3pk (ζ3 ) = p. A similar remark applies to Proposition 4, where Φ6pk (ζ6 ) = p, rather
+than 1 as claimed. In the statement of Proposition 3 part (2) one has to read l + k instead of
+l + k − 1. As the proof is carried out correctly, this is a typo. As consequence of the typo in
+Proposition 3, the exponent in case (6) in Proposition 4 is computed to be l + s + k instead
+of l + s + k − 1.
+
+5.1. Calculation of Φn (i). Lemma 18 and Lemma 19 reduce the number of possible cases.
+Hence it is not diﬃcult to establish the following result.
+Lemma 23. We have Φn (i) = 1 except for the cases listed in the table below.
+                                       n           Φn (i)
+                                       1           i−1
+                                       2           i+1
+                                       4            0
+                                     4pk            p
+                                        k
+                                       p3        (−1)k+1 i
+                                     2p3 k        (−1)k i
+                              pk3 q3l , 2pk3 q3l    −1
+Here p, p3 and q3 are primes such that p3 6= q3 and p3 ≡ q3 ≡ 3 (mod 4). Furthermore, k and
+l are arbitrary positive integers.
+Proof. The ﬁrst three entries of the table follow by direct computation and hence we may
+assume that n 6= 1, 2, 4.
+• In case 4 | n we have Φn (i) = Φn/2 (−1) and, by applying Lemma 7, Φn (i) is seen to equal
+  p if n = 4pk and 1 otherwise.
+• In case 4 ∤ n, we separately consider three subcases:
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                11
+
+
+  a) The integer n has a prime factor p ≡ 1 (mod 4).
+     By Lemma 18 we have Φn (i) = 1.
+  b) The integer n is odd and has no prime factor p ≡ 1 (mod 4).
+     Thus we can write n = q1e1 · · · qrer with qj ≡ 3 (mod 4) and ej ≥ 1 for every 1 ≤ j ≤ r.
+     By Lemma 19 it follows that Φn (i) = (−1)e1 +1 i if r = 1, Φn (i) = −1 if r = 2 and
+     Φn (i) = 1 otherwise.
+  c) The integer n is even and has no prime factor p ≡ 1 (mod 4).
+     Note that Φn (i) = Φn/2 (−i) = Φn/2 (i) and hence the result follows from subcase b).
+Since we have covered all cases, the proof is concluded.                                        
+
+
+5.2. Calculation of Φn (ζ3 ).
+
+Lemma 24. We have Φn (ζ3 ) = 1 except for the cases listed in the table below.
+                                                 n          Φn (ζ3 )
+                                                 1          ζ3 − 1
+                                                 3             0
+                                               3pk             p
+                                                qk          −1/ζ
+                                               3q k          −qζ
+                                    q1e1 . . . qrer , r ≥ 2  1/ζ
+                                       e1         e
+                                   3q1 . . . qr , r ≥ 2
+                                                    r
+                                                               ζ
+Here p 6≡ 2 (mod 3) is a prime. The integers q and q1 , . . . , qr are primes congruent to 2
+modulo 3 with r ≥ 2 and q1 , . . . , qr distinct. Furthermore, k and e1 , . . . , er are arbitrary
+positive integers and ζ = (ζ3 )∧ (−1)s with s = Ω(n) − ω(n) = Ω(n/rad(n)).
+
+Proof. The ﬁrst two entries of the table follow by direct computation and hence we may
+assume that n 6= 1, 3.
+• In case 9 | n we have Φn (ζ3 ) = Φn/3 (1) by invoking Lemma 2. This yields 3 if n is a power
+  of 3 and 1 otherwise.
+• In case 9 ∤ n we separately consider three subcases:
+   a) The integer n has a prime factor p ≡ 1 (mod 3).
+      Lemma 18 yields Φn (ζ3 ) = p if n = 3pk and 1 otherwise.
+   b) The integer n has no prime factor p ≡ 1 (mod 3) and 3 ∤ n.
+      Thus we can write n = q1e1 · · · qrer with qj ≡ 2 (mod 3) and ej ≥ 1 for every 1 ≤ j ≤ r.
+      We distinguish two cases:
+      r = 1. By Lemma 19a it follows that Φqe1 (ζ3 ) = −(ζ3 )∧ (−1)s−1 = −1/ζ.
+                                                  1
+      r ≥ 2. On applying Lemma 19b we obtain Φn (ζ3 ) = (ζ3 )∧ (−1)s+1 = 1/ζ.
+   c) The integer n has no prime factor p ≡ 1 (mod 3) and 3 | n.
+      Note that Φn (ζ3 ) = Φn/3 (1)/Φn/3 (ζ3 ) as a consequence of Lemma 2. Hence the result
+      follows from the subcase b) and Lemma 4.                                                
+
+
+5.3. Calculation of Φn (ζ6 ). In our computation of Φn (ζ6 ) we make freely use of the fact
+that −ζ3 = ζ6−1 .
+
+Lemma 25. We have Φn (ζ6 ) = 1 except for the cases listed in the table below.
+12            BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+                                                    n                    Φn (ζ6 )
+                                                    1                      ζ3
+                                                    2                    ζ6 + 1
+                                                    3                     2ζ6
+                                                    6                       0
+                                                   6p k                     p
+                                                   2q k                    −ζ
+                                                   6q k                  −q/ζ
+                               e1
+                              q1 . . . qr r (different from 2 and 2q k )
+                                        e                                   ζ
+                                e1       e                            k
+                             3q1 . . . qr (different from 6 and 6q )
+                                           r
+                                                                          1/ζ
+Here p is 3 or a prime number congruent to 1 modulo 6. The integers q and q1 , . . . , qr are
+2 or primes congruent to 5 modulo 6 with r ≥ 1 and q1 , . . . , qr distinct. Furthermore k
+and e1 , . . . , er are arbitrary positive integers and ζ = (ζ3 )∧ (−1)s with s = Ω(n) − ω(n) =
+Ω(n/rad(n)).
+Proof. The ﬁrst four entries of the table follow by direct computation and hence we may
+assume that n 6= 1, 2, 3, 6.
+• In case ν3 (n) ≥ 2 we have Φn (ζ6 ) = Φn/3 (−1), which yields 3 if n = 6 · 3k and 1 otherwise.
+• In case ν3 (n) ≤ 1 we separately consider three subcases:
+   a) The integer n has a prime factor p ≡ 1 (mod 6).
+      By Lemma 18 we obtain p if n = 6pk and 1 otherwise.
+   b) The integer n has no prime factor p ≡ ±1 (mod 6).
+      There are two possibilities:
+         i) n = 2k+1 . We have Φn (ζ6 ) = Φn/2 (ζ3 ) = −(ζ3 )∧ (−1)k = −ζ.
+        ii) n = 6 · 2k . We have Φn (ζ6 ) = Φn/2 (ζ3 ) = −2(ζ3 )∧ (−1)k+1 = −2/ζ.
+   c) The integer n has no prime factor p ≡ 1 (mod 6) and it has a prime factor q ≡ −1
+      (mod 6).
+      There are three possibilities:
+         i) n = q k . Lemma 19a yields Φn (ζ6 ) = −(ζ6 )∧ (−1)k = ζ.
+        ii) n = q k n′ with 1 < n′ 6= 6 and q ∤ n′ . Lemma 19b implies Φn (ζ6 ) = (ζ6 )∧ ((−1)k ϕ(n′ )).
+                                                                                           ϕ(n′ )
+            Thus we have Φ2qk (ζ6 ) = −ζ. Let us assume n′ > 2. Now we compute ζ6                 .
+                               ϕ(n′ )   ϕ(n′ )/2                ′      ′
+            – If 3 ∤ n′ , then ζ6     = ζ3       = (ζ3 )∧ (−1)Ω(n )−ω(n )+1 and Φn (ζ6 ) = ζ.
+                                   ′
+                                ϕ(n )       ′
+                                         ϕ(n /3)                 ′     ′
+            – If 3 | n′ , then ζ6     = ζ3       = (ζ3 )∧ (−1)Ω(n )−ω(n ) and Φn (ζ6 ) = 1/ζ.
+       iii) n = 6q k . We have Φn (ζ6 ) = Φn/3 (−1)/Φn/3 (ζ6 ) = −q/ζ.                              
+Lemma 26. Let m ∈ {1, 2, 3, 4, 6} and n > m be integers. Then
+                                 (
+                                   p if n/m = pk is a prime power;
+                  |Φn (ξm )| =
+                                   1 otherwise.
+Proof. For m = 1, 2 the result follows by Lemma 4, respectively Lemma 7. So we may assume
+that m ∈ {3, 4, 6} (and so n > m ≥ 3). Since deg Φn = ϕ(n) is even for n ≥ 4, it follows
+                                ϕ(n)/2
+by Lemma 13 that Φn (ζm ) = ζm         a, with a an integer. Letting the Galois automorphisms
+of Q(ζm )/Q act on both sides of this identity we see that |Φn (ξm )| is an integer that is
+independent of the speciﬁc choice of ξm . The result now follows from Theorem 9 and the
+identity (9).                                                                               
+Remark 27. Lemma 26 can also be deduced from Lemmas 4, 7, 23, 24 and 25.
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                  13
+
+
+5.4. Calculation of Φn (ζ5 ). We use Corollary 22 and Lemma 16 to compute Φn (ζ5 ). One
+can also compute Φn (ζm ) for m ∈ {8, 10, 12} by a similar procedure. Nonetheless, the number
+of possible cases signiﬁcantly increases for those values of m.
+Lemma 28. We have Φn (ζ5 ) = 1 except for the cases listed in the table below.
+                       n                                Φn (ζ5 )
+                        1                               ζ5 − 1
+                        5                                  0
+                     5p   k                                p
+                      qk                           −(ζ5 )∧ (−1)k
+                q k n1 , q ∤ n1                 (ζ5 )∧ ((−1)k ϕ(n1 ))
+                                              ϕ(n)/2
+                      n2        (−1)ϕ(n/5;n) ζ5      |1 + ζ5 |∧ ((−1)Ω(n)+1 2ω(n)−1 )
+                     5n1                          e 1 ) /Φn1 (ζ5 )
+                                                    Λ(n
+
+Here p is 5 or a prime number congruent to 1 modulo 5 and q is a prime congruent to −1
+modulo 5. The integers n1 , n2 ≥ 2 are not divisible by 5 and have the property that
+• p′ 6≡ 1 (mod 5) for every prime p′ dividing n1 ;
+• p′ 6≡ ±1 (mod 5) for every prime p′ dividing n2 .
+Furthermore, k is an arbitrary positive integer.
+Proof. The ﬁrst two entries of the table follow by direct computation and hence we may
+assume that n 6= 1, 5.
+• In case ν5 (n) ≥ 2 we have Φn (ζ5 ) = Φn/5 (1), which yields 5 if n = 5k+1 and 1 otherwise.
+• In case ν5 (n) = 0 we separately consider three subcases:
+   a) The integer n has a prime factor p ≡ 1 (mod 5).
+      By Lemma 18 we obtain p if n = 5pk and 1 otherwise.
+   b) The integer n has no prime factor p ≡ 1 (mod 5) and it has a prime factor q ≡ −1
+      (mod 5). There are two possibilities:
+         i) n = q k . Lemma 19a yields Φn (ζ5 ) = −(ζ5 )∧ (−1)k .
+        ii) n = q k n′1 with q ∤ n′1 . Lemma 19b implies Φn (ζ5 ) = (ζ5 )∧ ((−1)k ϕ(n′ )).
+   c) The integer n has no prime factor p ≡ ±1 (mod 5).
+      Corollary 22 shows |Φn (ζ5 )| = |1+ζ5 |∧ ((−1)Ω(n)+1 2ω(n)−1 ). The value Φn (ζ5 ) is obtained
+      by Lemma 16.
+• In case ν5 (n) = 1 we have Φn (ζ5 ) = Φn/5 (1)/Φn/5 (ζ5 ) = eΛ(n/5) /Φn/5 (ζ5 ).                 
+
+                      6. The logarithmic derivative fn (z) of Φn (z)
+  In this section we consider the logarithmic derivative fn (z) of Φn (z). Thus
+                                                                Φ′n (z)
+                                 fn (z) = (log Φn (z))′ =               .
+                                                                Φn (z)
+   If we compute fn (ξm ), then we can use the value Φn (ξm ) to obtain Φ′n (ξm ). First, we
+calculate fn (±1) with elementary methods. Later, we apply the ideas presented in Section
+4 to develop a general method for computing fn (ζm ) when (n, m) = 1. Note that as a
+consequence of (11) we can reduce the computation
+                                          Q           of fn (ζm ) to the case when n and m are
+coprime. Indeed for n = n1 n2 , where n1 = pe kn, p ∤ m pe , we have
+                                              X
+                                                                    d
+(12)                             fn (ξm ) =           µ(n2 /d)fn1 (ξm ).
+                                              d |n2
+14             BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+     This method will be used to easily obtain fn (ζm ) for m ∈ {3, 4, 6}.
+Lemma 29. We have fn (1) = ϕ(n)/2 for n > 1 and fn (−1) = −ϕ(n)/2 for every n 6= 2.
+Proof. The proof follows from applying Lemma 12 with f = Φn and d = ϕ(n).                                    
+Corollary 30. We have
+                                                                     
+                  
+                  1                   if n = 1;                      
+                                                                      1                       if n = 2;
+           ′                                                  ′
+          Φn (1) = pϕ(n)/2             if n = pe ;           Φn (−1) = −pϕ(n)/2                if n = pe ;
+                  
+                                                                     
+                                                                      
+                    ϕ(n)/2             otherwise.                       −ϕ(n)/2                otherwise.
+                                                                 b
+Theorem 31. Let us assume that n, m > 1 are coprime. For all χ ∈ G(m) put
+                                       X ξ −1 ξm g
+                                              m
+                            cχ (ξm ) =           g χ(g).
+                                            1 − ξm
+                                                     g∈G(m)
+
+Then
+                                         n      X                      Y             χ(p)
+                        fn (ξm ) = −                    cχ (ξm )χ(n)         (1 −         ).
+                                       ϕ(m)                                           p
+                                                b
+                                              χ∈G(m)                   p|n
+
+Proof. Logarithmic diﬀerentiation of (4) yields
+                                           X n  dz d−1
+                                fn (z) = −      µ          .
+                                                  d 1 − zd
+                                                      d |n
+              d−1 /(1 − ξ d ) of variable d can be treated as a function G(m) → C. Therefore
+The function ξm          m
+for all d | n we have
+                                    d−1
+                                   ξm        1               X
+                                       d
+                                         =                       cχ (ξm )χ(d).
+                                  1 − ξm   ϕ(m)
+                                                          b
+                                                        χ∈G(m)
+Applying this to the above formula on fn we obtain
+                     1   X              X n              1  X
+      fn (ζm ) = −             cχ (ξm )  µ( )dχ(d) = −        cχ (ξm )J1 (χ; n).
+                   ϕ(m)                    d           ϕ(m)
+                              b
+                            χ∈G(m)            d |n                                 b
+                                                                                 χ∈G(m)
+
+The proof is completed by invoking Lemma 14 with k = 1.                                                      
+Corollary 32. Set m ∈ {3, 4, 6} and n > 1 coprime. We have
+                                                                  
+                             ϕ(n)                 1 + ξ m
+                                                           Y p + 1
+                  fn (ξm ) =        1 − (−1)Ω(n− )                 ,
+                             2ξm                   1 − ξm    p−1
+                                                                        p | n−
+
+where n−    is the product of the prime powers pk k n with p ≡ −1 (mod m).
+Proof. In case m ∈ {3, 4, 6} there are precisely two characters: the principal character χ1 and
+the non-principal character χ2 . A simple computation gives
+                                           −1
+                                      1 − ξm                                          −1
+                                                                                 1 + ξm
+                                                  −1
+                        cχ1 (ξm ) =           = −ξm  ,           cχ2 (ξm ) =             .
+                                      1 − ξm                                     1 − ξm
+Theorem 31 yields
+                                −1 Y
+                               ξm        1          −1
+                                               1 + ξm           Y     χ2 (p)
+                  fn (ξm ) =      n  (1 − ) −            nχ2 (n) (1 −        ),
+                                2        p    2(1 − ξm )                p
+                                      p|n                                     p |n
+                        CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                15
+
+
+which is easily rewritten in the desired way by noting that χ2 (n) = (−1)Ω(n− ) .               
+
+                                 7. The result of Vaughan
+  We use Corollary 22 to give an alternative proof of the following theorem by Vaughan [17].
+Theorem 33. Let An denote the height of Φn . There exist infinitely many integers n for
+which
+                                                     log n
+                       log log An ≥ (log 2 + o(1))           .
+                                                   log log n
+Proof. Let x be large and n be a product of all primes p ≤ x satisfying p ≡ ±2 (mod 5). By
+two equivalent versions of the prime number theorem for arithmetic progressions we have
+                                          X                  x
+                             log n =                 log p ∼ ,
+                                                             2
+                                      p≤x, p≡±2      (mod 5)
+
+respectively
+                                              X                        x
+                             ω(n) =                            1∼           .
+                                                                    2 log x
+                                      p≤x, p≡±2      (mod 5)
+It follows that log log n ∼ log x and so
+                                                      log n
+(13)                                       ω(n) ∼
+                                                    log log n
+as x (and hence n) tends to inﬁnity. Recall that by Corollary 22 we have
+                             log |Φn (ξ5 )| = (−2)ω(n)−1 log |1 + ξ5 |.
+One checks that there is a primitive ﬁfth root of unity ζ for which log |1 + ζ| > 0, but also
+one for which log |1 + ζ| < 0. Thus we can choose a primitive ﬁfth root of unity zn for which
+log |Φn (zn )| > 0. By Corollary 22 and the asymptotic equality (13) we infer that there is an
+x0 such that for all x ≥ x0 the corresponding n satisﬁes log |Φn (zn )| > log n. It follows that
+for x ≥ x0 (and hence n) tending to inﬁnity the asymptotic inequality
+                                                     
+                                           |Φn (zn )|                      log n
+                    log log An ≥ log log                = (log 2 + o(1))
+                                              n                          log log n
+holds true, where the ﬁrst inequality is a consequence of (1).                                  
+
+                       8. Application to Kronecker polynomials
+  A Kronecker polynomial is a monic polynomial with integer coeﬃcients having all of its roots
+on or inside the unit disc. The following result of Kronecker relates Kronecker polynomials
+with cyclotomic polynomials.
+Lemma 34 (Kronecker, 1857; cf. [6]). If f is a Kronecker polynomial with f (0) 6= 0, then
+all roots of f are actually on the unit circle and f factorizes over the rationals as a product of
+cyclotomic polynomials.
+   By this result and the fact that cyclotomic polynomials are monic and irreducible we can
+factorize a Kronecker polynomial f (x) into irreducibles as
+                                               Y
+(14)                                f (x) = xe    Φd (x)ed ,
+                                                    d∈D
+with e ≥ 0, D a ﬁnite set and each ed ≥ 1.
+16             BARTLOMIEJ BZDȨGA, ANDRÉS HERRERA-POYATOS AND PIETER MOREE
+
+
+Corollary 35. Let f be a Kronecker polynomial with f (0) 6= 0. Let k be such that Φk1 k f . If
+k is even, then f is self-reciprocal, otherwise f is anti self-reciprocal.
+Proof. Recall that Φ1 is anti self-reciprocal and Φd is self-reciprocal for d ≥ 2.                        
+     In light of Corollary 35 one can apply the results of Section 2.6 to Kronecker polynomials.
+Proposition 36. Let f be a Kronecker polynomial with f (0) 6= 0. Then
+a) f (1) ≥ 0.
+b) If f (1) 6= 0, then f (−1) ≥ 0. Furthermore, if f (−1) > 0, then f (x) > 0 for all x ∈ R.
+Proof.
+a) We have f (1) ≥ 0 by (14) and Lemma 4.
+b) If f (1) 6= 0, then 1 6∈ D. We have Φn (−1) ≥ 0 for every n > 1 by Lemma 7. Hence we
+obtain f (−1) ≥ 0. Furthermore, if f (−1) > 0, then 2 6∈ D. Let x ∈ R. We have Φn (x) > 0
+for every n > 2 and, consequently, f (x) > 0.                                          
+   Using Lemma 34 and the results of Section 5 one can obtain some information about the
+factorization and the values of Kronecker polynomials.
+Lemma 37. Let m ∈ {1, 2, 3, 4, 6}. Suppose that f is of the form (14) and, moreover, satisfies
+min D > m. Then
+                         Y                              X               
+           |f (ξm )| =            |Φd (ξm )|ed = exp           ed Λ(d/m) ∈ Z>0 .
+                                d∈D                           d∈D, m|d
+                           m|d, Λ(d/m)6=0
+
+     The following result is a reformulation of the latter, but with D assumed to be unknown.
+Lemma 38. Let f be a Kronecker polynomial and m ∈ {1, 2, 3, 4, 6}. Let us also assume that
+f (ζd ) 6= 0 for every d ≤ m. Then |f (ξm )| is an integer and each of its prime factors q is
+contributed by a divisor Φd of f with d = mq t for some t ≥ 1.
+   These lemmas are easily proved on using Lemma 26 and weaker versions of them have
+already been applied to cyclotomic numerical semigroups [4].
+
+Acknowledgement. We acknowledge helpful discussions with Peter Stevenhagen (mathemat-
+ical content, presentation) and Lola Thompson (presentation, English) of earlier versions of
+this paper. In particular, Peter Stevenhagen sketched the third author how to compute the
+resultant of two cyclotomic polynomials by purely algebraic number theoretical means. In
+this paper we presented another proof staying closer to the basic deﬁnitions (Theorem 9). We
+also thank Hendrik Lenstra for pointing out some glitches in an earlier version.
+   A substantial part of this paper was written during a one month internship in the autumn
+of 2016 of the second author at the Max Planck Institute for Mathematics in Bonn. He would
+like to thank the third author for the opportunity given and the staﬀ for their hospitality.
+He would also like to acknowledge the third author and Pedro A. Garcı́a-Sánchez for their
+teachings and guidance.
+
+                                              References
+ [1] F. Amoroso, Algebraic numbers close to 1 and variants of Mahler’s measure, J. Number Theory 60 (1996),
+     80–96.
+ [2] T.M. Apostol, Resultants of cyclotomic polynomials, Proc. Amer. Math. Soc. 24 (1970), 457–462.
+ [3] B. Bzdȩga, On a generalization of Beiter Conjecture, Acta Arith. 173 (2016), 133–140.
+ [4] E.-A. Ciolan, P. Garcı́a-Sánchez, and P. Moree, Cyclotomic numerical semigroups, SIAM J. Discrete Math.
+     30 (2016), 650–668.
+                          CYCLOTOMIC POLYNOMIALS AT ROOTS OF UNITY                                        17
+
+
+ [5] H. Cremer, Carmina mathematica und andere poetische Jugendsünden. 7. Auﬂ., Aachen: Verlag J. A.
+     Mayer (1982).
+ [6] P.A. Damianou, Monic polynomials in Z[x] with roots in the unit disc, Amer. Math. Monthly, 108 (2001),
+     253–257. Amer. Math. Monthly 109 (2002), 217–234.
+ [7] F.-E. Diederichsen, Über die Ausreduktion ganzzahliger Gruppendarstellungen bei arithmetisher
+     Äquivalenz, Abh. Math. Sem. Hansischen Univ. 13 (1940), 357–412.
+ [8] G. Dresden, Resultants of cyclotomic polynomials, Rocky Mountain J. Math. 42 (2012), 1461–1469.
+ [9] R.P. Kurshan and A.M. Odlyzko, Values of cyclotomic polynomials at roots of unity, Mathematica Scan-
+     dinavica 49 (1981), 15–35.
+[10] S. Lang, Cyclotomic fields I and II. Combined second edition. With an appendix by Karl Rubin. Graduate
+     Texts in Mathematics 121, Springer-Verlag, New York, 1990.
+[11] S. Lang, Algebraic number theory. Second edition. Graduate Texts in Mathematics 110, Springer-Verlag,
+     New York, 1994.
+[12] E. Lehmer, A numerical function applied to cyclotomy, Bull. Amer. Math. Soc. 36 (1930), 291–298.
+[13] S. Louboutin, Resultants of cyclotomic polynomials, Publ. Math. Debrecen 50 (1997), 75–77.
+[14] K. Motose, On values of cyclotomic polynomials. VIII, Bull. Fac. Sci. Technol. Hirosaki Univ. 9 (2006),
+     15–27.
+[15] R. Sivaramakrishnan, Classical theory of arithmetic functions, Monographs and Textbooks in Pure and
+     Applied Mathematics 26, Marcel Dekker, Inc., New York, 1989.
+[16] R. Thangadurai, On the coeﬃcients of cyclotomic polynomials, Cyclotomic fields and related topics (Pune,
+     1999), Bhaskaracharya Pratishthana, Pune, 2000, 311–322.
+[17] R.C. Vaughan, Bounds for the coeﬃcients of cyclotomic polynomials, Michigan Math. J. 21 (1975), 289–
+     295.
+
+Bartlomiej Bzdȩga
+Faculty of Mathematics and Computer Science, Adam Mickiewicz University, Umultowska 87, 61-614 Poznan,
+Poland.
+e-mail: exul@amu.edu.pl
+Andrés Herrera-Poyatos
+Faculty of Science, University of Granada, Avenida de la Fuente Nueva, 18071 Granada, Spain.
+e-mail: andreshp9@gmail.com
+Pieter Moree
+Max-Planck-Institut für Mathematik, Vivatsgasse 7, D-53111 Bonn, Germany.
+e-mail: moree@mpim-bonn.mpg.de
+

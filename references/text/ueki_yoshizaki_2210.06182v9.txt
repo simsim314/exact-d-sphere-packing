@@ -1,0 +1,1576 @@
+                                                    THE p-ADIC LIMITS OF CLASS NUMBERS IN Zp -TOWERS
+
+                                                                             JUN UEKI AND HYUGA YOSHIZAKI
+
+                                                   Abstract. This article discusses variants of Weber’s class number problem in the spirit
+                                                   of arithmetic topology to connect the results of Sinnott–Kisilevsky and Kionke. Let p be
+                                                   a prime number. We first prove the p-adic convergence of class numbers in a Zp -extension
+                                                   of a global field and a similar result in a Zp -cover of a compact 3-manifold. Secondly, we
+arXiv:2210.06182v9 [math.NT] 15 Jan 2025
+
+
+
+
+                                                   establish an explicit formula for the p-adic limit of the p-power-th cyclic resultants of a
+                                                   polynomial using roots of unity of orders prime to p, the p-adic logarithm, and the Iwasawa
+                                                   invariants. Finally, we give thorough investigations of torus knots, twist knots, and elliptic
+                                                   curves; we complete the list of the cases with p-adic limits being in Z and find the cases
+                                                   such that the base p-class numbers are small and ν’s are arbitrarily large.
+
+
+
+
+                                                                                           Contents
+                                             1. Introduction                                                                                         2
+                                             Acknowledgments                                                                                         4
+                                             2. Global fields                                                                                        4
+                                             3. 3-manifolds                                                                                          6
+                                             4. Alternative proofs                                                                                   7
+                                             5. Cyclic resultants                                                                                    9
+                                             5.1. Signatures                                                                                         9
+                                             5.2. p-adic convergence                                                                                 9
+                                             5.3. Explicit formula                                                                                  10
+                                             6. Knots                                                                                               13
+                                             6.1. Alexander polynomial and Fox–Weber’s formula                                                      13
+                                             6.2. Torus knots                                                                                       14
+                                             6.3. Twist knots                                                                                       15
+                                             6.3.1. Observations for K = 41                                                                         15
+                                             6.3.2. Cases with lim |H1 (Xpn )tor | ∈ Z                                                              16
+                                             6.3.3. Can ν be large with re being small?                                                             18
+                                             6.4. Livingston’s results                                                                              20
+                                             7. Algebraic curves                                                                                    21
+                                             7.1. A formula for function fields                                                                     21
+                                             7.2. Elliptic curves                                                                                   22
+                                             7.2.1. Observations                                                                                    22
+                                             7.2.2. Cases with lim |Cl0 (kElpn )| ∈ Z                                                               23
+                                             7.2.3. Can ν be large with re being small?                                                             25
+                                             References                                                                                             27
+
+                                              2020 Mathematics Subject Classification. Primary 57K10, 11R23, 11R29; Secondary 11G20, 57M10,
+                                           11S05 .
+                                             Key words and phrases. Weber’s class number problem, number field, knot, elliptic curve, p-adic torsion,
+                                           Iwasawa ν-invariant, Iwasawa theory, arithmetic topology.
+                                                                                                 1
+                                      1. Introduction
+   Since the dawn of algebraic number theory, the quest for number fields with trivial class
+numbers has been of great interest. In the early 19th century, C. F. Gauss studied quadratic
+number fields and asked whether there exist infinitely many real quadratic fields with trivial
+class numbers, which is still an open question. Also in the 19th century, H.Weber studied the
+class numbers of cyclotomic Z/2n Z-extensions of Q (cf. [Web86]). So-called Weber’s class
+number problem asks whether the class numbers of cyclotomic Z/pn Z-extensions are trivial
+for arbitrary prime number p. After many years of efforts, this problem is expected to be
+affirmative, nevertheless the assertion is verified only when (p, n) is (2, ≤6), (3, ≤3), (5, ≤2),
+and when 7 ≤ p ≤ 19, n = 1 at this moment (cf. [FKM14, Gra21]).
+   The second author recently approached Weber’s problem using continued fraction expan-
+sions and pointed out that the sequence of the class numbers in the cyclotomic Z2 -extension
+of Q converges in the ring of 2-adic integers Z2 [Yos23, Theorem 5.3]. W. Sinnott also an-
+nounced in 1985 a similar result for a cyclotomic Zp -extension of a CM field and for the
+“minus” class numbers, and Sang-G. Han established an explicit formula [Han91, Theorem
+4] by using an analytic argument. Their results are specific cases of H. Kisilevsky’s theorem
+over any global field, that is, a finite extension of Q or Fp′ (x), p′ being a prime number:
+Theorem A (Theorem 2.1, [Kis97, Corollary 2]). Let kp∞ be a Zp -extension of a global field
+k. Then, the sizes of the class groups C(kpn ), those of the non-p-subgroups C(kpn )non-p , and
+those of the l-torsion subgroups C(kpn )(l) for each prime number l converge in Zp .
+   The growth of p-torsions has been extensively studied in the context of Iwasawa theory.
+This theorem defines a numerical invariant, say, the p-adic class number limn→∞ |C(kpn )non-p |
+of a Zp -extension with any p-torsion growth.
+   It is said that Gauss’s proof of the quadratic reciprocity law using Gauss sums is based
+on his insight into the analogy between knots and prime numbers. In addition, the analogy
+between the Alexander–Fox theory for Z-covers and the Iwasawa theory for Zp -extensions
+has played an important role since the 1960s (cf. [Maz64, Mor12]). A p-adic refinement of
+Alexander–Fox’s theory is of its self-interests, as well as applies to the study of profinite
+rigidity (cf. [Uek18, Uek21c, Liu23]). In this view, we establish the Iwasawa-type formula
+and an analogue of Theorem 2.1 for unbranched Zp -cover of 3-manifolds.
+Theorem B. Let (Xpn → X)n be a Zp -cover of a compact connected 3-manifold X. Then,
+(1) (Theorem 3.2). There exist some λ, µ ∈ Z≥0 and ν ∈ Z such that for every n ≫ 0, the
+size of the p-torsion subgroup satisfies
+                                                           m
+                                   |H1 (Xpn )(p) | = pλn+µp +ν .
+(2) (Theorem 3.1). The sizes of the torsion subgroups H1 (Xpn )tor , those of the non-p torsion
+subgroups H1 (Xpn )non-p , and those of the l-torsion subgroups H1 (Xpn )(l) for each prime
+number l, of the 1st homology groups converge in Zp .
+   By S. Kionke’s theorem [Kio20, Theorem 1.1 (ii)] and the Poincaré duality, the p-adic limit
+value limn→∞ |H1 (Xpn )non-p | coincides with Kionke’s p-adic torsion. In Sections 2 and 3, we
+stick to the homological argument and give proofs to these theorems in a parallel manner.
+Afterward, in Section 4, we state a general proposition and discuss alternative proofs.
+   In several contexts,
+                     Q the size of the n-th layer is calculated by the n-th cyclic resultant
+Res(tn − 1, f (t)) = ζ n =1 f (ζ) of a certain polynomial 0 ̸= f (t) ∈ Z[t]. In order to pursue
+                                                2
+numerical studies, we establish the following theorems on the p-adic limits of cyclic resultants,
+which are detailed versions of [Kis97, Proposition 2]. In the proof, we invoke an elementary
+p-adic number theory and the class field theory with modulus. Let Cp denote the p-adic
+completion of an algebraic closure of the p-adic numbers Qp and fix an embedding Q ,→ Cp .
+Theorem C (Theorem 5.3). Let 0 ̸= f (t) ∈ Z[t]. Then, the p-power-th cyclic resultants
+        n
+Res(tp − 1, f (t)) converge in Zp . The limit value is zero if and only if p | f (1). In any
+               n                                                             n
+case, if Res(tp − 1, f (t)) ̸= 0 for any n, then the non-p-parts of Res(tp − 1, f (t)) converge
+to a non-zero value in Zp . For each prime number l, similar assertions for the l-parts of
+        n
+Res(tp − 1, f (t)) hold.
+                                                                                     Q
+Theorem D (Theorem 5.7, a short version). Suppose p ∤ f (t). Write f (t) = a0 i (t − αi )
+                             Q
+in Q[t] and note that |a0 |αi |p >1 αi |p = 1. Let ξ and ζi denote the unique roots of unity
+                                      Q
+of order prime to p satisfying |a0 |αj |p >1 αj − ξ|p < 1 and |αi − ζi |p < 1 for each i with
+|αi |p = 1. Then
+                             n
+                                                                         Y
+                 lim Res(tp − 1, f (t)) = (−1)p degf +#{i | |αi |p <1} ξ   (ζi − 1)
+                n→∞
+                                                                    i; |αi |p =1
+                                                            pn
+holds in Zp . In addition, the non-p part of Res(t − 1, f (t)) converges to
+                                                 Y               Y
+                  (−1)p degf +#{i | |αi |p <1} ξ   (ζi − 1) p−ν
+                                                           
+                                                                       log αi
+                                            i; |αi |p =1,          i; |αi |p =1,
+                                            |αi −1|p =1            |αi −1|p <1
+
+           Q log denotes the p-adic logarithm and ν ∈ Z∪{∞} is Iwasawa’s invariant defined
+in Zp , where
+    −ν
+by p = i;|αi −1|p <1 | log αi |p . If all αi ’s with |αi − 1|p < 1 are sufficiently close to 1, then
+pν = |f (1)|−1
+            p holds.
+
+   In the cases of Zp -covers of knots, Fox–Weber’s formula asserts that the cyclic resultants of
+the Alexander polynomials coincide with the sizes of torsion subgroups of the 1st homology
+groups. We calculate the p-adic limits of |H1 (Xpn )tor | for the Zp -covers of torus knots Ta,b
+and twist knots J(2, 2m) to establish Propositions 6.3, 6.8, 6.10, completing the table of
+the cases with the p-adic limits being in Z. Moreover, we give a systematic study of the
+Iwasawa ν-invariants and answer the following question (Propositions 6.12, 6.17): Find
+Zp -covers (Xepn → Xe )n with e ∈ Z>0 of twist knots J(2, 2n) such that the base p-class
+numbers |H1 (Xe )(p) | are small and ν’s are arbitrary large. In Subsection 6.4, we discuss
+several possible analogues of Weber’s problem for knots; we remark Livingston’s results in
+[Liv02] and point out further problems in view of the Sato–Tate conjecture.
+   In the cases of constant Zp -extensions of function fields, the cyclic resultants of the Frobe-
+nius polynomials coincide with the sizes of the degree zero divisor class groups. In Section
+7, we recollect basic facts of function fields, state an analogue of Fox–Weber’s formula for
+constant extensions of function fields (Proposition 7.2), and study elliptic curves over finite
+fields. We point out conditions for the p-adic limit value being 0 and 1 using the notions
+of supersingular primes and anomalous primes, as well as complete the list of the cases with
+the p-adic limits being in Z (Proposition 7.8, 7.10). We also give a systematic study of
+the Iwasawa ν-invariant and answer the following question (Propositions 7.12, 7.13): Find
+constant Zp -extensions (kepn /ke )n with e ∈ Z>0 of the function field of elliptic curves over
+Fl such that the base p-class numbers |Cl0 (ke )(p) | are small and ν’s are arbitrarily large.
+                                                    3
+   Note that we have intentionally kept our materials to the very basic, such as torus knots,
+twist knots, and elliptic curves, to raise questions in a broad scope. Our results in this article
+were initially announced by the authors at several conferences in 2021–2022. This article
+contains a detailed revisiting of Kisilevsky’s short article [Kis97]. Our numerical study of the
+p-adic limits gives explicit examples of Kionke’s p-adic torsions introduced in [Kio20]. Recent
+related works are due to A. Gothandaraman [G.23] and M. Ozaki [Oza22] (See Remarks 5.4
+and 4.2). In addition, C. Deninger points out that there would exist a common generalization
+of our work and his [Den20].
+
+Acknowledgments. The authors would like to express their sincere gratitude to Cristopher
+Deninger, Yoshinosuke Hirakawa, Teruhisa Kadokami, Tomokazu Kashio, Hershy Kisilevsky,
+Satoshi Kumabe, Moemi Matsumoto, Daichi Matsuzuki, Tomoki Mihara, Yasushi Mizusawa,
+Manabu Ozaki, Makoto Sakuma, Shin-ichiro Seki, Jordan Schettler, and the anonymous
+referee of the journal for useful information and fruitful conversations. We dedicate this
+article to Toshie Takata. The first and second authors have been partially supported by
+JSPS KAKENHI Grant Number JP19K14538 and 22J10004 respectively.
+
+                                       2. Global fields
+   A number field is a finite extension of Q. A function field is a finite extension of the
+rational function field Fp′ (x) of one variable over a finite field Fp′ , p′ being a prime number.
+A global field is a number field or a function field. For a global field k, let C(k) denote
+the ideal class group Cl(k) if k is a number field, and the degree-zero divisor class group
+Cl0 (k) if k is a function field. Note that C(k) is always a finite group. We regard C(k) as
+a multiplicative group. For any finite abelian group G and a prime number l, let G(l) and
+Gnon-p denote the l-torsion subgroup and non-p torsion subgroup of G respectively. The size
+of a finite set X is written as |X|. A Zp -extension   kp∞ of a global field k is a direct system
+(kpn )n of Z/pn Z-extensions or its union n kpn . The following theorem was initially proved
+                                           S
+by Kisilevsky [Kis97, Corollary 2]. We note that although Kisilevsky’s proof is short and
+clear, we here give our original proof with a purpose.
+Theorem 2.1. Let kp∞ be a Zp -extension of a global field k. Then, the sizes of the class
+groups C(kpn ), those of the non-p-subgroups C(kpn )non-p , and those of the l-torsion subgroups
+C(kpn )(l) for each prime number l converge in Zp .
+Proof. It is well-known (see Remark 2.2 below) that for any n ≫ 0, the class field theory
+yields that |C(kpn−1 )| divides |C(kpn )|. Hence the sequence |C(kpn )(p) | is a constant for n ≫ 0
+or it converges to 0 in Zp . Thus, it suffices to prove for each prime number l ̸= p and n ∈ Z>0
+the congruence formula of relative class numbers
+(2.1)                         |C(kpn )(l) |/|C(kpn−1 )(l) | ≡ 1 mod pn .
+Define the relative norm map Nr : C(kpn ) → C(kpn−1 ) : [a] 7→ p−1         τi
+                                                                    Q
+                                                                      i=0 a , where τ is a generator
+of Gal(kpn /kpn−1 ) ∼
+                    = Z/pZ.
+   The map Nr : C(kpn )(l) → C(kpn−1 )(l) on the l-parts is surjective. Indeed, there is a natural
+homomorphism ι : C(kpn−1 )(l) → C(kpn )(l) and the composition map Nr ◦ ι : C(kpn−1 )(l) →
+C(kpn−1 )(l) is given by x 7→ xp . Since l ̸= p, this map Nr ◦ ι is an isomorphism and hence Nr
+is surjective.
+                                                 4
+  Note that |(Ker Nr)(l) | = |C(kpn )(l) |/|C(kpn−1 )(l) |. We study the Galois module structure of
+(Ker Nr)(l) to obtain the assertion. Put G = Gal(kpn /k) ∼      = Z/pn Z and let σ be a generator of
+G. For each [a] ∈ (Ker Nr)(l) , let G[a] denote the G-orbit of [a]. If [a] ̸= 1, then |G[a]| = pn .
+                                                                                                  pn−1
+Indeed, suppose that |G[a]| < pn . Then |G[a]| divides pn−1 and we have that [a] = [aσ         ].
+                 generates the group pn−1 Z/pn Z ∼
+             n−1                                                                             n−1
+Note that σ p                                       = Gal(kpn /kpn−1 ) < G and put τ = σ p .
+                                          Qp−1 τ i
+Since [a] ∈ (Ker Nr)(l) , we have [a]p = [ i=0 a ] = 1. Since l ̸= p, we obtain [a] = 1.
+   Now the G-orbital decomposition yields that Ker Nr(l) ≡ 1 mod pn , hence the claimed
+formula (∗). Therefore, both (|C(kpn )(l) |)n and (|C(kpn )non-p |)n are p-adic Cauchy sequences
+and converge in the completed ring Zp , and so does (|C(kpn )|)n .                             □
+Remark 2.2. The following well-known argument completes the first paragraph of the proof.
+   (1) For each number field k, let e      k denote the Hilbert class field, that is, the maximal
+unramified abelian extension of k. Then the class field theory asserts that Cl(k) ∼         = Gal(ek/k).
+     ′                                                                    ′                   ′  ′
+If k /k is a ramified extension of degree p, then we have k ∩ k = k and that kk /k is an
+                                                                    e                       e
+unramified extension of degree |Cl(k)|, and hence |Cl(k)| divides |Cl(k ′ )| = deg(ke′ /k).
+   If kp∞ /k is a Zp -extension, then the inertia group of a ramified prime is an open subgroup
+of Zp = Gal(kp∞ /k), and hence kpn /kpn−1 is a ramified p-extension for any n ≫ 0.
+   (2) For a function field k, let e k denote the maximal unramified abelian extension of k. Let
+Fp′ denote the algebraic closure of Fp′ , so that we have Gal(Fp′ /Fp′ ) ∼     =Z   b = lim Z/rZ. Then
+                                                                                        ←−r
+an analogue of the class field theory assets that Cl0 (k) ∼    =   Gal( k/kF
+                                                                        e     p′ ).
+   (i) If k ′ /k is a constant extension of degree p, then by k ′ Fp′ = kFp′ , e
+                                                                               k/kFp′ is a subextension
+         ′                                       ′
+of ke′ /k Fp′ , and hence |Cl(k)| divides |Cl(k )|.
+   (ii) If k ′ /k is a geometric ramified extension of degree p, then a similar argument to (1)
+yields that |Cl(k)| divides |Cl(k ′ )|.
+   For a Zp -extension kp∞ /k of a function field, kpn /kpn−1 is a constant extension for all
+n ∈ Z>0 and (i) applies, or kpn /kpn−1 is a geometric ramified extension for all n ≫ 0 and (ii)
+applies. In the latter case, we always have p = p′ .
+Remark 2.3. In a view of the analogy between number fields and function fields, Iwasawa
+pointed out so-called Iwasawa’s class number formula (cf. [Iwa59],[Was97, Section 7.2]),
+which asserts that if kp∞ is a Zp -extension of a number field k, then there exists some
+λ, µ, ν ∈ Z≥0 such that for any n ≫ 0,
+                                                             n
+                                       |C(kpn )(p) | = pλn+µp +ν
+holds. A similar formula with µ = 0 holds for a constant Zp -extension of a function field
+[Ros02, Theorem 11.5] and λ is related to the genus of an algebraic curve in several senses.
+  In many literature of number theory, the suffix is shifted as kn′ = kpn . Note that λ′ n +
+µ p + ν ′ = λ(n − 1) + µpn−1 + ν implies µ = pµ′ , λ = λ′ , ν = ν ′ + λ.
+ ′ n
+
+  Gold–Kisilevsky [GK88] pointed out that in a geometric Zp -extension the p-parts can grow
+arbitrarily fast. Even in such a case, Theorem 2.1 persists.
+Remark 2.4. Let l ̸= p be a prime number. Washington [Was78] proved that in a cyclotomic
+Zp -extension of a number field abelian over k, for each prime number l ̸= p, the l-part of the
+class numbers are bounded, and hence the sequence is constant for n ≫ 0. The assertion on
+the l-part in our Theorem 2.1 is a weak generalization of Washington’s one.
+                                                   5
+Remark 2.5. Weber’s class number problem for function fields over finite fields is solved;
+Shen–Shi [SS15] completed the list of the only existing 8 exceptional cases.
+
+                                          3. 3-manifolds
+  In this section, we establish a theorem of p-adic convergence in the context of 3-dimensional
+topology. A Zp -cover of a compact 3-manifold X is a compatible system (Xpn → X)n of
+Z/pn Z-covers. The following is an analogue of Theorem 2.1.
+Theorem 3.1 (p-adic convergence). Let (Xpn → X)n be a Zp -cover of a compact connected
+3-manifold X. Then, the sizes of the torsion subgroups H1 (Xpn )tor , those of the non-p tor-
+sion subgroups H1 (Xpn )non-p , and those of the l-torsion subgroups H1 (Xpn )(l) for each prime
+number l, of the 1st homology groups converge in Zp .
+  We aim to prove the assertion in a parallel manner to Theorem 2.1. In order to discuss the
+p-part, we first establish the Iwasawa type formula for unbranched Zp -covers of 3-manifolds,
+which is a variant of the results of [HMM06, KM08, Uek17] in a slightly general setting:
+Theorem 3.2 (The Iwasawa-type formula). Let (Xpn → X)n be a Zp -cover of a compact
+connected 3-manifold. Then, there exists some µ, λ ∈ Z≥0 and ν ∈ Z such that for every
+sufficiently large n,
+                                                  n
+                                H1 (Xpn )(p) = pµp +λn+ν
+holds.
+  If X is the exterior of a knot in S 3 , then for the unique Zp -cover of X, we have |H1 (Xpn )(p) | =
+1 by [Uek14, Theorem 7].
+                                                                ∼
+                                                                =
+Proof. Recall the Iwasawa isomorphism Λ := Zp [[tZp ]] → Zp [[T ]]; t 7→ 1 + T . Define a
+finitely generated Λ-module by H = limn H1 (Xpn , Zp ). For every m ∈ Z≥0 , we have an exact
+                                   ←−
+sequence
+                                  n
+         0 → H1 (Xpn+m , Zp )/(tp − 1)H1 (Xpn+m , Zp ) → H1 (Xpn , Zp ) → Z/pn+m Z → 0.
+Since the inverse limit is exact for compact topological groups (cf. [Neu99, Chapter 4, Propo-
+sition 2.7]), by taking lim with respect to m, we obtain an exact sequence
+                        ←−
+                                     n
+                         0 → H/(tp − 1)H → H1 (Xpn , Zp ) → Zp → 0,
+                   n
+so we have (H/(tp −1)H)tor = H1 (Xpn , Zp )tor . By the structure theorem of finitely generated
+Λ-modules (cf. [Was97, Theorem 13.12]), there is a pseudo isomorphism to a standard form
+                         ∼
+                                 M                 M
+                      H −→ Λr ⊕        Λ/(pni ) ⊕       Λ/fj (1 + T )mj ,
+                                         i              j
+
+where ni , mj ∈ Z≥0 , and fj ∈ Zp [t] are so-called distinguish irreducible polynomials.
+  In the cases of Zp -extensions of number fields and Zp -cover consisting of QHS 3 ’s, we always
+have that fj does not vanish on p-power-th roots of unity. In our case, fj (t) may vanish at
+some p-power-th root of unity. Even in such a case, by the exact sequence
+                             n
+                   mj −1     tp − 1 ×fj (t)              n    mod fj (t)
+     0 → Λ/(fj (t)         ,         ) → Λ/(fj (t)mj , tp − 1) → Λ/(fj (t)mj , fj (t)) → 0,
+                              fj (t)
+                                                  6
+we see that                                                             n
+                                mj    pn                       tp − 1
+                                                               mj −1
+                   |(Λ/(fj (t) , t − 1))tor | = |Λ/(fj (t)   ,         )|.
+                                                                fj (t)
+Therefore, the standard argument (cf. [Was97, Och23]) persists for this case, yielding the
+Iwasawa-type formula for our groups (H/(tp − 1)H)tor ∼   = H1 (Xpn , Zp )tor ∼
+                                            n
+                                                                             = H1 (Xpn )(p) . □
+Proof of Theorem 3.1. By the Iwasawa-type formula Theorem 3.2, |H1 (Xpn )(p) | is a constant
+for n ≫ 0 or converges to zero in Zp .
+   It suffices to show for each prime number l ̸= p and n ∈ Z>0 the congruence formula
+(3.1)                       |H1 (Xpn )(ℓ) |/|H1 (Xpn−1 )(ℓ) | ≡ 1 mod pn .
+Write h : Xpn → Xpn−1 and h∗ : H1 (XpnP        ) → H1 (Xpn−1 ). Consider the transfer map h! :
+H1 (Xpn−1 ) → H1 (Xpn ) defined by [c] 7→ [ σ∈Gal(h) σc1 ], where c is an open chain and c1 is
+a lift of c. Then the composition map is h∗ ◦ h! : H1 (Xpn−1 ) → H1 (Xpn−1 ); [c] 7→ p[c]. Since
+p ̸= l, this map h∗ ◦h! restricts to an automorphism of H1 (Xpn−1 )(l) . Hence h∗ : H1 (Xpn )(l) →
+H1 (Xpn−1 )(l) is surjective and h! : H1 (Xpn−1 )(l) → H1 (Xpn )(l) is injective.
+   Put G = Gal(Xpn → X) ∼      = Z/pn Z and let σ be a generator of G. For each [c] ∈ (Kerh∗ )(l) ,
+let G[c] denote the G-orbit of [c]. If [c] ̸= 1, then |G[c]| = pn . Indeed, suppose that
+                                                                             n−1                n−1
+|G[c]| < pn . Then |G[c]| divides pn−1 and we have that [c] = [σ p c]. Note that σ p
+generates the group pn−1 Z/pn Z ∼
+                                                                      n−1
+                                    = Gal(h) < G and put τ = σ p . Since [c] ∈ (Kerh∗ )(l) , we
+have [c]p = p−1      i
+              Q
+                i=0 τ [c] = 1. Since l ̸= p, we obtain [c] = 1.
+   Now the G-orbital decomposition yields that Ker h∗(l) ≡ 1 mod pn , hence the claimed for-
+mula (∗). Therefore, both (|H1 (Xpn )(l) |)n and (|H1 (Xpn )non-p |)n are p-adic Cauchy sequences
+and converge in the completed ring Zp , and so does (|H1 (Xpn )tor |)n .                         □
+Remark 3.3. (1) Some standard Zp -covers are derived from Z-covers of X. An example
+of a Zp -cover that is not derived from a Z-cover may be obtained from a 2-component
+link L = K1 ∪ K2 in S 3 with meridians µ1 and√µ2 ; consider the surjective homomorphism
+b1 (S 3 − L) ↠ Z5 defined by µ1 7→ 1 and µ2 7→ −1.
+π
+   (2) Theorem S 3.1 applies to Zp -cover of the exterior of a finite link in S 3 . In addition,
+for a link L = i∈Z>0 Kj with countably infinite disjoint component in S 3 , if we define a
+surjective homomorphism τ : π   b1 (X − L) ↠ Zp ; µi 7→ pi from the profinite completion, µi
+being a meridian of Ki , thenSwe obtain a branched Zp -cover branched along an infinite link.
+                    b1 (X − i≤n Ki ) ↠ Zp ; µi 7→ pi on each layer, the same argument in the
+By considering τn : π
+proof applies, so Theorem 3.1 extends to such a case.
+
+                                     4. Alternative proofs
+  Here we state a general proposition to discuss alternative proofs of the p-adic convergence
+theorems (Theorems 2.1, 3.1).
+Proposition 4.1. Let p be a prime number. Let Γ be a multiplicative group isomorphic to
+                                                                         n
+the additive group Zp of p-adic integers. For each n ∈ Z>0 , put Γn = Γp and Gn = Γ/Γn .
+  (1)[Kis97, Proposition 1] Let A be a discrete Γ-module such that the Γn -invariant subgroup
+An = AΓn = {a ∈ A | γ(a) = a for all γ ∈ Γn } is a finite group for every n. Then we have
+                                      |An | ≡ |An−1 | mod pn .
+                                                  7
+    (2) Let H be a compact Γ-module such that the Γn -coinvariant quotient group Hn = HΓn =
+H/{(1 − g)a | g ∈ Γn , a ∈ H} is a finite group for every n. Then for any prime number
+l ̸= p, the sizes of the l-parts satisfy
+                                   |Hn(l) | ≡ |Hn−1 (l) | mod pn .
+Proof. (1) Let B = {a ∈ An | γ(a) ̸= a for all 1 ̸= γ ∈ Gn } and write An = B ⊔ C. Since Gn
+is a cyclic group, every c ∈ C is fixed by the unique subgroup of Gn of order p, so we have
+C ⊂ AΓn−1 = An−1 . Since An−1 ∩ B = ∅, we have An−1 ⊂ C. Thus we have C = An−1 . Since
+B is the disjoint union of orbits of size pn , we have |An | = |B| + |An−1 | ≡ |An−1 | mod pn .
+   (2) [Proof 1] We omit “(l) ”. It suffices to show that |Hn |/|Hn−1 | = |Ker(Hn ↠ Hn−1 )| ≡ 1
+mod pn . Let us prove that if 0 ̸= [a] ∈ Ker(Hn ↠ Hn−1 ), then Gn = ⟨t⟩ = Γ/Γn ∼            = Z/pn Z
+                                                                                                n−1
+acts on [a] freely. Let [a] ∈ Ker(Hn ↠ Hn−1 ) and suppose |Gn [a]| < pn , so that [a] = tp [a].
+Put σ = tp . Since Hn−1 = H/(1 − σ)H, we have a ∈ (1 − σ)H and hence p−1
+             n−1                                                                        P         i
+                                      Pp−1 i                                                i=0 σ a =
+        p
+(1 − σ )H. Thus we have p[a] = i=0 σ [a] = 0 in Hn . Since l ̸= p, we have [a] = 0.
+   [Proof 2] We continue to omit “(l) ”. Let φn : Hn ↠ Hn−1 ; [a] 7→ [a] denote the natural
+                                                                                 Pp−1 i
+surjection. Note that there is a natural map ιn : Hn−1 → Hn ; [a] 7→               i=0 σ [a]. Since
+φn ◦ ιn ([a]) = p[a] and l ̸= p, φn ◦ ιn is an isomorphism and ιn is an injection. Thus we
+have an injective system (Hn ; ιn )n . If we put A = lim Hn , then the assertion (1) applies.
+                                             Γn
+                                                           −→          Γn
+Indeed, we obviously have ιn (Hn ) ⊂ Hn+1       . In addition, if a ∈ Hn+1 , then by ιn (φn+1 (a)) =
+      p n          (p−1)p n
+(1 + t + · · · + t          )a = pa, φn+1 (a) = 0 implies a = 0. Hence, the restriction of φn+1 to
+   Γn                                               Γn                               Γn
+Hn+1   is injective, and we obtain ιn (Hn ) ⊃ Hn+1     . Thus, we have ιn (Hn ) = Hn+1   , and hence
+          Γn
+Hn = A .                                                                                            □
+   The common argument in our proofs in the previous sections may be generalized to the
+first proof of (2). Kisilevsky [Kis97] applied the assertion (1) to the direct limit of the class
+groups in a Zp -extension to obtain his result. In the topology side, we may also consider
+the
+ P direct limit A = −  lim H1 (Xn )tor via the transfer maps h! : H1 (Xn−1 ) → H1 (Xn ) : [c] 7→
+                         →
+[ σ∈Gal(h) σc1 ] and apply (1) to obtain the result. Kionke’s general framework [Kio20] for the
+p-adic limits of topological invariants instead considers the injective system of the cohomology
+groups H i (Xn ; Z). The second author’s proof [Yos23, Theorem 5.3] for the cyclotomic Z2 -
+extension of Q is very different from those in the above and uses the unit groups. We
+wonder if it extends to general cases and may be translated into analogous contexts. In fact,
+an analogue of the unit group is still in mystery (cf. [UY25]).
+Remark 4.2. After Sinnott’s announcement in 1972, Han [Han91, Theorem 4] established
+an explicit formula for the p-adic limit of class numbers in a Zp -extension of a CM field by
+using an analytic argument.
+  Recently, Ozaki [Oza22] generalized the p-adic convergence theorem of class numbers to a
+general extension of a number field with a finitely generated pro-p Galois group by developing
+an analytic method, to reveal relationships amongst several arithmetic invariants; the class
+numbers, the ratios of p-adic regulators, the square roots of discriminants, and the order of
+algebraic K2 -groups of the ring of integers. Studying their analogues in the knot theory side
+would give a new cliff to extend the dictionary of arithmetic topology.
+Remark 4.3. J. Schettler proved that in a Zp -extension of a Zp -field, Iwasawa’s λ converges
+in Zp [Sch14, Corollary 11]. It would be interesting to establish analogous results for 3-
+manifolds or function fields and give numerical investigations.
+                                                  8
+                                    5. Cyclic resultants
+   Let p be a prime number as before. In various situations, in a Zp -tower, the class number
+or its analogue of the layer of degree pn is given by the pn -th cyclic resultant of a certain poly-
+nomial invariant. In this section, we study the p-adic limits of p-power-th cyclic resultants
+of a polynomial in Z[t].
+5.1. Signatures. For each n ∈ Z>0 , the n-th cyclic resultant of 0 ̸= f (t) ∈ Z[t] is defined
+by the determinant of Sylvester matrix, or equivalently, by
+                                                    Y
+                               Res(tn − 1, f (t)) =    f (ζ),
+                                                        ζ n =1
+
+
+  Q ζ runs through n-th roots of unity in a fixedQalgebraic closure Q of Q. If f (t) =
+where
+a0 i (t − αi ), then Res(tn − 1, f (t)) = (−1)n degf (t) an0 (αin − 1) holds. The n-th cyclotomic
+polynomial
+      Q      Φn (t) ∈ Z[t] for each n ∈ Z>0 is an irreducible polynomial determined by tn −
+1 = m|n Φm (t) (m, n ∈ Z>0 ) recursively. The non-p part of an integer x is defined by
+xnon−p = x|x|p . For each prime number l, the l-part of an integer x is defined to be the
+maximal l-power dividing x, that is, |x|−1 l . The following lemma reduces the calculation of
+the limits of p-power-th cyclic resultants to that of the absolute values.
+Lemma 5.1. Let 0 ̸= f (t) ∈ Z[t]. (1) If Res(tn −1, f (t)) ̸= 0, then we have Res(tn −1, f (t)) >
+0 if and only if (i) 2 | n and f (1)f (−1) > 0 or (ii) 2 ∤ n and f (1) > 0.
+                                             n                                                n
+   (2) Suppose that n ∈ Z>0 and Res(tp − 1, f (t)) ̸= 0. If p ̸= 2, then we have Res(tp −
+                                                                      n
+1, f (t)) > 0 if and only if f (1) > 0. If p = 2, then we have Res(tp − 1, f (t)) > 0 if and only
+if f (1)f (−1) > 0.
+                                        Q
+Proof. For any m ∈ Z>2 , we have ζ; Φm (ζ)=0 f (ζ) = NrQ(ζm )/Q f (ζm ) > 0, where ζm is an
+arbitrary taken primitive m-th root of unity. By Res(tn − 1, f (t)) = m|n ζ; Φm (ζ)=0 f (ζ),
+                                                                           Q Q
+we obtain the assertion.                                                                        □
+5.2. p-adic convergence. The p-adic convergence theorem (Theorem 5.3) for a polynomial
+                                                                                         n
+may be proved by applying Proposition 4.1 to the compact module H = lim Z[t]/(f (t), tp −
+                                                                           ←−
+1). Here, we give another proof by invoking the global field theory with modulus. For a
+number field k, let I(k) and P (k) denote the idealQ groupQ and the principal ideal group of
+k respectively. In addition, for a divisor M = i pei i j ∞j of k, where pi ’s are distinct
+ Q ideals of k with ei ∈ Z>0 and ∞j ’s are distinct real places, set IM (k) = {a ∈ I(k) |
+prime
+( i pei i , a) = 1} and PM (k) = {a ∈ IM (k) ∩ P (k) | a ≡ 1 mod∗ M}, where a ≡ 1 mod∗ M
+means that there exists some α ∈ k such that (i) a = (α) and the multiplicative pi -adic
+valuation satisfies vpi (α − 1) ≥ ei for all pi and (ii) α > 0 at all ∞j . Then we have the
+following.
+Lemma 5.2 (Artin reciprocity law, cf. [Was97, Appendix §3, Theorem 1(i)]). Let the nota-
+tion be as above. Let k ′ /k be a finite abelian extension and suppose that the conductor f of
+k ′ /k divides M. Then there is a natural isomorphism called Artin’s reciprocity map
+                                                            ∼
+                                                            =
+                           IM (k)/PM (k)Nrk′ /k (IM (k ′ )) → Gal(k ′ /k).
+  The following theorem on p-adic convergence yields alternative proofs of Theorems 2.1
+and 3.1 for several situations, as we will exhibit later.
+                                                 9
+                                                                                                   n
+Theorem 5.3. Let 0 ̸= f (t) ∈ Z[t]. Then, the p-power-th cyclic resultants Res(tp − 1, f (t))
+                                                                                             n
+converge in Zp . The limit values are zero if and only if p | f (1). In any case, if Res(tp −
+                                                        n
+1, f (t)) ̸= 0 for any n, then the non-p-parts of Res(tp − 1, f (t)) converge to a non-zero value
+                                                                                 n
+in Zp . For each prime number l, similar assertions for the l-parts of Res(tp − 1, f (t)) hold.
+                 n
+Proof. If Res(tp − 1, f (t)) = 0 for some n, so that the limit value is zero, then we have
+Φpm (t) | f (t) for some m | n and hence p | f (1).
+                    n
+   Assume Res(tp − 1, f (t)) ̸= 0. For each n ∈ Z>0 , let ζpn be an arbitrary taken primitive
+pn -th root of unity. Then we have
+                          n
+                   Res(tp − 1, f (t))            Y
+                                        =                     f (ζpi n ) = NrQ(ζpn )/Q f (ζpn ).
+                  Res(tpn−1 − 1, f (t))
+                                            0≤i<pn ;(i,p)=1
+
+   If p | f (1), then we have f (t) ≡ (1 − t)g(t) mod p and f (t) = (1 − t)g(t) + ph(t) for
+some g(t), h(t) ∈ Z[t]. Since (1 − ζpn ) is a unique prime ideal of Z[ζpn ] dividing (p), we have
+                                           n
+p | NrQ(ζpn )/Q f (ζpn ), and hence Res(tp − 1, f (t)) converges to zero in Zp .
+   Suppose instead that p ∤ f (1). Let us prove that NrQ(ζpn )/Q f (ζpn ) ≡ 1 mod pn for each
+n ∈ Z>1 . Note that we have (1 − ζpn ) ∤ f (ζpn ) in Z[ζpn ]. Indeed, if (1 − ζpn ) | f (ζpn ), then
+f (t) ≡ (1 − t)g(t) mod Φpn (t) and hence f (1) ≡ 0 mod Φpn (1) = p.
+   By (1 − ζpn ) ∤ f (ζpn ) in Z[ζpn ], we have (f (ζpn )) ∈ Ipn (Q(ζpn )). Applying Lemma 5.2 for
+K/k = Q(ζpn )/Q and M = (pn )∞, we obtain a natural isomorphism
+                                                         ∼
+            Ipn (Q)/Ppn ∞ (Q)NrQ(ζpn )/Q (Ipn (Q(ζpn ))) → Gal(Q(ζpn )/Q) ∼
+                                                         =
+                                                                          = (Z/pn Z)∗
+sending NrQ(ζpn )/Q f (ζpn ) to 1 mod pn . This means that NrQ(ζpn )/Q f (ζpn ) ≡ 1 mod pn . Hence
+         n
+(Res(tp − 1, f (t)))n is a p-adic Cauchy sequence and converges in the p-adic completion Zp
+of Z. In this case, the limit value is not zero.
+    Even if p|f (1), if we replace f (ζpn ) in above by its non-p part apn = f (ζpn ) (1 − ζpn )−vn ∈
+Ipn Q(ζpn ), where vn = v(1−ζpn ) (f (ζpn )), then a similar argument shows that NrQ(ζpn )/Q apn ≡ 1
+                                                                       n
+mod pn and hence the assertion on the non-p-parts of Res(tp − 1, f (t))’s.
+    For each l ̸= p, if p ∤ f (1), then since |NrQ(ζpn )/Q f (ζpn )|−1
+                                                                    l  = NrQ(ζpn )/Q (f (ζpn ))l ≡ 1 mod
+  n
+p holds. Here, (f (ζpn ))l denotes the l-part of the ideal (f (ζpn )) of Q(ζpn ), that is, (f (ζpn ))l
+is the product of prime divisors of (f (ζpn )) over l, and NrQ(ζpn )/Q also denotes the absolute
+norm map for ideals. A similar argument proves the assertion for the l-parts.
+    The assertion for the p-parts is clear.                                                            □
+Remark 5.4. In a study of l-adic convergence in Iwasawa towers of varieties over finite
+fields, G. Asvin recently proved a result close to our heart by using a method different from
+ours; His result [G.23, Corollary 5] asserts that if f (t) and g(t) are monic in Zl [t], then
+               n+1                  n
+Res(f (t), g(tl )) ≡ Res(f (t), g(tl )) mod ln+1 . He derives the assertion from a variant
+of Fermat’s little theorem due to Arnold–Zarelua [Zar08, Theorem 4]; For A ∈ Mr (Zl ),
+      n+1        n
+tr Al     ≡ tr Al mod ln+1 holds.
+5.3. Explicit formula. Let Cp denote the p-adic completion of an algebraic closure of the
+p-adic numbers Qp and fix an embedding Q ,→ Cp . Let Zp denote the closure of p-adic
+integers Zp in Cp . Since extensions of Fp are cyclotomic extensions of degrees prime to p, an
+elementary p-adic number theory yields the following basic fact.
+                                                    10
+Lemma 5.5 (cf. [Uek20, Lemma 2.10]). If α ∈ Cp satisfies |α|p = 1, then there exists a
+unique root of unity ζ of order prime to p satisfying |α − ζ|p < 1.
+  The following lemma is also elementary and classically known.
+Lemma 5.6. Let α, ζ ∈ Cp with |α|p = |ζ|p = 1.
+                                          n      n
+  (1) If |α − ζ|p < 1, then limn→∞ (αp − ζ p ) = 0 in Cp .
+                                      pn
+  (2) If |α−1|p < 1, then limn→∞ α pn−1 = log α in Cp , where log denotes the p-adic logarithm
+                                 −(−x)n
+defined by log(1 + x) = ∞
+                         P
+                           n=1     n
+                                         on Zp .
+  (3) If |α − 1|p < p−1/(p−1) , then | log α|p = |1 − α|p .
+Proof. (1) Define a (ωn )n by ω1 = gcd{p(α − ζ), (α − ζ)p } and ωn+1 = gcd{pωn , ωnp } for all n,
+where gcd of a finite subset A ⊂ Zp means the maximal power of a fixed uniformizer dividing
+                                      n                  n                                  n−1
+all elements of A. Then we have ζ p = (α − (α − ζ))p = (αp + pg1 (α, ζ) + (α − ζ)p )p           =
+   p               pn−1            pn
+(α + ω1 h1 (α, ζ))      = · · · = α + ωn hn (α, ζ) for some gi (α, ζ), hi (α, ζ) ∈ Z[α, ζ]. Since
+                                                           n    n
+limn→∞ ωn = 0 and |hn (α, ζ)|p ≤ 1, we have limn→∞ |αp − ζ p |p = 0.
+   (2) If we put ε = α − 1, then by an elementary p-adic calculus assures that
+         n                       n
+       αp − 1           (1 + ε)p − (1 + ε)0      d
+ lim       n
+                 =  lim            n
+                                              =     exp((log(1 + ε))x)|x=0 = log(1 + ε) = log α.
+n→∞      p         n→∞           p              dx
+   (3) Put ε = α − 1. Then the strong triangle inequality yields
+                                ∞
+                                                            k
+                                X
+             | log(1 + ε)|p = |    (−1)n−1 εn /n|p ≤ sup{|εp /pk |p | k ∈ Z≥0 } = |ε|p ,
+                                n=1
+                                               k
+and the equality holds if the sequence |εp /pk |p takes distinct values when k moves. By the
+assumption, we have |ε|p > |εp /p|p , hence the equality.                                 □
+  The following explicit formula is a key to our numerical study.
+Theorem 5.7. Q       Let 0 ̸= f (t) ∈ Z[t] and let pµ denoteQthe maximal p-power dividing f (t).
+Write f (t) = a0 i (t − αi ) in Q[t] and note that |p−µ a0 |αi |p >1 αi |p = 1. Let ξ and ζi denote
+the unique roots of unity of orders prime to p satisfying |p−µ a0 |αj |p >1 αj − ξ|p < 1 and
+                                                                           Q
+
+|αi − ζi |p < 1 for each i with |αi |p = 1.
+                                                              n
+  (1) (i) If p | f (t), so that µ > 0, then limn→∞ Res(tp − 1, f (t)) = 0 holds in Zp .
+  (ii) If p ∤ f (t), so that µ = 0, then
+                              n
+                                                                           Y
+                   lim Res(tp − 1, f (t)) = (−1)p degf +#{i | |αi |p <1} ξ   (ζi − 1)
+                 n→∞
+                                                                        i; |αi |p =1
+
+holds in Zp , and the limit value is zero if and only if ζi = 1 for some i.
+                                                n                  n                n
+  (2) In any case, the non-p part Res(tp −1, f (t))non-p = Res(tp −1, f (t)) |Res(tp −1, f (t))|p
+converges to
+                                                  Y                  Y
+                 (−1)p degf +#{i | |αi |p <1} ξ     (ζi − 1) p−ν
+                                                            
+                                                                         log αi
+                                              i; |αi |p =1,            i; |αi |p =1,
+                                              |αi −1|p =1              |αi −1|p <1
+                                                                                                    −ν
+Q Zp , where log denotes the p-adic logarithm and ν ∈ Z ∪{∞} is defined by p
+in                                                                                                      =
+   i; |αi −1|<1 | log α |
+                       i p . If all α i ’s with  |α i −  1|p < 1  are sufficiently close to 1, that is, if
+                                    −1/(p−1)           ν         −1
+they all satisfy |αi − 1|p < p               , then p = |f (1)|p holds.
+                                                     11
+   Put λ = #{i | |αi − 1|p < 1}. Then these λ, µ, ν are the Iwasawa invariants of f (t), that
+           n                  λn+µpn +ν
+is, |Res(tp − 1, f (t))|−1
+                        p = p           holds for any n ≫ 0.
+Remark 5.8. If f (t) is monic and degf is even, then our theorem recovers [Kis97, Propo-
+sition 2]:
+                 n
+                                            Y                   Y
+           Res(tp − 1, f (t))non-p = (−1)λ        (1 − ζi ) p−ν
+                                                           
+                                                                       log αi .
+                                                          i; |αi −1|p =1                  i; |αi −1|p <1
+
+Proof. It suffice to verify the case with µ = 0. By Lemma 5.5, if α ∈ Cp satisfies |α|p = 1,
+then there exists a unique root of unity ζ of orders prime to p satisfying |α − ζ|p < 1, and
+                                         n     n
+hence Lemma 5.6 (1) yields limn→∞ αp − ζ p = 0 in Cp . Note that
+                n                    n      n Y      n                     n Y    n
+         Res(tp − 1, f (t)) = (−1)p degf ap0     (αip − 1) = (−1)p degf ap0   (αip − 1)
+                                                           i                                         i
+                                                                                 Q
+for n > 0. Since p ∤ f (t), the Newton polygon verifies |a0 |αi |p >1 αi |p = 1. Hence we have
+              n Y    n               n  Y        n        Y         n         Y       n
+      lim ap0    (αip − 1) = lim ap0         (αip − 1)        (αip − 1)           (αip − 1)
+      n→∞                           n→∞
+                  i                             i; |αi |p >1               i; |αi |p =1           i; |αi |p <1
+                                           pn                   pn
+                                                   Y                          Y
+                                 = lim ξ                   (ζi − 1)                   (−1).
+                                    n→∞
+                                                i; |αi |p =1               i; |αi |p <1
+
+Take m ∈ Z with p ∤ m and ξ m = ζim = 1 for all i, and note that pn ≡ 1 mod m holds if n ≡ 0
+                                               n Q        pn
+mod φ(m). Since the sequence (ξ p                     i (ζi − 1))n is periodic and converges by Theorem 5.3,
+               n Q     pn             pφ(m)
+                                              Q pφ(m)
+we have ξ p
+                                                                         Q
+                   i (ζi − 1) = ξ                 i (ζi Q − 1) = ξ          i (ζi − 1) for any n ∈ Z≥0 . Therefore,
+                              p degf +#{i | |αi |p <1}
+the limit value is (−1)                                 ξ i; |αi |=1 (ζi − 1).
+                                                                                                pn       n
+   For each root α      i with |αi −1|p < 1, by Lemma 5.6 (3), we have limn→∞ (αi −1)/p = log αi .
+If we put pν = | i; |αi −1|<1 log αi |−1
+                      Q
+                                             p , then we obtain the limit value as asserted. In addition,
+if all αQi ’s with |αi − 1|p < 1 are sufficiently close to 1, then by Lemma 5.6 (3), we have
+pν = | i; |αi −1|<1 (αi − 1)| = |f (1)|−1      p .
+   The p-adic Weierstrass preparation theorem [Was97, Theorem 7.3] and a standard ar-
+gument of Iwasawa theory show that there exists some λ, µ, ν ∈ Z satisfying the equality
+                                                                                                               n
+f (1 + T ) =  ˙ pµ (T λ + p(lower terms)) up to multiplication by units in Zp [[T ]] and |Res(tp −
+                  λn+µpn +ν
+1, f (t))|−1
+          p = p                for any n ≫ 0. These λ, µ, ν clearly coincide with those in above. □
+Remark 5.9. In the case of a Zp -extension or a Zp -cover, in general, Iwasawa’s ν is the sum
+of several contributions: that of the torsion of the base space, that of the pseudo isomorphism
+between the Iwasawa/Alexander module and the standard module, and that given above.
+We will study examples with large ν’s in Subsubsections 6.3.3 and 7.2.3.
+Remark 5.10. The Mahler Rmeasure of a polynomial f (t) is defined by the integral along
+the unit circle as m(f (t)) = |z|=1 log |f (z)| dz
+                                                 z
+                                                   and coincides with the limit of the average of
+the values of log |f (z)| at roots of unity. Its p-adic analogue due to Besser–Deninger is given
+by Shnirel’man’s integral, that is, the p-adic limit of the average of values at roots of unity
+of orders prime to p (cf. [Uek20]). Our p-adic limits in Theorem 5.7 may be seen as p-adic
+analogues of the Mahler measures in another direction.
+                                                               12
+Corollary 5.11. Let 0 ̸= f (t) ∈ Z[t].
+   (1) Suppose that f (t) has leading coefficient 1. If f (t) ≡ Φm (t) mod p for m ∈ Z>0 with
+p ∤ m, then
+                                     (
+            n                          l if m = le for a prime number l and e ∈ Z>0
+  lim Res(tp − 1, f (t)) = Φm (1) =                                                   in Zp .
+ n→∞                                   1 if otherwise
+                    Q
+   (2) If f (t) ≡ ξ i (t − ζi ) modulo a divisor of (p),Q
+                                                        where ξ and ζi ’s are roots of unity of
+                                       pn
+order prime to p, then limn→∞ Res(t − 1, f (t)) = ξ i (1 − ζi ) in Zp holds.
+                                          Q
+Proof. (1) By Hensel’s lemma, f (t) = i (t − αi ) ≡ Φm (t) mod p implies that there is a
+bijection Ξ between the sets of the roots of f (t) and Φm (t) such that |αi −QΞ(αi )|p < 1 holds.
+                                                   pn                 p φ(m)
+By Theorem 5.7 (1)(ii), we obtain limn→∞ Res(t − 1, f (t)) = (−1)             ζ; Φm (ζ)=0 (ζ − 1) =
+     (p+1)φ(m)
+(−1)           Φm (1). Indeed, if m = 2, then by p ∤ m, p is odd. If m ̸= 2, then φ(m) is even.
+In both cases, we have (−1)(p+1)φ(m) = 1, hence the assertion.
+   The assertion (2) may be treated similarly.                                                    □
+
+  The following lemma is useful to study Zp -covers in a Z
+                                                         b = lim   Z/nZ -cover.
+                                                             ←−n∈Z
+Lemma 5.12. Let m ∈ Z>0 with p ∤ m and α ∈ Q. Then
+          n                                                      n
+                          Y                 Y
+   Res(tmp − 1, t − α) =         (ζξ − α) =    (ξ − αm ) = Res(tp − 1, t − αm ).
+                              ζ m =1, ξ pr =1           ξ pr =1
+
+
+
+
+                                                6. Knots
+  In this section, we apply our theorems to Zp -covers of knots to examine concrete examples
+and point out remarks on analogues of Weber’s class number problem.
+
+6.1. Alexander polynomial and Fox–Weber’s formula. Let K be a knot in S 3 and let
+Mn → S 3 denote the branched Z/nZ-cover, that is, the Fox completion of the Z/nZ-cover
+Xn → X = S 3 − K. Let ∆K (t) denote the Alexander polynomial of K normalized by
+∆K (1) = 1. If ∆K (t) does not vanish on n-th roots of unity, then we have
+
+Proposition 6.1 (Fox–Weber’s formula, cf. [Web79]).
+
+                        |H1 (Mn )| = |H1 (Xn )tor | = |Res(tn − 1, ∆K (t))|.
+
+   Since ∆K (1) = 1, Lemma 5.1 assures that we have Res(tn − 1, ∆K (t)) < 0 if and only if
+2 | n and ∆K (−1) < 0. Thus, both our Theorems 3.1 and 5.7 apply. We will exhibit concrete
+examples in the succeeding subsections.
+   We remark that Fox–Weber’s formula has several variants (cf. Sakuma [Sak79, Sak81],
+Mayberry–Murasugi [MM82], and Porti [Por04] for links and graphs; Tange and the first
+                                                                                   n
+author [Tan18, Uek22] for representations of knot groups). We may replace tp − 1 by
+   n            n
+(tp − 1)/gcd(tp − 1, f (t)) in Theorems 5.3 and 5.7 and apply to these situations.
+                                                   13
+                                           Torus knot Ta,b
+
+6.2. Torus knots. Let (a, b) be a coprime pair of integers. The Alexander polynomial
+                                 (1 − t)(1 − tab )    Y
+                         ∆K =                       =     Φm (t)
+                                 (1 − ta )(1 − tb )
+                                                                     m|ab
+                                                                    m∤a, m∤b
+
+of the (a, b)-torus knot K = Ta,b is the product of cyclotomic polynomials. For each n ∈ Z>0 ,
+let φ(n) denote Euler’s totient function. We invoke Apostol’s result;
+Lemma 6.2 ([Apo70, Theorem 4]). Suppose that m > n > 1 and (m, n) > 1. Then,
+Res(Φm , Φn ) = pφ(n) if m/n is a power of a prime p, and Res(Φm , Φn ) = 1 if otherwise.
+Proposition 6.3. Let p be a prime number and let (a, b) be a coprime pair of positive
+integers. Assume that p ∤ b and write a = pr a′ with r, a′ ∈ Z, p ∤ a′ . Let (Xpn → X)n denote
+                                                                                        min{n,r} −1
+the Zp -cover of the exterior of the torus knot Ta,b in S 3 . Then |H1 (Xpn )tor | = bp
+holds for every n ∈ Z≥0 , and hence
+                                                             r
+                              lim |H1 (Xpn )tor | = bp −1 holds in Zp .
+                             n→∞
+
+In particular, for each pair (a, b), we have limn→∞ |H1 (Xpn )tor | = 1 for almost all p’s.
+Proof. Note that we have ∆K (−1) = (1 + ta + · · · ta(b−1) )/(1 + t + · · · + tb−1 )|t=−1 = 1 or b > 0
+according as 2 ∤ a or 2 | a. By Fox’s formula and Lemma 5.1, we have
+                                                    n
+                         |H1 (Xpn )tor | = Res(tp − 1, ∆K (t))
+                                                Y            Y
+                                         = Res(     Φpi (t),   Φm (t))
+                                               0≤i≤n                   m|ab
+                                                                      m∤a, m∤b
+                                           Y         Y
+                                       =                         Res(Φpi (t), Φm (t))).
+                                           0≤i≤n    m|ab
+                                                   m∤a, m∤b
+
+Since (a, b) is a coprime pair, Lemma 6.2 assures that Res(Φpi (t), Φm (t))) ̸= 1 if and only if
+m = pi lj for some prime number l and an integer j ∈ Z>0 satisfying    lj | b. Let vl (b) denote
+the standard multiplicative l-adic valuation of b. Then, by 0≤i≤n φ(pi ) = pn − 1, we have
+                                                           P
+                                                        14
+                                         Y               Y    Y
+                 |H1 (Xpn )tor | =                                 Res(Φpi (t), Φpi lj (t)))
+                                     0≤i≤min{n,r} l|b 0≤j≤vl (b)
+                                                                       i
+                                         Y               Y    Y
+                               =                                   lφ(p )
+                                     0≤i≤min{n,r} l|b 0≤j≤vl (b)
+                                       min{n,r} −1
+                               = bp                  .
+Hence we obtain the assertion.                                                                     □
+Examples 6.4. Let K = T2,3 = J(2, 2) = 31 (trefoil). Then we have ∆K (t) = t2 − t + 1 =
+                       n                                      n
+Φ6 (t). We have Res(t2 − 1, ∆K (t)) = 3 = 32−1 , Res(t3 − 1, ∆K (t)) = 4 = 23−1 , and
+       n                    0
+Res(tp − 1, ∆K (t)) = 1 = 3p −1 for p ̸= 2, 3 for all n ∈ Z>0 .
+6.3. Twist knots. For each m ∈ Z, the Alexander polynomial of the twist knot K =
+J(2, 2m) is given by ∆J(2,2m) (t) = mt2 + (1 − 2m)t + m. The convention is due to [HS04], so
+that we have J(2, 2) = 31 and J(2, −2) = 41 for instance.
+
+
+
+
+                                         Twist knot J(2, 2m)
+
+
+6.3.1. Observations for K = 41 . We first examine K = 41 to demonstrate the usage of our
+results and raise questions.
+Examples 6.5. Let K = J(2, −2) = 41 (the figure-eight knot). Then we have ∆K (t) =
+−t2 + 3t − 1 and
+                               p             2   3       5 √ 7    ···
+                                                                        ,
+                     limn→∞ |H1 (Xpn )tor | −3 −2 −4        2 − 2 ···
+            √
+where α = 2 ∈ Z7 denotes the element satisfying α2 = 2 and α ≡ 3 mod 7. By using
+PARI/GP [PAR22], we may verify that
+                          n                 1 2 3         4    5      6   ···
+                  7n                    n                                     .
+             Res(t − 1, ∆K (t)) mod 7 1 8 106 2164 4565 38179 · · ·
+We have limn→∞ |H1 (Xpn )tor | ∈ Z only for p = 2, 3, 5.
+                                                                                               n
+Proof. Since ∆K (−1) = −5 < 0, we have limn→∞ |H1 (X2n )tor | = −limn→∞ Res(t2 −1, ∆K (t))
+                                                n
+in Z2 and limn→∞ |H1 (Xpn )tor | = limn→∞ Res(tp − 1, ∆K (t)) in Zp for p ̸= 2 by Lemma 5.1.
+                                                         15
+   In what follows, we utilize Corollary 5.11 (2) several times. If p = 2, then ∆K (t) ≡ t2 +
+                                                                 n
+t + 1 = Φ3 (t) mod 2, so limn→∞ |H1 (X2n )tor | = −limn→∞ Res(t2 − 1, ∆K (t)) = −Φ3 (1) = −3
+in Z2 .
+                                                                                                 n
+   If p = 3, then ∆K (t) ≡ −(t2 +1) = −Φ4 (t) mod 3, so limn→∞ |H1 (X3n )tor | = limn→∞ Res(t3 −
+1, ∆K (t)) = −Φ4 (1) = −2 in Z3 . If p = 5, then ∆K (t) ≡ −(t + 1)2 = −Φ2 (t)2 mod 5, so
+                                       n
+limn→∞ |H1 (X5n )tor | = limn→∞ Res(t5 − 1, ∆K (t)) = −Φ2 (1)2 = −4 in Z5 .
+                                                                                              + −
+   If p = 7,√  then ∆K (t) ≡ −((t + 2)2 − 3) ≡ −ϕ+                                4
+                                                       8 mod 7, where Φ8 = t + 1 = ϕ8 ϕ8 ,
+  ±
+ϕ8 = t2 ± 2t + 1. Let ζ be a primitive 8th root of unity satisfying ζ + ζ√≡ −4 ≡ 3 mod        √ 7.
+Then limn→∞ |H1 (X7n )tor | = −(ζ − 1)(ζ − 1) = −(2 − (ζ + ζ)) = −(2 − ( 2)) = −2 + 2.
+   For a general p, let ζ ∈ Q be a root of unity with order prime to p satisfying ∆K (t) ≡
+−(t−ζ)(t−ζ −1 ) mod p. Then we have limn→∞ |H1 (Xpn )tor | = ±(1−ζ)(1−ζ −1 ). Elementary
+argument shows that there exists a primitive m-th root of unity ζ ∈ Q such that (1 − ζ)(1 −
+ζ −1 ) ∈ Z if and only if m = 1, 2, 3, 4, 6. √If p ≥ √
+                                                     7, then for
+                                                              √ any m = √  1, 2, 3, 4, 6-th root of
+unity ζ, we have ∆K (ζ) = −1, 5, 2 ± 2 −3, ± −1, ±3 −1, −1 ± −3 ̸≡ 0 mod p, so
+±(1 − ζ)(1 − ζ −1 ) ̸∈ Z. Hence we have limn→∞ |H1 (Xpn )tor | ∈ Z if and only if p = 2, 3, 5. □
+Examples 6.6. Let us examine the Z/31 2n Z-covers of K = 41 . Write ∆K (t) = −t2 +3t−1 =
+−(t−α)(t−β). Put ∆3 (t) = −(t−α3 )(t−β 3 ). Then we have ∆3 (t) = −t2 +(α3 +β 3 )t−α3 β 3 =
+−t2 + 18t − 1 ≡ −(t − 1)2 mod 2, ∆3 (1) = 16 > 0, ∆3 (−1) = −20 < 0. By Lemmas 5.1
+                                                   n                          n
+and 5.12, we have |H1 (X3·2n )tor | = −Res(t3·2 − 1, ∆K (t)) = −Res(t2 − 1, ∆3 (t)) for n > 0.
+By |α3 + β 3 |2 = |18|2 = 1/2 and α3 β 3 = 1, we have |α3 |2 = |β 3 |2 = 1. Since α3 − 1
+and β 3 − 1 are roots of −∆3 (t) = t2 − 16t − 16, we see that |α3 − 1|2 = |β 3 − 1|2 = 1/4
+< 2−1/(2−1) = 1/2 and hence 2−ν = |∆3 (1)|2 = 2−4 . Thus, by Theorem 5.7 (2), we have that
+                                                            n                                  n
+|H1 (X3·2n )non-2 | = |H1 (X3·2n )tor | 2−(2n+4) = −Res(t3·2 − 1, ∆K (t))2−(2n+4) = −Res(t2 − 1,
+                                                       3       3
+∆3 (t))2−(2n+4) , and this value converges to − (log α 2)(log
+                                                         4
+                                                              β )
+                                                                  = −9
+                                                                    16
+                                                                       log α log β, where log denotes
+the 2-adic logarithm extended to C2 so that log 2 = 0.
+
+                  n                 0 1 2             3      4    5   6   7     8     9··· 10
+        3·2n                −(2n+4)
+ −Res(t        − 1, ∆K (t))2        1 5 405      10498005   ···                        ···
+               mod 2n               1 1 1             5      5    21 21 85 213 213 213 · · ·
+  Kionke [Kio20] discusses whether the p-adic Betti number belongs to Z, as the p-adic
+analogue of Atiyah’s conjecture. It also would be interesting to ask when the p-adic torsion
+belongs to Z. The observations for J(2, −2) = 41 raise the following questions, to which we
+will give answers in the rest of this subsection.
+Question 6.7. Consider the cyclic covers Xn → X = S 3 − J(2, 2m).
+   (1) Find all pairs (p, m) with limn→∞ |H1 (Xpn )tor | ∈ Z ⊂ Zp and their limit values. Find
+all pairs (p, m) with limn→∞ |H1 (Xpn )tor | = 1.
+   (2) Find conditions of (e, p) with p ∤ e such that limn→∞ |H1 (Xepn )tor | = 0 holds, and study
+the values of ν. Can ν be arbitrarily large, with |H1 (Xe )tor | being small?
+6.3.2. Cases with lim |H1 (Xpn )tor | ∈ Z. We discuss both of the cases with p | m and p ∤ m.
+Proposition 6.8. If p | m, then the Zp -covers of K = J(2, 2m) satisfies
+                                       (
+                                        −sgn(4m − 1) if p = 2,
+                 lim |H1 (Xpn )tor | =                           in Zp .
+                n→∞                     1              if p ̸= 2
+                                                 16
+Proof. Write ∆K (t) = m(t − α)(t − β). Then by |α + β|p = |(2m − 1)/m|p = |1/m|p > 1
+and αβ = 1, we may assume that |α|p > |β|p and hence |α|p = |α + β|p = |1/m|p . Then
+               n                      n  n         n                     n
+limn→∞ Res(tp −1, ∆K (t)) = limn→∞ mp (αp −1)(β p −1) = limn→∞ −(mα)p . The minimal
+polynomial of mα is (t − mα)(t − mβ) = t2 − m(α + β) + m2 αβ = t2 + (1 − 2m)t + m2 ≡
+                                                                        n
+t2 + t = t(t + 1) mod p. Thus mα ≡ −1 mod p and hence limn→∞ − (mα)p = −1 if p = 2,
+                  n
+limn→∞ − (mα)p = 1 if p ̸= 2 in Zp . Note that if p = 2, then we have an additional term
+sgn∆(−1) = sgn(4m − 1) by Lemma 5.1.                                                   □
+Examples 6.9. Let K = J(2, 4) = 52 . Then ∆K (t) = 2t2 − 3t + 2, ∆K (−1) = 7 > 0, and
+                             n           1 2 3          4    ···
+                          n
+                    Res(t2 − 1, ∆K (t)) 7 63 63 60543 · · · .
+                          mod 2n         1 3 7         15    ···
+  Let K = J(2, −4). Then ∆K (t) = −2t2 + 5t − 2, ∆K (−1) = −9 < 0 and
+                      n            1    2        3          4       ···
+                   2n
+            −Res(t − 1, ∆K (t)) −9 −225 −65025 −4294836225 · · · .
+                   mod 2n          1    1        1          1       ···
+ Let K = J(2, 6). Then ∆K (t) = 3t2 − 5t + 3 and
+         n           1   2          3                          4                     ···
+      3n
+ Res(t − 1, ∆K (t)) 64 18496 30417519283264 1729618048727305550814328969659247936576 · · · .
+       mod 3n        1   1          1                          1                     ···
+Proposition 6.10. Suppose p ∤ m. Then the Zp -cover of K = J(2, 2m) satisfies lim =
+limn→∞ |H1 (Xpn )tor | ∈ Z in Zp if and only if one of the following holds.
+     • p = 2 ; lim = sgn(4m − 1) · 3 = ±3.
+     • p = 3 ; 3 | m − 1, lim = 4 or 3 | m + 1, lim = −2.
+     • p = 5 ; 5 | m + 1, lim = −4.
+     • p ̸= 2, 3 ; p | m − 1, lim = 1.
+Proof. In what follows, x ≡ y stands for x ≡ y mod p if otherwise mentioned. Let ξ and ζ
+denote the unique root of unity of order prime to p with |m−ξ|p < 1 and ∆K (t) ≡ ξ(t−ζ)(t−
+                                                                  n
+ζ −1 ) mod p. Again by Corollary 5.11 (2), we have lim Res(tp −1, ∆K (t)) = ξ(1−ζ)(1−ζ −1 ).
+If this value is in Z, then we have ξ = ±1 and ζ 6 = 1, so ∆K (t)/m ≡ (t − 1)2 , (t + 1)2 ,
+t2 + t + 1, t2 + 1, or t2 − t + 1. Note that ξ ≡ ±1 is equivalent to that p | m2 − 1.
+   Since Res(∆K (t), (t + 1)2 ) = (4m − 1)2 , Res(∆K (t), t2 + t + 1) = (3m − 1)2 , Res(∆K (t), t2 +
+1) = (2m − 1)2 , and Res(∆K (t), t2 − t + 1) = (m − 1)2 , we have ∆K (t) ≡ m(t + 1)2 if
+p | 4m − 1, ∆K (t) ≡ m(t2 + t + 1) if p | 3m − 1, ∆K (t) ≡ m(t2 + 1) if p | 2m − 1, and
+∆K (t) ≡ m(t2 − t + 1) if p | m − 1, while ∆K (t) ≡ m(t − 1)2 is not the case.
+   Suppose p | m − 1, so that m ≡ 1. If ∆K (t) ≡ (t + 1)2 , then by 0 ≡ (4m − 1)2 ≡ 32 ,
+we have p = 3. If ∆K (t) ≡ t2 + t + 1, then by 0 ≡ (3m − 1)2 ≡ 22 , we have p = 2. If
+∆K (t) ≡ t2 + 1, then 0 ≡ (2m − 1)2 ≡ 1, which is not the case. If ∆K (t) ≡ t2 − t + 1, then
+by 0 ≡ (m − 1)2 , we just have p | m − 1. (In this case, we need p ̸= 2, 3.)
+   Suppose instead p | m + 1, so that m ≡ −1. If −∆K (t) ≡ (t + 1)2 , then by 0 ≡ (4m − 1)2 ≡
+52 , we have p = 5. If −∆K (t) ≡ t2 + t + 1, then by 0 ≡ (3m − 1)2 ≡ 24 , we have p = 2. If
+−∆K (t) ≡ t2 + 1, then by 0 ≡ (2m − 1)2 ≡ 32 , we have p = 3. If −∆K (t) ≡ t2 − t + 1, then
+by 0 ≡ (m − 1)2 ≡ 22 , we have p = 2. (In this case, by 2 | 6, Corollary 5.11 does not apply,
+while −∆K (t) ≡ t2 + t + 1 also holds.)
+                                                 17
+                                                                                                n
+   If p = 2, then ∆K (t) ≡ t2 −t+1. Lemma 5.1 yields |H1 (X2n )tor | = sgn(∆K (−1))Res(t2 −1,
+                              n
+∆K (t)) = sgn(4m − 1)Res(t2 − 1, ∆K (t)). Hence by Corollary 5.11, we have lim = sgn(4m −
+1)·3. Similarly, if p = 3 and 3 | m−1, then lim = (t+1)2 |t=1 = 22 = 4. If p = 3 and 3 | m+1,
+then lim = −(t2 + 1)|t=1 = −2. If p = 5 and 5 | m + 1, then lim = −(t + 1)2 |t=1 = −4. If
+p ̸= 2, 3 and p | m − 1, then lim = t2 − t + 1|t=1 = 1. Combining these above, we obtain the
+assertion and complete the table.                                                          □
+  By Propositions 6.8 and 6.10, we may conclude the following.
+Corollary 6.11. We have limn→∞ |H1 (Xpn )tor | = 1 if and only if one of the following holds.
+     • p = 2, m is even, and 4m − 1 < 0.
+     • p ̸= 2 and p|m.
+     • p ̸= 2, 3 and p|(m − 1).
+Particularly, for each m ̸= 0, we have limn→∞ |H1 (Xpn )tor | = 1 for only finitely many p’s.
+  We discuss further problems about the cases with lim = 1 in Subsection 6.4.
+
+6.3.3. Can ν be large with re being small? We next investigate the Iwasawa ν-invariants of
+Zp -covers (Xepn → Xe )n of K = J(2, 2m) with e ∈ Z>0 , whilst essential cases would be those
+with p ∤ e. Put rn = Res(tn − 1, ∆K (t)). We have ν > 0 if limn→∞ |H1 (Xepn )tor | = 0 in Zp .
+More precisely, we have the following. Note that repn = 0 for some n is equivalent to m = 1
+and 6 | ep.
+Proposition 6.12. For the Zp -cover (Xepn → Xe )n of K = J(2, 2m) and repn ̸= 0, the
+following conditions are equivalent.
+      • lim |H1 (Xepn )tor | = 0 in Zp .
+      • |H1 (Xe )tor | ≡ 0 mod p.
+      • (Xepn → Xe )n has ν > 0.
+Furthermore, except for the following special cases, we have p−ν = |H1 (Xe )tor |p .
+      • p = 3, 2 | e, |r2 |3 = |re |3 = 1/3.
+      • p = 2, |re |2 = 1/4.
+Proof. Write ∆K (t) = m(t − α)(t − β) and put ∆e (t) = me (t − αe )(t − β e ), so that we
+have re = me (1 − αe )(1 − β e ) = me (2 − (αe + β e )), ∆e (t) = me t2 + (re − 2me )t + me , and
+∆e (t + 1) = me (t − (αe − 1))(t − (β e − 1)) = me t2 + re t + re .
+                                                                              1/2
+   Suppose that p | re . Then we have |αe − 1|p = |β e − 1|p = |re |p . If p > 3, then
+     1/2                                                                 1/2
+|re |p ≤ p−1/2 < p−1/(p−1) , and hence | log αe |p = | log β e |p = |re |p and p−ν = |H1 (Xe )tor |p .
+                                             1/2
+If instead p = 3 and 32 | re , then by |re |p ≤ p−1 < p−1/(p−1) , we obtain a similar result. If
+                                         1/2
+instead p = 2 and 24 | re , then by |re |p ≤ 2−2 < 2−1 = p−1/(p−1) , we obtain a similar result.
+Thus, we obtain the assertion.                                                                     □
+Remark 6.13. By a p-adic analogue of Lindemann’s theorem (cf. [Mah33, Nes08]) asserting
+that α ∈ Qp with 0 < |α|p < 1 implies log α ̸∈ Q, one might expect that the conditions
+in Proposition 6.12 (resp. Proposition 7.12) are equivalent to lim |H1 (Xepn )non-p | ̸∈ Q (resp.
+lim |Cl0 (kepn )non-p | ̸∈ Q).
+Examples 6.14. Let K = J(2, 2) = 31 with ∆K (t) = t2 − t + 1. For e ≤ 10, we have
+                                                 18
+                             e              1 2 3 4 5 6 7 8 9 10
+                                                                                      ,
+                    Res(t − 1, ∆K (t)) 1 3 22 3 1 0 1 3 22 3
+                           e
+
+     • ν = 1 for (e, p) = (2, 3), (4, 3), (6, 3), (8, 3),
+     • ν = 2 for (e, p) = (3, 2), (9, 2).
+  Let K = J(2, −2) = 41 with ∆K (t) = −t2 + 3t − 1. For e ≤ 10, we have
+             e            1 2 3             4        5       6     7         8          9       10
+                                                                                                   ,
+    Res(t − 1, ∆K (t)) 1 −5 2 −3 5 11 −2 5 29 −3 5 7 2 19 −53 112
+         e                            4       2        2      8      2      2 1 2     4   2
+
+     • ν = 1 for (e, p) = (2, 5), (4, 5), (6, 5), (8, 5),
+     • ν = 2 for (e, p) = (4, 3), (5, 11), (7, 29), (8, 3), (8, 7), (9, 19), (10, 11),
+     • ν = 4 for (e, p) = (3, 2), (9, 2).
+  Let K = J(2, 4) = 52 with ∆K (t) = 2t2 − 3t + 2. For e ≤ 10, we have
+                      e             1 2 3 4               5     6      7     8 9         10
+                                                                                              ,
+            Res(t − 1, ∆K (t)) 1 7 5 3 7 11 5 7 13 3 7 5 7 112
+                  e                           2    2        2   2        2   2      2   1
+
+     • ν = 1 for (e, p) = (2, 7), (4, 7), (6, 7), (8, 7),
+     • ν = 2 for (e, p) = (3, 5), (4, 3), (5, 11), (6, 5), (7, 13), (8, 3), (9, 5), (10, 11).
+Examples 6.15 (Large base p-class number). For K = J(2, 2m), we have r2 = 4m − 1,
+r3 = 9m2 − 6m + 1 = (3m − 1)2 , and r4 = (2m − 1)2 (4m − 1). Under the assumption of
+Proposition 6.12, if p | 4m − 1 with exponent 1, then we have ν = 1 for even e. If instead
+p ∤ 4m − 1 and p | re , then ν is even.
+   For any p > 3 and a ∈ Z≥0 , if we put m = (pa + 1)/2, then we have pa = 2m − 1 and
+|r4 |p = p−2a . Hence for e = 4, we have ν = 2a.
+   For any p with p ≡ 3 mod 4 and a ∈ Z≥0 , if we put m = (32a+1 + 1)/4, then we have
+r2 = 4m − 1 = p2a+1 . Hence for e = 2, we have ν ≥ 2a + 1.
+   For p = 2 and a ∈ Z≥0 , if we put m = (22c+1 + 1)/3, then we have r3 = (3m − 1)2 =
+22+2b = 22+4c . Hence for e = 3, we have ν ≥ 2 + 4c.
+Examples 6.16 (Small base p-class number and large ν). Let us examine the two exceptional
+cases in Proposition 6.12. In these cases, |re |p = 1/p holds and ν becomes arbitrarily large.
+  (1) Suppose p = 3 and |r2 |3 = 1/3. Then, since r2 = 4m − 1, we have m = 3a + 1
+with a = 3b or 3b + 1, and hence m = 9b + 1 or 9b + 4, b ∈ Z. (i) If m = 9b + 1, then
+r6 = 35 b2 (12b + 1)(27b + 2)2 , |r6 |3 = |35 b2 |3 . By Proposition 6.12 and λ = 2, we have
+ν = v3 (r6 ) − 2 = 5 + 2v3 (b) − 2 = 3 + 2v3 (b). For instance, if we put b = 3c with c ∈ Z, then
+we obtain m = 3c+2 + 1 and ν = 3 + 2c for (p, e) = (3, 2). More concretely, if we put c = 8,
+then we see that the Z3 -cover (X21 3n → X3 )n of K = J(2, 2(310 + 1)) = J(2, 118100) with
+e = 2 has ν = 19. (ii) If instead m = 9b + 4, then by |r6 |3 = 1/33 , (X21 3n → X3 )n has ν = 1.
+  (2) Suppose p = 2 and |r3 |2 = 1/4. Then by r3 = (3m − 1)2 , we have 3m − 1 = 2(2a + 1),
+a = 3b, m = 4b + 1, b ∈ Z. Since r6 = 26 b2 (6b + 1)2 (16b + 3) and λ = 2, Proposition 6.12
+yields that ν = v2 (r6 ) − 2 = 6 + 2v2 (b) − 2 = 4 + 2v2 (b). For instance, if we put b = 2c with
+c ∈ Z, then we have m = 2c+2 + 1 and ν = 4 + 2c. More concretely, if we put c = 48, then
+the Z2 -cover (X2n 31 → X3 )n of K = J(2, 2(250 + 1)) with e = 3 has ν = 100.
+  By Examples 6.15 and 6.16, we may conclude the following.
+Proposition 6.17. For any p and arbitrary large N > 0, we may find K = J(2, 2m) and
+p ∤ e such that the Zp -cover (Xepn → Xe )n has ν > N . Furthermore, for (p, e) = (2, 3), (3, 2),
+we may find such Zp -covers with the base p-class number |H1 (Xe )(p) | = 4, 3 respectively.
+                                                  19
+   For a general knot K and a small p, we may have a slightly large ν, namely, p−ν <
+|H1 (Xe )tor |p holds. Nevertheless, such p is bounded by the degree of ∆K (t), and hence a
+fixed K has bounded ν’s when (p, e) moves.
+
+Remark 6.18. For any Zp -cover (Xepn → Xe )n of a knot K in S 3 , we always have ν ≥ 0.
+This is not the case for a general link in S 3 . Indeed, let Lm = K1 ∪ K2 be the m-twisted
+Whitehead link in S 3 with the Alexander polynomial ∆(t1 , t2 ) = m(1 − t1 )(1 − t2 ) and let
+Xn → X = S 3 − Lm denote the “total linking number” Z/nZ-cover, that is, the cover
+corresponding to the kernel of the surjective homomorphism π1 (X) ↠ Z/nZ sending all
+meridians of Lm to 1. If we put m = pµ with µ ∈ Z≥0 , then
+                                                         Q a formula of Mayberry–Murasugi n
+[MM82] or Porti [Por04] yields that |H1 (Xpn )tor | = pn ζ; ζ pn =1, ζ̸=1 ∆(ζ, ζ) = p3n+µp −µ and
+hence ν = −µ may take any non-positive integer if µ moves. The cases of links with
+multivariable Alexander polynomials will be extensively discussed in [TU23].
+
+6.4. Livingston’s results. In the knot theory side, we may choose the extension degree p
+and the branch locus K independently, so we may consider several analogues of Weber’s class
+number problem. Livingston’s result in the following considers the set of all prime numbers.
+We may also verify this assertion by using Lemma 6.2.
+
+Proposition 6.19 (Livingston [Liv02, Theorem 1.2]). Let K be a knot in S 3 . Then, the
+equality |H1 (Xpn )tor | = 1 holds for every prime number p and positive integer n if and only if
+every non-trivial factor of the Alexander polynomial ∆K (t) is the m-th cyclotomic polynomial
+with m being divisible by at least three distinct prime numbers.
+
+Examples 6.20. Note that a knot with any prescribed Alexander polynomial may be con-
+structed by Rolfsen’s method in [Rol76]. Namely, if we have ∆(t) ∈ Z[t] with ∆(1) = 1 and
+∆(t) = ˙ ∆(1/t), then we have a knot K with ∆K (t) = ∆(t).
+   There are many knots with ∆K (t) = 1. A knot K with ∆K (t) = Φ30 (t) = t8 + t7 − t5 −
+t4 − t3 + t + 1 would be the initial example with ∆K (t) ̸= 1 satisfying |H1 (Xpn )tor | = 1 for
+all p and n. A systematic study of such knots would be of further interest.
+   If p is a fixed prime number, then a knot K with ∆K (t) = Φ30 (t) + p(t6 − t5 − t3 + t2 )
+satisfies limn→∞ |H1 (Xpn )tor | = 1 and (|H1 (Xpn )|)n ̸= (1). We wonder if there exists a knot
+with limn→∞ |H1 (Xpn )tor | = 1 and (|H1 (Xpn )tor |)n ̸= (1) for infinitely many p’s.
+
+   A subtle question from a viewpoint of the Sato–Tate conjecture in number theory (cf. Sub-
+subsection 7.2.2) is to ask whether there exist a knot K such that the set P (K) of p’s with
+limn→∞ |H1 (Xpn )tor | = 1 is an infinite set but the density of P (K) in the set of all prime
+numbers is zero. As we have seen in Proposition 6.3 and Corollary 6.11, torus knots Ta,b
+and twists knots J(2, 2m) ̸= 01 are two extreme cases on the opposite sides; they satisfy
+limn→∞ |H1 (Xpn )tor | = 1 and ̸= 1 for almost all p, respectively. We wonder if there is a class
+with an intermediate behavior.
+   Another approach to formulating an analogue of the Sato–Tate conjecture is to consider
+an infinite family (Ki )∈Z>0 of disjoint knots in S 3 satisfying some equidistribution theorem,
+such as the Chebotarev law (cf. [Maz12, McM13, Uek21a, Uek21b]). It would be interesting
+to study the density of knots with the p-adic torsion being 1 for each fixed p. A possible
+clue is Dehornoy’s study on the Lorenz knots (≒ modular knots) in [Deh15], which is an
+analogue of the Riemann/Weil conjecture in a view of Noguchi [Nog05].
+                                               20
+   For a branched Zp -cover (Mpn → M1 )n , to ask whether all Mpn ’s are QHS3 ’s, or equiv-
+alently, to whether every H1 (Mpn ) is a finite group, is also a weak analogue of Weber’s
+problem. By ∆K (1) = 1, we have the following.
+Proposition 6.21 ([Liv02, Corollary 3.2]). The branched Z/pn Z-cover of a knot in S 3 is
+always a QHS 3 .
+   This proposition means that Kionke’s p-adic Betti number is zero. It would be also
+interesting to study p-adic refinements of [Liv02, Theorem 1.1] and [Kim09] on concordance.
+
+                                     7. Algebraic curves
+   Theorems on the p-adic limit of cyclic resultants are applicable to algebraic curves (func-
+tion fields) as well. We examine the cases of elliptic curves as examples and point out
+conditions for the p-adic limit value being zero and one.
+
+7.1. A formula for function fields. Let us recollect some properties of function fields to
+obtain an analogue of Fox–Weber’s formula. Basic references are due to Rosen [Ros02] and
+Stichtenoth [Sti09].
+  Let k be a finite extension of Fl (x), l being a prime number. (We use l instead of p′ .) Let
+F(k) denote the constant field of k and put q = le = |F(k)|. Let Dk , Pk , and Ek denote the
+set of divisors, that of principal divisors, and that of effective divisors of k respectively. Put
+Dkn = {A ∈ Dk | degA = n} and Ekn = {A ∈ Ek | degA = n} for each n ∈ Z≥0 . Let g(k)
+denote the genus of k. The congruent zeta function of k is defined by
+                                                X       1
+                                       ζk (s) =        degA
+                                                A∈E
+                                                    (q      )s
+                                                           k
+
+
+and satisfies
+                                    ∞                                       −1
+                                    X |E n | k
+                                                      Y           1
+                         ζk (s) =                 =      1−                       .
+                                    n=0
+                                          (q n )s     P ∈Pk
+                                                               (q degP )s
+
+This Dirichlet series is known to absolutely converge to a holomorphic function on Re(s) > 1.
+Moreover, we have the following.
+Proposition 7.1 (Hasse–Weil, cf. [Wei48], [Ros02, Theorem 5.9]). There exists Lk (t) ∈ Z[t]
+of degree 2g(k) satisfying
+                                            Lk (q −s )
+                             ζk (s) =
+                                      (1 − q −s )(1 − q 1−s )
+on Re(s) > 1.
+   This Lk (t) is called the L-polynomial of k. The right-hand side is an analytic continuation
+of ζk (s) to C as a meromorphic function. In addition, we have the following.
+     • Lk (0) = 1, Lk (1) = |Cl0 (k)|,
+                                  1
+     • Lk (t) = q g(k) t2g(k) Lk ( ),
+                                  qt
+                Q2g(k)                                                    √
+     • Lk (t) = i=1 (1 − αi t) for some algebraic integers αi with |αi | = q.
+                                                      21
+If we write Lk (t) = a2g(k) t2g(k) + · · · + a1 t + a0 , then we have a0 = 1, a1 = |Ek1 | − (q + 1),
+a2g(k) = q g(k) , and a2g(k)−i = q g(k)−i ai for 0 ≤ i ≤ 2g(k). If kn /k be a constant extension of
+degree n, then we have kn = k F(kn ), g(kn ) = g(k), Lkn (t) = 2g(k)             n
+                                                                    Q
+                                                                       i=1 (1 − αi t), and hence
+                                         2g(k)
+                                         Y
+                   0
+                |Cl (kn )| = Lkn (1) =         (1 − αin ) = Res(tn − 1, t2g(k) Lk (1/t)).
+                                         i=1
+                          ′
+For any prime number l ̸= l, the Frobenius polynomial Fk (t) of k is defined as the charac-
+teristic polynomial of the geometric Frobenius action on the l′ -adic étale cohomology of the
+algebraic curve corresponding to k and satisfies Fk (t) = t2g(k) Lk (1/t) (cf. [AP04]). Hence we
+obtain the following (See also [Kis97, Section 2]).
+Proposition 7.2. Let k be a function field and kn /k a constant extension of degree n. Then
+                                 |Cl0 (kn )| = |Res(tn − 1, Fk (t))|.
+  This formula may be seen as an analogue of Fox–Weber’s formula (Proposition 6.1) for a
+constant extension of a function field.
+  In a geometric extension of a function field, the genera may grow (cf. [KW18]). In the
+cases of knots, if we remove the assumption that ∆K (t) does not vanish on roots of unity,
+then the 1st Betti numbers grow. We may expect further analogies there.
+7.2. Elliptic curves. We observe the cases of elliptic curves as examples. Basic literatures
+are Silverman [Sil09] and Diamond–Shurman [DS05]. Let E be an elliptic curve over a finite
+field F and let k denote the function field of E, that is, we have kE = Frac(F[x, y]/(E(x, y))).
+In addition, let E(F) denote the Model–Weil group, that is, the union of the set of F-rational
+points of E and {∞}. Write FE (t) = Fk (t). Then, we have |Cl0 (kE )| = FE (1) = |E(F)|. Let
+F′ /F be a finite extension and let EF′ denote the same elliptic curve with the coefficient field
+replaced by F′ . Then we have kEF′ = F′ kE and |Cl0 (kEF′ )| = FEF′ (1) = |E(F′ )|. If F = Fl ,
+then the Frobenius polynomial of E is given by
+                               FE (t) = t2 − (l + 1 − |E(Fl )|)t + l.
+Write FE (t) = (t − α)(t − β). For each e ∈ Z>0 and n ∈ Z≥0 , write EFlepn = Elepn . Then,
+                                                          n          n
+                                 FElepn (t) = (t − αep )(t − β ep )
+coincides with the Frobenius polynomial of the constant Z/pn Z-extension kElepn of kEle .
+   In what follows, we first examine a fixed elliptic curve over F5 for p = 2, 3, 5 and e = 1, 3
+and raise a question. Secondly, we study conditions for limn→∞ |Cl0 (kElpn )| ∈ Z with focus
+on the cases with p = l. Finally, we discuss the Iwasawa ν-invariants for the cases with
+limn→∞ |Cl0 (kElpn )| = 0.
+7.2.1. Observations. We examine the cases of E : y 2 = x3 +3x+3, l = 5, e = 1, 3, p = 2, 3, 5.
+Examples 7.3. Let l = 5 and E : y 2 = x3 + 3x + 3. Then |E(F5 )| = FE5 (1) = 5 and
+FE5 (t) = t2 − (5 + 1 − 5)t + 5 = t2 − t + 5.
+   If p = 2, then by t2 − t + 5 ≡ (t2 + t + 1) = Φ3 (t) mod 2 and FE5 (−1) = 5 > 0, we have
+limn→∞ |Cl0 (E52n )| = Φ3 (1) = 3.                                                              √
+                       2              2                                    0                 −1+ −1
+   If
+   √
+      p =  3, then by t  −
+                         √
+                           t + 5 ≡  t   + 2t + 2 mod 3, we have lim n→∞ |Cl  (E53 n )| = 1 −
+                                                                                                2
+                                                                                                    =
+3− −1                −1+ −1
+   2
+        , where ζ =      2
+                               is a primitive 8-th root of unity with ζ + ζ ≡ −2, ζζ ≡ 2 mod 3.
+                                                    22
+                                                                                                      √
+   If p = 5, then by FE5 (1) = 5, we have limn→∞ |Cl0 (E55n )| = 0 in Z5 . Let α = 1+ 2−19
+denote the larger root of FE (t) = t2 − t + 5, so that |α|l holds. Since α − 1 is the smaller
+root of EF (1 + t) = t2 + t + 5, we see |α − 1|5 = 5−1 < 5−1/4 . Thus, we have λ =
+ν = 1 and the value |Cl0 (E55n )non-5 | = |Cl0 (E55n )| 5−(n+1) converges to √a non-zero value
+               n                                      5n
+limn→∞ Res(t5 − 1, t2 − t + 5)5−(n+1) = limn→∞ 1−α 5n+1
+                                                         = − log
+                                                              5
+                                                                 α
+                                                                   = −1
+                                                                      5
+                                                                        log 1+ 2−19 ;
+                  n                1             2            3     4     5      6    ···
+           5n              −(n+1)    2
+      Res(t − 1, FE5 (t)) 5       11 11 × 19704014845201 · · ·
+                                         2
+                                                                                      ··· .
+                     n
+                mod 5              1            21           71 321 1571 14071 · · ·
+Examples 7.4. Let the notation be as in Examples 7.3 and put q = 53 for instance. Then
+                                                                                n         n
+FE53 (t) = (t − α3 )(t − β 3 ) = t2 + 14t + 125, FE53pn (t) = (t − α3p )(t − β 3p ), and hence
+                                    n
+|Cl0 (E53pn )| = FE53pn (1) = Res(tp − 1, t2 + 14t + 125). Note that FE53 (1) = 140.
+   If p = 2, then by 2 | 140, we have limn→∞ |Cl0 (E53·2n )| = 0 in Z2 . Since t2 + 14t + 125 ≡
+t2 + 1 = (t − 1)2 mod 2, we have λ = 2 and |Cl0 (E53·2n )|2−2n converges to a non-zero value in
+Z2 . Since |α3 −1|2 < 1, |β 3 −1|2 < 1, and |(α3 −1)(β 3 −1)|2 = |140|2 = 2−2 ≥ (2−1 )2 , we may
+have ν > 2. In fact, we have ν = 4; If we put ε = α3 − 1 or β 3 − 1, then a direct calculation
+shows that |ε|2 = |ε2 /2|2 = 1/2, |ε − ε2 /2|2 = |ε4 /4|2 = 1/4, |ε − ε2 /2 − ε4 /4|2 = 1/4,
+while other terms satisfy |εn /n|2 < 1/4. Thus, we have | log α3 |2 = | log β 3 |2 = 2−2 , ν = 4,
+and limn→∞ |Cl0 (E53·2n )non-2 | = 2−4 (log α3 )(log β 3 ) = 16 9
+                                                                  (log α)(log β), where log denotes the
+2-adic logarithm extended to C2 so that log 2 = 0;
+                 n                 0     1 2         3          4 5 6 7              8   9      10 · · ·
+        2n                −2n−4
+  Res(t − 1, FE53 (t))2           35/4 7 245 953785 · · ·                                                  .
+             mod 2n                      1 1         1          1 17 17 17 145 401 401 · · ·
+   If p = 3, then by 3 ∤ 140 and t2 + 14t + 125 ≡ t2 + 2t + 2 mod 3, the limit is the same as
+the case with q = 5.
+   If p = 5, then by 5 | 140, we have limn→∞ |Cl0 (E53·5n )| = 0. By |α3 − 1|5 = |FE53 (1)| =
+5−1 < 5−1/4 and |β 3 − 1|5 = 1, we have λ = ν = 1, and the value |Cl0 (E                 √5
+                                                                                             3·5n )non-5 | =
+    0                                                     − log α 3    −3 log α             −19
+                −(n+1)                                                            −3   1+
+|Cl (E53·5n )|5        converges to a non-zero value          5
+                                                                    = 5 = 5 log 2 .
+  The following question is an analogue of Question 6.7 for elliptic curves;
+Question 7.5. Consider the constant Z/nZ-extensions of the function field of an elliptic
+curve over Fl .
+  (1) Find all cases with lim = limn→∞ |Cl0 (kElpn )| ∈ Z. Find conditions for the limits being
+specific values, especially for the case with lim = 1.
+  (2) Find conditions of (e, p) with p ∤ e such that limn→∞ |Cl0 (kElepn )| = 0 holds, and study
+the values of ν. Can ν be arbitrarily large, while |Cl0 (kEle )| being small?
+7.2.2. Cases with lim |Cl0 (kElpn )| ∈ Z. First, we focus on the cases with p = l.
+Examples 7.6. Let E : y 2 = x3 − 1 with good reduction at l ̸= 2, 3. Let us investigate
+                     kE . We have FE (t) = t2 − (l + 1 − |E(Fl )|)t + l. By Hasse’s bound
+the Zl -extension of √
+|E(Fl )|−(l+1)| ≤ 2 l, we have l | (l+1−|E(Fl )|) if and only if l+1−|E(Fl )| = 0. By [DS05,
+Exercise 8.3.6], we have |E(Fl )| ≡ 1 if and only if l ≡ 2 mod 3. Thus, if l ≡ 2 mod 3, then
+both roots of FE (t) = t2 + l are smaller than 1, and hence limn→∞ |Cl0 (kElln )| = 1. If instead
+l ≡ 1 mod 3, then the larger root α of FE (t) satisfies |α|l = 1 and limn→∞ |Cl0 (kElln )| = 1 − ζ
+                                                    23
+holds for the l-prime-th
+         (l−1)/6 (l−1)/3
+                         root of ζ with |α − ζ|l < 1. We have ζ = 1 if and only if |E(Fl )| ≡
+1 − (−1)         (l−1)/2
+                         ≡ 0 mod l, which is in fact not the case by [Ols76].
+Definition 7.7 (cf.[Maz72, LT76, DS05]). Let E be an elliptic curve over Q with good
+reduction at Fl . If |E(Fl )| ≡ 1 mod l, then l is called a supersingular prime of E. If
+|E(Fl )| ≡ 0 mod l, then l is called
+                              √      an anomalous prime of E. We say that E has complex
+multiplication (CM ) √over Q( D) with D < 0 if End(E) is isomorphic to an order of the
+ring of integers of Q( D).
+   Put a = 1 + l − |E(Fl )|. Since FE (t) = t2 − at + l ≡ t(t − a) mod l, we may write
+                                                                                           n
+FE (t) = (t − α)(t − β) with |α|l ≤ 1 and |β|l < 1. If |α|l < 1, then we have limn→∞ Res(tl −
+                                                          n
+1, FE (t)) = 0. If |α|l = 1, then we have limn→∞ Res(tl − 1, FE (t)) = 1 − ξ, where ξ is the
+unique root of unity with order prime to p satisfying |α − ξ|l < 1. We see that ξ ∈ Z if
+                                                              n
+and only if ξ = ±1. Therefore, if we have limn→∞ Res(tl − 1, FE (t)) ∈ Z, then we have
+               n
+limn→∞ Res(tl − 1, FE (t)) = 0, 1, 2 in Zl according as t√− a ≡ t − 1, t, t + 1 mod l and
+|E(Fl )| ≡ 0, 1, 2 respectively. By Hasse’s bound |a| ≤ 2 l, we always have FE (1) ≥ 0 and
+FE (−1) ≥ 0. Hence these limits coincide with limn→∞ |Cl0 (kElln )| for any l. Thus, we obtain
+the following.
+Proposition 7.8. Let E be an elliptic curve over Q with good reduction at Fl . If the limit
+limn→∞ |Cl0 (kElln )| in Zl is a rational integer, then limn→∞ |Cl0 (kElln )| = 0, 1, 2. Moreover,
+   • We have limn→∞ |Cl0 (kElln )| = 0 in Zl if and only if l is an anomalous prime, that is,
+|E(Fl )| ≡ 0 mod l holds. We mostly have ν = 1 and the only exceptional cases are those with
+l = 2, |E(Fl )|2 = 1/2, and ν = 2 (see Propositions 7.13 and Examples 7.14).
+   • We have limn→∞ |Cl0 (kElln )| = 1 in Zl if and only if l is a supersingular prime of E,
+                                                                         √
+that is, |E(Fl )| ≡ 1 mod l holds. If in addition E has CM over Q( D) with D < 0, then
+limn→∞ |Cl0 (kElln )| = 1 in Zl if and only if the Legendre symbol satisfies ( Dl ) ̸= −1.
+   • We have limn→∞ |Cl0 (kElln )| = 2 if and only if |E(Fl )| ≡ 2 mod l holds.
+  Let E be an√elliptic curve over Q and put al = 1 + l − |E(Fl )|. If l ≥ 5, then the Hasse
+bound |al | ≤ 2 l yields the following table of lim = limn→∞ |Cl0 (kElln )|.
+                               |E(Fl )| al lim           l
+                                  l      1    0    anomalous
+                                l+1      0    1 supersingular
+                                l + 2 −1 2               –
+Elkies [Elk87] proved that every E has infinitely many supersingular primes. Mazur asked
+in [Maz72, Section 1, b)] whether there are infinitely many anomalous primes, which is now
+proved in the affirmative for most cases [BBK+ 19, Corollary 4.3]. Primes with al ≡ −1 also
+appears in [BBK+ 19, Remark 2.6]. In addition, Namba–Sato and Serre–Tate’s conjecture in
+the 1960s and Lang–Trotter’s refinement expect the following: Let NE denote the conductor
+of E, let r ∈ Z, and
+                  √ assume additionally r ̸= 0 if E is CM. Then, πE,r (x) = {l | l < x, al =
+r, l ∤ NE } ∼ CE,r x/ log x for a constant CE,r ≥ 0 (cf. [LT76, WX21]). Hence, by the prime
+number theorem π(x) = {l | l < x} ∼ x/ log x and the Hasse bound, the density of each of
+such primes in the set of all primes is expected to be zero, assuming r ̸= 0 if E is CM.
+Examples 7.9. Let E : y 2 = x3 − 5. Then l = 37 is known to be an anomalous prime
+of E. We have FE (t) = t2 − t + 37 ≡ t(t − 1) mod 37 and hence limn→∞ |Cl0 (kElln )| = 0.
+                                                24
+              √                     √
+Put α = 1+ 2−147 and β = 1− 2−147 so that we have FE (t) = (t − α)(t − β) with 1/l =
+|β|l < |α|l = 1. Since α − 1 is the smaller root of FE (1 + t) = t2 + t + 37, we have
+|α − 1|l = 1/l < l−1/(l−1) and hence | log α|l = 1/l. By Proposition 7.2 and Theorem 5.7, we
+have λ = ν = 1 and the value |Cl0 (kElln )non-l | = |Cl0 (kElln )| l−(n+1) converges to a non-zero
+                                                             ln
+                                                                                       √
+                      n
+value limn→∞ Res(tl − 1, FE (t))l−(n+1) = limn→∞ 1−α
+                                                  ln+1
+                                                       = − log
+                                                            l
+                                                               α
+                                                                 = −1
+                                                                   37
+                                                                      log 1+ 2−147 ;
+                                    n                  0 1 2     3   ···
+                         n                                                 .
+                  Res(t37 − 1, FE (t))37−(n+1) mod 37n 1 1 741 13062 · · ·
+  Next, let us briefly examine the cases with p ̸= l. Since FE (t) is monic, the argument
+becomes much easier than the case of twist knots in Proposition 6.10, yielding the following.
+Proposition 7.10. If lim = lim |Cl0 (kElepn )| ∈ Z, then according as FE (t) = t2 − at + l ≡
+(t + 1)2 , (t − 1)2 , (t + 1)(t − 1), t2 + t + 1, t2 + 1, t2 − t + 1 mod p, we have lim = 4, 0, 0, 3, 2, 1
+respectively. Especially, lim = 1 if and only if l ≡ 1 and a = 2 − |E(Fl )| ≡ −1 mod p.
+  Propositions 7.8, 7.10 completes the list of the cases with the p-adic limit being in Z. The
+cases with lim = 0 will be further discussed in below.
+
+7.2.3. Can ν be large with re being small? For an elliptic curve E over Fl with the function
+field k, let kn /k denote the constant Z/nZ-extension. Here we give a slightly systematic
+study of the Iwasawa ν-invariants and answer the following question.
+Question 7.11 (A paraphrase of Question 7.5 (2)). For any N > 0, find a Zp -extension
+kepn /ke with p ∤ e, |Cl0 (ke )(p) | < pν , ν > N .
+       F (t) = t2 − (l + 1 − |E(Fl )|)t + l, a = l + 1 − |E(Fl )|. By Hasse’s bound, we have
+   Put √
+|a| ≤ 2 l. Put rn = Res(tn − 1, F (t)), so that we have |r1 | = |E(Fl )|, |rn | = |Cl0 (kn )|. If we
+write F (t) = (t − α)(t − β), then we have rn = 1 + ln − (αn + β n ). A similar argument to
+Proposition 6.12 yields the following.
+Proposition 7.12. For any e ∈ Z>0 , the following conditions are equivalent.
+    • limn→∞ |Cl0 (kepn )| = 0 in Zp
+    • |Cl0 (ke )| ≡ 0 mod p
+    • (kepn /ke )n has ν > 0.
+Furthermore, except for the following special cases, we have pν = |Cl0 (ke )(p) |.
+     • p = 3, |re |3 = 1/3.
+     • p = 2, |re |2 = 1/2, 1/4.
+  Since F (t) has less symmetricity than the ∆K (t) of twist knots, we have slightly more
+exceptional cases than in Proposition 6.12. More precisely, we have the following.
+Proposition 7.13. (1) If p ∤ le − 1, then Fe (t) has just one root which is close to 1, and the
+only exceptional cases are p = l = 2, |re |2 = 1/2, ν = 2.
+  (2) If p | le − 1, then Fe (t) has two roots αe , β e close to 1. The only exceptional cases are
+p = 2, |re |2 = 1/2, 1/4 and p = 3, |re |3 = 1/3.
+                                              1/2
+  (i) If in addition |re + (le − 1)|p ≤ |re |p , then we have |αe − 1|p = |β e − 1|p .
+                                          1/2
+  (ii) If instead |re + (le − 1)|p > |re |p , then then we have |αe − 1|p ̸= |β e − 1|p .
+                                                   25
+Proof. If we put Fn (t) = (t − αn )(t − β n ), then we have rn = Fn (1), Fn (t) = t2 − (αn + β n )t +
+ln = t2 − (ln + 1 − rn )t + ln , Fn (t + 1) = (t − (αn − 1))(t − (β n − 1)) = t2 + (2 − αn − β n )t +
+(αn − 1)(β n − 1) = t2 + (rn − (ln − 1))t + rn . Thus, whether p | ln − 1 or not determines the
+number of roots of Fm (t) that are close to 1.
+   Suppose p | le − 1, so that |1 − αe |p < 1 and |1 − β e |p < 1. If |1 − αe |p = |1 − β e |p , then
+|re − (le − 1)|p = |(1 − αe ) + (1 − β e )|p ≤ |1 − α|p = |re |1/2 . If instead |1 − αe |p > |1 − β e |p , then
+by rn = (1 − αe )(1 − β e ), we have |re − (le − 1)|p = |(1 − αe ) + (1 − β e )|p = |1 − α|p > |re |1/2 .
+   Most part of the assertion is proved by a similar argument to Proposition 6.12. Exam-
+ples 7.14 completes the assertion (1). Examples 7.15 completes the assertion (2).                            □
+
+  Let us study the exceptional cases in Proposition 7.13 (1).
+Examples 7.14. Suppose p = l (so that p ∤ le − 1). If p = 2 and |r1 |2 = 1/2, then we have
+ν = 2. If otherwise, we have ν = 1.
+Proof. By Fe (t + 1) ≡ t2 − (ln + 1)t ̸≡ t2 − t, Fe (t) has just one root αe such that |r1 | = |αe −
+1|p < 1. If p > 3, then by |re |p ≤ 1/p < 1/p1/(p−1) , we have |re |p = |αe − 1|p = | log α|p = p−ν .
+If p = 2 and 4 | re , then by |re |2 ≤ 1/4 < 1/2, we have the same. Note that if 2 ∤ e, then re /r1
+is the square of an integer. Hence if p = 2 and |re |2 = 1/2, √ then we have |re |2 = |r1 |2 = 1/2.
+If p = l = 2 and e = 1, then by Hasse’s bound |a| ≤ 2 2 and that r1 = F (1) = 3 − a, we
+have |3 − a|1 = 1/2, and hence a = 1. In this case we have F (t) = t2 − t + 2 and ν = 2 > 1.
+For instance, E : y 2 + xy − x3 − x = 0 is such a case. In addition, we have F3 (t) = t2 + 5t + 8
+and (r31 2n )n also have ν = 2.                                                                    □
+
+  We next study exceptional cases in Proposition 7.13 (2) (i) with e = 1. Note that λ = 2.
+Examples 7.15. Let p = 2 and 2 | l − 1.
+   • Let |r1 |2 = |l + 1 − a|2 = 1/2. For instance, let l = b21+c + 1, 2 ∤ b, b, c ∈ Z≥0 . Note
+that such a prime number exists for arbitrary large c by Dirichlet’s theorem on arithmetic
+progressions. If a = 0, then we have r1 = F (1) = 2(b2c + 1), r4 = 22c+4 b2 (b2c + 1)2 ,
+v2 (r4 ) = 2c + 4. By λ = 2, Proposition 7.12 yields ν = v2 (r4 ) − 2 · 2 = 2c, while |r1 |2 = 1/2.
+   • Let |r1 |2 = |l + 1 − a|2 = 1/4. For instance, if l = b2c+2 + 1, 2 ∤ b, b, c ∈ Z≥0 , a = −2,
+then v2 (r1 ) = 2, v2 (r4 ) = 2c + 6, ν = 2c + 6 − 4 = 2c + 2.
+   • If |r1 |2 = 1/2d with d > 2, then ν is determined by r1 .
+Examples 7.16. Let p = 3. If 3 | l − 1, then we have |r1 |3 = |l + 1 − a|3 = 1/3. For instance,
+if l = b32+c + 1 with 3 ∤ b, b, c ∈ Z≥0 and a = 2, then v3 (r33 ) = c + 8, ν = c + 8 − 6 = c + 2.
+  Examples 7.15 and 7.16 answer Question 7.11. Cases in (2) (ii) may be treated similarly.
+Remark 7.17. For any elliptic curves over Fl , we have ν ≥ 0, as in the cases of knots.
+We wonder if there is an analogous situation to the cases of links with arbitrary negative ν
+(cf. Remark 6.18). A systematic study of the Iwasawa ν-invariants of number fields may be
+found in Sumida-Takahashi’s works [ST04, ST07].
+Remark 7.18. We may study Zp -covers of a 3-manifold and constant Zp -extensions of a
+function field as subcovers or subextensions of the Z-cover
+                                                    b       or the Z-extension
+                                                                   b           in a parallel
+manner. We expect further interactions between these objects.
+                                                      26
+                                             References
+[AP04]  Yves Aubry and Marc Perret, On the characteristic polynomials of the Frobenius endomorphism
+        for projective curves over finite fields, Finite Fields Appl. 10 (2004), no. 3, 412–431. MR 2067606
+[Apo70] Tom M. Apostol, Resultants of cyclotomic polynomials, Proc. Amer. Math. Soc. 24 (1970), 457–462.
+        MR 251010
+[BBK+ 19] L. Babinkostova, J. C. Bahr, Y. H. Kim, E. Neyman, and G. K. Taylor, Anomalous primes and
+        the elliptic Korselt criterion, J. Number Theory 201 (2019), 108–123. MR 3958043
+[Deh15] Pierre Dehornoy, On the zeroes of the Alexander polynomial of a Lorenz knot, Ann. Inst. Fourier
+        (Grenoble) 65 (2015), no. 2, 509–548. MR 3449161
+[Den20] Christopher Deninger, p-adic limits of renormalized logarithmic Euler characteristics, Groups
+        Geom. Dyn. 14 (2020), no. 2, 427–467. MR 4118624
+[DS05] Fred Diamond and Jerry Shurman, A first course in modular forms, Graduate Texts in Mathemat-
+        ics, vol. 228, Springer-Verlag, New York, 2005. MR 2112196
+[Elk87] Noam D. Elkies, The existence of infinitely many supersingular primes for every elliptic curve over
+        Q, Invent. Math. 89 (1987), no. 3, 561–567. MR 903384
+[FKM14] Takashi Fukuda, Keiichi Komatsu, and Takayuki Morisawa, Weber’s class number one problem,
+        Iwasawa theory 2012, Contrib. Math. Comput. Sci., vol. 7, Springer, Heidelberg, 2014, pp. 221–226.
+        MR 3586814
+[G.23]  Asvin G., On the variation of Frobenius eigenvalues in a skew-abelian Iwasawa tower, Algebra
+        Number Theory 17 (2023), no. 12, 2151–2179. MR 4650392
+[GK88] R. Gold and H. Kisilevsky, On geometric Zp -extensions of function fields, Manuscripta Math. 62
+        (1988), no. 2, 145–161. MR 963002
+[Gra21] Georges Gras, Tate-Shafarevich groups in the cyclotomic Z-extension
+                                                                       b           and Weber’s class number
+        problem, J. Number Theory 228 (2021), 219–252. MR 4271818
+[Han91] Sang-G. Han, On p-adic L-functions and the Riemann-Hurwitz genus formula, Acta Arith. 60
+        (1991), no. 2, 97–104. MR 1139049
+[HMM06] Jonathan Hillman, Daniel Matei, and Masanori Morishita, Pro-p link groups and p-homology
+        groups, Primes and knots, Contemp. Math., vol. 416, Amer. Math. Soc., Providence, RI, 2006,
+        pp. 121–136. MR 2276139 (2008m:57010)
+[HS04] Jim Hoste and Patrick D. Shanahan, A formula for the A-polynomial of twist knots, J. Knot Theory
+        Ramifications 13 (2004), no. 2, 193–209. MR 2047468
+[Iwa59] Kenkichi Iwasawa, On Γ-extensions of algebraic number fields, Bull. Amer. Math. Soc. 65 (1959),
+        183–226. MR 0124316 (23 #A1630)
+[Kim09] Se-Goo Kim, Alexander polynomials and orders of homology groups of branched covers of knots, J.
+        Knot Theory Ramifications 18 (2009), no. 7, 973–984. MR 2549478
+[Kio20] Steffen Kionke, On p-adic limits of topological invariants, J. Lond. Math. Soc. (2) 102 (2020),
+        no. 2, 498–534. MR 4171424
+[Kis97] H. Kisilevsky, A generalization of a result of Sinnott, Pacific J. Math. (1997), no. Special Issue,
+        225–229, Olga Taussky-Todd: in memoriam. MR 1610867
+[KM08] Teruhisa Kadokami and Yasushi Mizusawa, Iwasawa type formula for covers of a link in a ratio-
+        nal homology sphere, J. Knot Theory Ramifications 17 (2008), no. 10, 1199–1221. MR 2460171
+        (2009g:57023)
+[KW18] Michiel Kosters and Daqing Wan, Genus growth in Zp -towers of function fields, Proc. Amer. Math.
+        Soc. 146 (2018), no. 4, 1481–1494. MR 3754335
+[Liu23] Yi Liu, Finite-volume hyperbolic 3-manifolds are almost determined by their finite quotient groups,
+        Invent. Math. 231 (2023), no. 2, 741–804. MR 4542705
+[Liv02] Charles Livingston, Seifert forms and concordance, Geom. Topol. 6 (2002), 403–408. MR 1928840
+[LT76] Serge Lang and Hale Trotter, Frobenius distributions in GL2 -extensions, Lecture Notes in Mathe-
+        matics, Vol. 504, Springer-Verlag, Berlin-New York, 1976, Distribution of Frobenius automorphisms
+        in GL2 -extensions of the rational numbers. MR 0568299
+[Mah33] Kurt Mahler, Ein Beweis der Transzendenz der P -adischen Exponentialfunktion, J. Reine Angew.
+        Math. 169 (1933), 61–66. MR 1581374
+
+                                                    27
+[Maz64] Barry Mazur, Remarks on the Alexander polynomial, https://bpb-us-e1.wpmucdn.com/sites.
+        harvard.edu/dist/a/189/files/2023/01/Remarks-on-the-Alexander-Polynomial.pdf,
+        1963–64.
+[Maz72]         , Rational points of abelian varieties with values in towers of number fields, Invent. Math.
+        18 (1972), 183–266. MR 444670
+[Maz12]         , Primes, Knots and Po, Lecture notes for the conference “Geometry, Topology and Group
+        Theory” in honor of the 80th birthday of Valentin Poenaru, https://bpb-us-e1.wpmucdn.com/
+        sites.harvard.edu/dist/a/189/files/2023/01/Primes-Knots-and-Po.pdf, July 2012.
+[McM13] Curtis T. McMullen, Knots which behave like the prime numbers, Compos. Math. 149 (2013),
+        no. 8, 1235–1244. MR 3103063
+[MM82] John P. Mayberry and Kunio Murasugi, Torsion-groups of abelian coverings of links, Trans. Amer.
+        Math. Soc. 271 (1982), no. 1, 143–173. MR 648083 (84d:57004)
+[Mor12] Masanori Morishita, Knots and primes, Universitext, Springer, London, 2012, An introduction to
+        arithmetic topology. MR 2905431
+[Nes08] Yu. V. Nesterenko, Algebraic independence of p-adic numbers, Izv. Ross. Akad. Nauk Ser. Mat. 72
+        (2008), no. 3, 159–174. MR 2432756
+[Neu99] Jürgen Neukirch, Algebraic number theory, Grundlehren der Mathematischen Wissenschaften [Fun-
+        damental Principles of Mathematical Sciences], vol. 322, Springer-Verlag, Berlin, 1999, Translated
+        from the 1992 German original and with a note by Norbert Schappacher, With a foreword by G.
+        Harder. MR 1697859 (2000m:11104)
+[Nog05] Akio Noguchi, A functional equation for the Lefschetz zeta functions of infinite cyclic coverings
+        with an application to knot theory, Topology Proc. 29 (2005), no. 1, 277–291, Spring Topology and
+        Dynamical Systems Conference. MR 2182936 (2006i:57027)
+[Och23] Tadashi Ochiai, Iwasawa theory and its perspective. Vol. 1, Mathematical Surveys and Monographs,
+        vol. 272, American Mathematical Society, Providence, RI, [2023] ©2023, Translated from the
+        Japanese. MR 4579556
+[Ols76] Loren D. Olson, Hasse invariants and anomalous primes for elliptic curves with complex multipli-
+        cation, J. Number Theory 8 (1976), no. 4, 397–414. MR 450191
+[Oza22] Manabu Ozaki, On the p-adic limit of class numbers along a pro-p-extension, preprint., 2022.
+[PAR22] PARI Group, The, Univ. Bordeaux, PARI/GP version 2.15.0, 2022, available at http://pari.
+        math.u-bordeaux.fr/.
+[Por04] Joan Porti, Mayberry-Murasugi’s formula for links in homology 3-spheres, Proc. Amer. Math. Soc.
+        132 (2004), no. 11, 3423–3431 (electronic). MR 2073320 (2005e:57004)
+[Rol76] Dale Rolfsen, Knots and links, Publish or Perish, Inc., Berkeley, Calif., 1976, Mathematics Lecture
+        Series, No. 7. MR 0515288 (58 #24236)
+[Ros02] Michael Rosen, Number theory in function fields, Graduate Texts in Mathematics, vol. 210,
+        Springer-Verlag, New York, 2002. MR 1876657
+[Sak79] Makoto Sakuma, The homology groups of abelian coverings of links, Math. Sem. Notes Kobe Univ.
+        7 (1979), no. 3, 515–530. MR 567241 (81g:57005)
+[Sak81]         , On the polynomials of periodic links, Math. Ann. 257 (1981), no. 4, 487–494. MR 639581
+        (83i:57003)
+[Sch14] Jordan Schettler, Generalizations of Iwasawa’s “Riemann-Hurwitz” formula for cyclic p-extensions
+        of number fields, Int. J. Number Theory 10 (2014), no. 1, 219–233. MR 3189976
+[Sil09] Joseph H. Silverman, The arithmetic of elliptic curves, second ed., Graduate Texts in Mathematics,
+        vol. 106, Springer, Dordrecht, 2009. MR 2514094
+[SS15] Qibin Shen and Shuhui Shi, Function fields of class number one, J. Number Theory 154 (2015),
+        375–379. MR 3339578
+[ST04] Hiroki Sumida-Takahashi, Computation of the Iwasawa invariants of certain real abelian fields, J.
+        Number Theory 105 (2004), no. 2, 235–250. MR 2040156
+[ST07]          , Computation of the p-part of the ideal class group of certain real abelian fields, Math.
+        Comp. 76 (2007), no. 258, 1059–1071. MR 2291850
+[Sti09] Henning Stichtenoth, Algebraic function fields and codes, second ed., Graduate Texts in Mathe-
+        matics, vol. 254, Springer-Verlag, Berlin, 2009. MR 2464941
+                                                    28
+[Tan18] Ryoto Tange, Fox formulas for twisted Alexander invariants associated to representations of knot
+         groups over rings of S-integers, J. Knot Theory Ramifications 27 (2018), no. 5, 1850033, 15.
+         MR 3795397
+[TU23] Sohei Tateno and Jun Ueki, The Iwasawa invariants of Zpd -covers of links, preprint.
+         arXiv:2401.03258, 2023.
+[Uek14] Jun Ueki, On the homology of branched coverings of 3-manifolds, Nagoya Math. J. 213 (2014),
+         21–39. MR 3290684
+[Uek17]          , On the Iwasawa invariants for links and Kida’s formula, Internat. J. Math. 28 (2017),
+         no. 6, 1750035, 30. MR 3663789
+[Uek18]          , The profinite completions of knot groups determine the Alexander polynomials, Algebr.
+         Geom. Topol. 18 (2018), no. 5, 3013–3030. MR 3848406
+[Uek20]          , p-adic Mahler measure and Z-covers of links, Ergodic Theory Dynam. Systems 40 (2020),
+         no. 1, 272–288. MR 4038035
+[Uek21a]          , Chebotarev links are stably generic, Bull. Lond. Math. Soc. 53 (2021), no. 1, 82–91.
+         MR 4224512
+[Uek21b]          , Modular knots obey the chebotarev law, preprint. arXiv:2105.10745, May 2021.
+[Uek21c]         , Profinite rigidity for twisted Alexander polynomials, J. Reine Angew. Math. 771 (2021),
+         171–192. MR 4234095
+[Uek22]          , Erratum to Profinite rigidity for twisted Alexander polynomials (J. reine angew. Math.
+         771 (2021), 171–192), J. Reine Angew. Math. 783 (2022), 275–278. MR 4373248
+[UY25] Jun Ueki and Akane Yasuda, A note on units and surfaces, Proc. Low dimensional topology and
+         Number theory XII (Masanori Morishita, Hiroaki Nakamura, and Jun Ueki, eds.), Springer Pro-
+         ceedings in Mathematics & Statistics, Springer, 2025, to appear.
+[Was78] Lawrence C. Washington, The non-p-part of the class number in a cyclotomic Zp -extension, Invent.
+         Math. 49 (1978), no. 1, 87–97. MR 511097 (80c:12005)
+[Was97]          , Introduction to cyclotomic fields, second ed., Graduate Texts in Mathematics, vol. 83,
+         Springer-Verlag, New York, 1997. MR 1421575 (97h:11130)
+[Web86] Heinrich Weber, Theorie der Abel’schen Zahlkörper, Acta Math. 8 (1886), no. 1, 193–263.
+         MR 1554698
+[Web79] Claude Weber, Sur une formule de R. H. Fox concernant l’homologie des revêtements cycliques,
+         Enseign. Math. (2) 25 (1979), no. 3-4, 261–272 (1980). MR 570312 (81d:57011)
+[Wei48] André Weil, Sur les courbes algébriques et les variétés qui s’en déduisent, Publ. Inst. Math. Univ.
+         Strasbourg, vol. 7, Hermann & Cie, Paris, 1948. MR 0027151
+[WX21] Daqing Wan and Ping Xi, Lang–trotter conjecture for CM elliptic curves, preprint.
+         arXiv:2109.14256, 2021.
+[Yos23] Hyuga Yoshizaki, Generalized Pell’s equations and Weber’s class number problem, J. Théor. Nom-
+         bres Bordeaux 35 (2023), no. 2, 373–391. MR 4655363
+[Zar08] A. V. Zarelua, On congruences for the traces of powers of some matrices, Tr. Mat. Inst. Steklova
+         263 (2008), no. Geometriya, Topologiya i Matematicheskaya Fizika. I, 85–105. MR 2599373
+
+  Email address: uekijun46@gmail.com
+
+  Department of Mathematics, Faculty of Science, Ochanomizu University; 2-1-1 Otsuka,
+Bunkyo-ku, 112-8610, Tokyo, Japan
+
+  Email address: yoshizaki.hyuga@gmail.com
+
+  Department of Mathematics, Faculty of Science and Technology, Tokyo University of
+Science; 2641, Yamazaki, Noda-shi, 278-8510, Chiba, Japan
+
+
+
+
+                                                      29
+

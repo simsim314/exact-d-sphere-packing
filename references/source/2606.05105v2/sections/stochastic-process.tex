@@ -1,0 +1,421 @@
+\section{Stochastic ellipsoid evolution}
+
+We continue to use the global notation and Euclidean structure fixed in
+Section~\ref{sec:cyclotomic}.  This section records
+the subspace version of the stochastic estimates used later.  The pathwise
+construction is the contact-preserving process from~\cite[Proposition~2.3 and
+Corollary~2.4]{Klartag}, with the full Euclidean space of symmetric matrices
+replaced by $\mathcal Q_K$.  The modifications used here are that
+the Brownian motion is constrained inside this space, and the loss of Brownian
+directions is counted by $\mu_m$-orbits of contact points rather than by
+individual contact points.
+
+In this section $\Lambda\subset V_\R$ is a fixed $\mu_m$-stable lattice of covolume $\vol(B_N)$.  For a positive-definite $A\in\mathcal Q_K$ define the ellipsoid
+\[
+        \calE_A=\{x\in V_\R:A[x]<1\},
+\]
+where $A[x]=\langle Ax,x\rangle$.
+We say that $A$ is $\Lambda$-free if
+\[
+        \calE_A\cap\Lambda=\{0\}.
+\]
+
+\begin{lemma}\label{lem:standard-geometric}
+Let $A\in\Sym V_\R$ be positive definite and $\Lambda$-free.
+\begin{itemize}
+\item[(i)] \cite[Appendix~A, Lemma~A.1]{Klartag}
+$|\partial\calE_A\cap\Lambda|\le 2(2^N-1)$.
+\item[(ii)] (Minkowski's first theorem)
+$\vol(\calE_A)\le 2^N\covol(\Lambda)=2^N\vol(B_N)$.
+Equivalently, in our normalization, $\det A\ge4^{-N}$.
+\end{itemize}
+\end{lemma}
+
+Following the notation in~\cite[equation~(13)]{Klartag}, for
+$A\in\mathcal Q_K$ define the contact-preserving, or active, direction
+space
+\begin{equation}
+        F_A=\{B\in\mathcal Q_K:B[x]=0
+        \text{ for every }x\in\partial\calE_A\cap\Lambda\}.
+\label{eq:FA}
+\end{equation}
+Thus $B\in F_A$ precisely when additive perturbations in the direction $B$
+keep every current contact point on the boundary.
+Write $\Pi_A:\Sym V_\R\to F_A$ for Hilbert--Schmidt orthogonal projection.
+This definition and the arguments below are essentially the same as
+in~\cite{Klartag}, except that we restrict throughout to $\mathcal Q_K$.
+
+\begin{proposition}[Invariant-subspace stochastic process]\label{prop:process}
+Let $a_0>0$ be such that $a_0\Id$ is $\Lambda$-free, and let $(W_t)_{t\ge0}$
+be a Brownian motion in $\mathcal Q_K$.  There exists a continuous
+process $(A_t)_{t\ge0}$ with values in $\mathcal Q_K$, adapted to the
+filtration associated with $(W_t)_{t\ge0}$ and starting at $A_0=a_0\Id$, with
+the following properties.
+\begin{itemize}
+\item[(i)] For every $t\ge0$, the matrix $A_t$ is positive definite and $\Lambda$-free.
+\item[(ii)] Contact points are preserved: if $x\in\partial\calE_{A_t}\cap\Lambda$ and $s\ge t$, then $x\in\partial\calE_{A_s}\cap\Lambda$.
+\item[(iii)] The process satisfies $dA_t=\Pi_{A_t}(dW_t)$ until the first time
+at which $F_{A_t}=\{0\}$, after which it is constant.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We apply the construction of~\cite[Lemmas~2.1 and~2.2,
+Proposition~2.3, and Corollary~2.4]{Klartag}, replacing the full
+symmetric-matrix space by the fixed Euclidean subspace $\mathcal Q_K$.  This
+space contains $\Id$, the active space $F_A$ in~\eqref{eq:FA} is the
+intersection with $\mathcal Q_K$ of the space in~\cite{Klartag}, and
+Lemma~\ref{lem:standard-geometric} supplies the required bounds on lattice-free
+ellipsoids.  The measurability and stopping-time arguments are unchanged,
+since $\mathcal Q_K$ is fixed and finite dimensional and $\Lambda$ is
+countable.
+
+It remains only to check the Brownian exit argument in
+\cite[Lemma~2.2]{Klartag}.  If $F_A\ne\{0\}$, choose $0\ne B\in F_A$ and then
+$x\in V_\R$ with $B[x]\ne0$.  Since
+\[
+        \langle B,x\otimes x\rangle_{\HS}=B[x]\ne0,
+\]
+the projection $\Pi_A(x\otimes x)$ is nonzero.  Hence the corresponding
+scalar component of Brownian motion in $F_A$ has $\liminf=-\infty$ almost
+surely, as required.  Klartag's recursive construction therefore gives a
+continuous, adapted, positive-definite, $\Lambda$-free, contact-preserving
+process driven by Brownian motion $W_t$ in $\mathcal Q_K$.  It has only finitely many
+phases, since each nontrivial phase adds a contact point and
+Lemma~\ref{lem:standard-geometric} bounds the total number of contacts.
+The It\^o formulation in~\cite[Corollary~2.4]{Klartag} gives
+$dA_t=\Pi_{A_t}(dW_t)$, completing the proof.
+\end{proof}
+
+\begin{lemma}[Dimension loss by orbit contacts]\label{lem:Fdimension}
+For every $t$,
+\[
+        \dim F_{A_t}\ge
+        \frac{Nr}{2}-\frac{|\partial\calE_{A_t}\cap\Lambda|}{m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each contact point $x$ imposes the linear condition $B[x]=0$ on
+$B\in\mathcal Q_K$.  If $h\in \mu_m$, then for all $B\in\mathcal Q_K$,
+\[
+        B[hx]=B[x],
+\]
+because $B$ is $\mu_m$-invariant and $h$ is orthogonal.  Thus all points in the same $\mu_m$-orbit impose the same linear condition.
+
+The action is free away from the origin, as observed in
+Section~\ref{sec:cyclotomic}, so every contact orbit has exactly $m$ points.
+The span of the contact conditions therefore has dimension at most
+$|\partial\calE_{A_t}\cap\Lambda|/m$.  Since $F_{A_t}$ is their common kernel
+in the $(Nr/2)$-dimensional space $\mathcal Q_K$, the claimed bound follows.
+\end{proof}
+
+In the full-space process of~\cite{Klartag}, each independent contact equation removes one
+Brownian direction.  Here all points in a single $\mu_m$-orbit impose the same
+equation on invariant quadratic forms, so the determinant drift is controlled
+by the number of contact orbits rather than by the number of contact vectors.
+
+\subsection{Operator-norm control and determinant drift}
+
+We first need the invariant-subspace analogue of the operator-norm estimate
+in~\cite[Lemma~3.1 and Corollary~3.2]{Klartag}.  The same argument applies after
+restricting the Brownian motion to $\mathcal Q_K$; we record the
+short direct proof.
+
+\begin{lemma}[Operator-norm control]\label{lem:opnorm}
+There is a universal constant $C_{\ref{lem:opnorm}}>0$ such that, for every
+$t>0$,
+\[
+        \Prob\left(\|A_t-a_0\Id\|_{\op}>
+        C_{\ref{lem:opnorm}}\sqrt{Nt}\right)
+        \le e^{-2N}.
+\]
+More quantitatively, for all $u>0$,
+\begin{equation}
+        \Prob\left(\|A_t-a_0\Id\|_{\op}>u\right)
+        \le 2\cdot 9^N\exp\left(-u^2/(8t)\right).
+\label{eq:op-full-tail}
+\end{equation}
+Moreover, for every $0<q<\infty$ and $0<T<\infty$,
+\[
+        \sup_{0\le t\le T}\E\|A_t-a_0\Id\|_{\op}^q<\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+For a unit vector $u\in V_\R$, consider the scalar process
+$(M_s)_{0\le s\le t}$ defined by
+\[
+        M_s=u\cdot(A_s-a_0\Id)u.
+\]
+This is a continuous martingale.  Recall that $\Pi_K$ is orthogonal
+projection onto $\mathcal Q_K$ and that $\Pi_{A_\ell}$ is orthogonal
+projection onto the active space
+$F_{A_\ell}$.  Thus
+\[
+        [M]_s
+        \le \int_0^s\|\Pi_{A_\ell}\Pi_K(u\otimes u)\|_{\HS}^2\,d\ell
+        \le s\|u\otimes u\|_{\HS}^2=s.
+\]
+For completeness, we spell out the standard scalar martingale tail argument.
+If $r>0$, then the exponential supermartingale inequality, applied to $M_s$
+and to $-M_s$, gives
+\[
+        \Prob(|M_t|>r)
+        \le 2\exp\left(-r^2/(2t)\right),
+\]
+since $M_0=0$ and $[M]_t\le t$.  Indeed, for every $\lambda>0$,
+\[
+        \Prob(M_t>r)
+        \le \exp\left(-\lambda r+\lambda^2t/2\right),
+\]
+and the choice $\lambda=r/t$ gives the one-sided bound.
+
+Now let $\mathcal N$ be a $1/4$-net of the unit sphere in $V_\R$ with
+$|\mathcal N|\le 9^N$.  For every symmetric operator $B$ on $V_\R$,
+\[
+        \|B\|_{\op}
+        =\sup_{|u|=1}|u\cdot Bu|
+        \le 2\max_{u\in\mathcal N}|u\cdot Bu|.
+\]
+Applying this with $B=A_t-a_0\Id$ and taking a union bound over $\mathcal N$,
+we obtain
+\[
+\begin{aligned}
+        \Prob\left(\|A_t-a_0\Id\|_{\op}>u\right)
+        &\le
+        \sum_{v\in\mathcal N}
+        \Prob\left(\left|v\cdot(A_t-a_0\Id)v\right|>\frac{u}{2}\right) \\
+        &\le 2\cdot 9^N
+        \exp\left(-u^2/(8t)\right),
+\end{aligned}
+\]
+which is~\eqref{eq:op-full-tail}.
+Taking the threshold to be $C_{\ref{lem:opnorm}}\sqrt{Nt}$ with
+$C_{\ref{lem:opnorm}}$ sufficiently large proves the stated
+exponential-in-$N$ bound.  Replacing $t$ by $T$
+in~\eqref{eq:op-full-tail} and integrating the resulting tail bound gives the
+uniform polynomial moments; the case $t=0$ is trivial.
+\end{proof}
+
+For the remaining applications, we choose the initial ellipsoid to be the ball
+of radius $1-1/N$.  Thus set
+\begin{equation}
+        a_0=(1-1/N)^{-2},
+\label{eq:a0}
+\end{equation}
+so that $\calE_{a_0\Id}$ is precisely this ball.
+
+We next prove the determinant estimate needed later.  The It\^o formula for
+$\log\det A_t$ is the same calculation as in~\cite[Lemma~3.3]{Klartag}; after
+restricting the Brownian motion to $\mathcal Q_K$, the leading drift
+is governed by $\dim_\R\mathcal Q_K=Nr/2$.  The orbit-count lemma then
+replaces the contact count there by
+$|\partial\calE_{A_t}\cap\Lambda|/m$.  The operator-norm error is still
+controlled at the ambient vector-dimension scale $N$.
+
+
+\begin{proposition}[Determinant drift]\label{prop:det-drift}
+For all sufficiently large integers $m$ and every
+\[
+        0<T\le\frac{8\log(mNr)}{Nr},
+\]
+the process of Proposition~\ref{prop:process} satisfies
+\[
+        \E\log\det A_T
+        \le -\frac{NrT}{4}
+        +\frac12\int_0^T\E
+        \frac{|\partial\calE_{A_t}\cap\Lambda|}{m}\,dt+O(1).
+\]
+\end{proposition}
+\begin{proof}
+View $\Pi_{A_t}$ as the orthogonal projection from $\mathcal Q_K$ onto
+$F_{A_t}$.  The same proof as in~\cite{Klartag} applies without change in the
+Euclidean space $\mathcal Q_K$.  Indeed, Proposition~\ref{prop:process}
+gives $dA_t=\Pi_{A_t}(dW_t)$, Lemma~\ref{lem:standard-geometric} gives the
+required determinant lower bound, and Lemma~\ref{lem:opnorm} gives the
+required operator-norm moments.  Moreover, $A_t^{-1}\in\mathcal Q_K$ and
+$\Tr_{\mathcal Q_K}(\Pi_{A_t})=\dim F_{A_t}$.  In particular, the stochastic
+integral has mean zero, $\log\det A_T$ is integrable, and
+\begin{equation}
+        \E\log\det A_T
+        \le N\log a_0
+        -\frac12\int_0^T
+          \E[\|A_t\|_{\op}^{-2}\dim F_{A_t}]\,dt.
+\label{eq:det1}
+\end{equation}
+Here $N\log a_0$ is bounded by a universal constant, since $a_0=(1-1/N)^{-2}$.
+
+We now follow the good-event estimate in the proof of
+\cite[Proposition~3.4]{Klartag}, keeping separate the ambient dimension $N$
+and the dimension $Nr/2$ of $\mathcal Q_K$.  Let
+\[
+        \mathcal G_t=\{\|A_t-a_0\Id\|_{\op}\le
+        C_{\ref{lem:opnorm}}\sqrt{Nt}\}.
+\]
+Recall that $r=\lceil(\log\varphi(m))^4\rceil$.
+Since $m\le2\varphi(m)^2$ for every positive integer $m$ and
+$N=\varphi(m)r$, we have $\log(mNr)=O(\log\varphi(m))$.  Thus, uniformly
+for $0\le t\le T$,
+\[
+        Nt\le NT\le\frac{8\log(mNr)}r=o(1).
+\]
+On $\mathcal G_t$, we have
+$\|A_t\|_{\op}\le a_0+C_{\ref{lem:opnorm}}\sqrt{Nt}$.
+Using $\Prob(\mathcal G_t^c)\le e^{-2N}$ from Lemma~\ref{lem:opnorm},
+$a_0=1+O(N^{-1})$, and $0\le\dim F_{A_t}\le Nr/2$, the same good-event argument
+gives
+\[
+        \E[\|A_t\|_{\op}^{-2}\dim F_{A_t}]
+        \ge \E\dim F_{A_t}-O\left(Nr(N^{-1}+\sqrt{Nt}+e^{-2N})\right).
+\]
+Substituting into~\eqref{eq:det1} and integrating gives
+\[
+        \E\log\det A_T
+        \le -\frac12\int_0^T\E\dim F_{A_t}\,dt+O(1)
+        +O\left(rT+N^{3/2}rT^{3/2}+NrTe^{-2N}\right).
+\]
+All three error terms are $o(1)$.  Indeed,
+\[
+        rT\le\frac{8\log(mNr)}{N}=o(1).
+\]
+Also,
+\[
+        N^{3/2}rT^{3/2}
+        =O\left(\frac{(\log(mNr))^{3/2}}{\sqrt r}\right)=o(1)
+\]
+since $\log(mNr)=O(\log\varphi(m))$ and
+$r=\lceil(\log\varphi(m))^4\rceil$, while
+\[
+        NrTe^{-2N}\le8\log(mNr)e^{-2N}=o(1).
+\]
+Absorbing these errors into the bounded term,
+we obtain
+\[
+        \E\log\det A_T
+        \le -\frac12\int_0^T\E\dim F_{A_t}\,dt+O(1).
+\]
+Finally, Lemma~\ref{lem:Fdimension} gives
+\[
+        \dim F_{A_t}\ge
+        \frac{Nr}{2}-\frac{|\partial\calE_{A_t}\cap\Lambda|}{m}
+\]
+for every $t$.  Hence
+\[
+        -\frac12\int_0^T\E\dim F_{A_t}\,dt
+        \le -\frac{NrT}{4}+\frac12\int_0^T\E
+        \frac{|\partial\calE_{A_t}\cap\Lambda|}{m}\,dt.
+\]
+Substituting this bound into the preceding determinant estimate proves the proposition.
+\end{proof}
+
+\subsection{Fixed-vector contact estimates and orbit-contact localization}
+
+The next estimate is the proof of~\cite[Proposition~4.1]{Klartag} with the
+rank-one variance replaced by its invariant projection norm.
+Recall from Lemma~\ref{lem:projection} that, for $x\ne0$,
+\[
+        \beta(x)^2
+        =\frac{\|\Pi_K(x\otimes x)\|_{\HS}^2}{\|x\|^4}.
+\]
+
+\begin{lemma}[Fixed-vector contact estimate]\label{lem:fixed-contact}
+Assume $a_0\Id$ is $\Lambda$-free.  For $0\ne x\in\Lambda$ and $t>0$,
+\[
+        \Prob(x\in\partial\calE_{A_t})
+        \le
+        2\Phi\left(
+        \frac{a_0-\|x\|^{-2}}{\beta(x)\sqrt t}
+        \right),
+\]
+where $\Phi$ is the standard Gaussian upper-tail function.
+\end{lemma}
+
+\begin{proof}
+Set $M_s=A_s[x]-1$.  As in~\cite{Klartag}, this is a continuous martingale with
+\[
+        M_0=a_0\|x\|^2-1
+        \ge0.
+\]
+Since $F_{A_s}\subseteq\mathcal Q_K$, its quadratic variation satisfies
+\[
+\begin{aligned}
+        [M]_u
+        &=\int_0^u\|\Pi_{A_s}(x\otimes x)\|_{\HS}^2\,ds \\
+        &\le u\|\Pi_K(x\otimes x)\|_{\HS}^2
+        =u\beta(x)^2\|x\|^4.
+\end{aligned}
+\]
+The Dambis--Dubins--Schwarz and reflection-principle argument
+in~\cite{Klartag} therefore gives
+\[
+        \Prob(x\in\partial\calE_{A_t})
+        \le2\Phi\left(\frac{M_0}{\beta(x)\|x\|^2\sqrt t}\right)
+        =2\Phi\left(
+        \frac{a_0-\|x\|^{-2}}{\beta(x)\sqrt t}
+        \right).\qedhere
+\]
+\end{proof}
+
+Following the contact-localization step in~\cite[Proposition~4.2]{Klartag}, we now restrict
+attention to the radial shell in which a new contact could occur on the
+operator-norm good event.  For times with
+$a_0-C_{\ref{lem:opnorm}}\sqrt{Nt}>0$, define
+\[
+        R_t=\left\{x\in V_\R:
+        \frac1{a_0}\le\|x\|^2\le
+        \frac1{a_0-C_{\ref{lem:opnorm}}\sqrt{Nt}}
+        \right\}
+\]
+and define the orbit-contact functional
+\begin{equation}
+        K_t(\Lambda)=
+        \frac1m\sum_{0\ne x\in\Lambda}\mathbf 1_{R_t}(x)
+        \Phi\left(
+        \frac{a_0-\|x\|^{-2}}{\beta(x)\sqrt t}
+        \right).
+\label{eq:Kt}
+\end{equation}
+
+The summand is $\mu_m$-invariant, so $K_t(\Lambda)$ is equivalently the
+corresponding sum over nonzero $\mu_m$-orbits.
+
+The next lemma is the contact-localization estimate
+from~\cite{Klartag} with
+the all-vector contact count replaced by an orbit count.
+
+\begin{lemma}[Expected orbit contacts]\label{lem:contact-vs-K}
+There is a universal constant $c_{\ref{lem:contact-vs-K}}>0$ such that, if
+$a_0\Id$ is $\Lambda$-free, then for all $t>0$ in the range where
+$a_0-C_{\ref{lem:opnorm}}\sqrt{Nt}>0$,
+\[
+        \E
+        \frac{|\partial\calE_{A_t}\cap\Lambda|}{m}
+        \le 2K_t(\Lambda)+e^{-c_{\ref{lem:contact-vs-K}}N}.
+\]
+\end{lemma}
+
+\begin{proof}
+On the good event
+\[
+        \|A_t-a_0\Id\|_{\op}\le C_{\ref{lem:opnorm}}\sqrt{Nt},
+\]
+any contact point $x$ at time $t$ satisfies $A_t[x]=1$, hence
+\[
+        (a_0-C_{\ref{lem:opnorm}}\sqrt{Nt})\|x\|^2\le1.
+\]
+Because $a_0\Id$ is $\Lambda$-free, every nonzero lattice point also satisfies $a_0\|x\|^2\ge1$.  Thus any contact point at time $t$ lies in the shell $R_t$.
+
+Lemma~\ref{lem:fixed-contact} bounds the probability that a lattice vector in
+$R_t$ is a contact point by twice the corresponding Gaussian tail.  If one
+point in an orbit is a contact point, the whole orbit is, because both $A_t$
+and $\Lambda$ are $\mu_m$-invariant.  Summing the vector bounds and dividing by
+$m$ therefore gives the contribution $2K_t(\Lambda)$ on the good event.
+
+On the bad event, the defining choice of $C_{\ref{lem:opnorm}}$ gives
+probability at most $e^{-2N}$.  By Lemma~\ref{lem:standard-geometric}, the
+number of boundary lattice points is at most $2(2^N-1)$, hence the number of
+orbit contacts is at most this number.  The bad-event contribution is therefore
+at most $2(2^N-1)e^{-2N}\le e^{-c_{\ref{lem:contact-vs-K}}N}$ after choosing
+$c_{\ref{lem:contact-vs-K}}>0$ sufficiently small.
+\end{proof}

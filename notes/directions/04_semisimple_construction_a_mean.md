@@ -3,8 +3,11 @@
 Status: **proved for each fixed architecture and dimension**.
 
 This lemma replaces the unproved reducible homogeneous-space Siegel formula.
-It is an iteration of the balanced-code argument of Loeliger and Campello,
-with the cyclotomic specialization used by Moustrou.
+It is an iteration of the balanced-code arguments of
+[Loeliger](../../references/papers/loeliger_averaging_1997.pdf) and
+[Campello](../../references/papers/campello_1702.00608.pdf), with the
+cyclotomic specialization used by
+[Moustrou](../../references/papers/moustrou_1603.00743v2.pdf).
 
 ## Setup
 

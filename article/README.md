@@ -4,7 +4,9 @@ The research materials are available here:
 
 - [main.pdf](main.pdf) — compiled 19-page paper;
 - [plain_language_summary.md](plain_language_summary.md) — nontechnical explanation of the result,
-  its connection to Klartag and AGZ, and the origin of the exponent.
+  its connection to [Klartag](../references/papers/klartag_2504.05042v2.pdf)
+  and [AGZ](../references/papers/abuya_gargava_zhao_2606.05105v2.pdf), and the
+  origin of the exponent.
 
 The theorem proved in the draft is
 $$

@@ -1178,7 +1178,7 @@ Codex must treat all of these as open tasks.
 
 Verify all details against the actual papers before relying on them.
 
-## Klartag high-dimensional packing lower bound
+## [Klartag high-dimensional packing lower bound](papers/klartag_2504.05042v2.pdf)
 
 Recent result giving an all-dimensional lower bound of order
 
@@ -1188,15 +1188,15 @@ c\,d^2\,2^{-d}.
 
 Discussed paper identifier:
 
-- arXiv:2504.05042
+- [arXiv:2504.05042 repository copy](papers/klartag_2504.05042v2.pdf)
 
-## Abuya–Gargava–Zhao cyclotomic symmetry improvement
+## [Abuya–Gargava–Zhao cyclotomic symmetry improvement](papers/abuya_gargava_zhao_2606.05105v2.pdf)
 
 Recent result adding roughly a \(\log\log d\) factor along a special sequence of dimensions using cyclotomic symmetry and stochastic ellipsoids.
 
 Discussed paper identifier:
 
-- arXiv:2606.05105
+- [arXiv:2606.05105 repository copy](papers/abuya_gargava_zhao_2606.05105v2.pdf)
 
 This is the main proof to understand and modify.
 
@@ -1204,7 +1204,7 @@ This is the main proof to understand and modify.
 
 Discussed:
 
-- arXiv:2107.04844
+- [arXiv:2107.04844 repository copy](papers/gargava_2107.04844v3.pdf)
 
 Potentially relevant for averaging over algebraic/semisimple lattice spaces.
 
@@ -1212,9 +1212,9 @@ Potentially relevant for averaging over algebraic/semisimple lattice spaces.
 
 Previously mentioned:
 
-- arXiv:0708.1423
-- arXiv:1801.07924
-- arXiv:2210.06182
+- [arXiv:0708.1423 repository copy](papers/falcone_0708.1423v1.pdf)
+- [arXiv:1801.07924 repository copy](papers/hertling_1801.07924v1.pdf)
+- [arXiv:2210.06182 repository copy](papers/ueki_yoshizaki_2210.06182v9.pdf)
 
 Do not assume the exact resultant exponents quoted in this brief until checked from a primary source.
 

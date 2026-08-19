@@ -1,7 +1,8 @@
 # Moustrou: cyclotomic lattices constructed from codes
 
-Source: Philippe Moustrou, *On the density of cyclotomic lattices constructed
-from codes*, IJNT 13 (2017), arXiv:1603.00743v2.
+Source: [Philippe Moustrou, *On the density of cyclotomic lattices constructed
+from codes*](../../references/papers/moustrou_1603.00743v2.pdf), IJNT 13
+(2017), arXiv:1603.00743v2.
 
 ## Result used here
 

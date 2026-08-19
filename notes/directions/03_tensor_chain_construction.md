@@ -368,9 +368,11 @@ M/C\gg H^{2\kappa}\gg(\log\log d)^\kappa.
 ## 5. Finite averaging mechanism
 
 For each simple cyclotomic component, reduce modulo a large prime ideal and
-average over all linear codes of a fixed dimension.  Loeliger's balanced-code
-identity and Campello's generalized-reduction theorem give the limiting mean.
-Moustrou proves this mechanism explicitly for cyclotomic Construction A.
+average over all linear codes of a fixed dimension.
+[Loeliger's balanced-code identity](../../references/papers/loeliger_averaging_1997.pdf)
+and [Campello's generalized-reduction theorem](../../references/papers/campello_1702.00608.pdf)
+give the limiting mean. [Moustrou](../../references/papers/moustrou_1603.00743v2.pdf)
+proves this mechanism explicitly for cyclotomic Construction A.
 
 Split vectors according to exact rational support.  For support \(S\), the
 base lattice has the exact covolume

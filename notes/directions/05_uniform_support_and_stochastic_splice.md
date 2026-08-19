@@ -1,8 +1,9 @@
 # Direction 05: uniform singular-support bound and stochastic splice
 
 Status: **proved, using the publicly posted stochastic-process lemmas of
-Klartag and AGZ with the exact orbit-weighted modifications written out in
-the main article**.
+[Klartag](../../references/papers/klartag_2504.05042v2.pdf) and
+[AGZ](../../references/papers/abuya_gargava_zhao_2606.05105v2.pdf), with the
+exact orbit-weighted modifications written out in the main article**.
 
 The purpose of this note is to track all estimates uniformly while the tensor
 architecture grows with the exact target dimension.

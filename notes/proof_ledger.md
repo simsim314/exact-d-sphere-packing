@@ -12,12 +12,12 @@ Status labels:
 
 | ID | Claim | Status | Source / note |
 |---|---|---|---|
-| K1 | \(\Delta_d^L\ge c d^2 2^{-d}\) for every \(d\ge2\) | proved | Klartag, Theorem 1.1 |
-| A1 | AGZ arithmetic ellipsoid theorem gives volume ratio \(\gg mNr\) in dimension \(N=\varphi(m)r\) for their growing-rank regime | proved | AGZ, Theorem 2.2 |
+| K1 | \(\Delta_d^L\ge c d^2 2^{-d}\) for every \(d\ge2\) | proved | [Klartag, Theorem 1.1](../references/papers/klartag_2504.05042v2.pdf) |
+| A1 | AGZ arithmetic ellipsoid theorem gives volume ratio \(\gg mNr\) in dimension \(N=\varphi(m)r\) for their growing-rank regime | proved | [AGZ, Theorem 2.2](../references/papers/abuya_gargava_zhao_2606.05105v2.pdf) |
 | A2 | Primorial \(m\) yields \(m/\varphi(m)\asymp\log\log N\) | proved | AGZ proof of Theorem 1.1 plus Mertens/PNT |
 | A3 | Every nonzero vector in the faithful \(K^r\) component has orbit exactly \(m\) | proved | AGZ Section 2.1 |
 | A4 | \(\dim_{\mathbb R}\mathcal Q_K=Nr/2\) and the projected rank-one norm has the block-mass formula | proved | AGZ Section 2.2, Lemma 2.3 |
-| R1 | \(|\operatorname{Res}(\Phi_n,\Phi_m)|=p^{\varphi(m)}\) when \(n/m\) is a positive power of prime \(p\), and is 1 otherwise (for \(n>m>1\)) | proved | Apostol; Dresden et al., Theorem 9 |
+| R1 | \(|\operatorname{Res}(\Phi_n,\Phi_m)|=p^{\varphi(m)}\) when \(n/m\) is a positive power of prime \(p\), and is 1 otherwise (for \(n>m>1\)) | proved | [Apostol](../references/papers/apostol_resultants_1970.pdf); [Dresden et al., Theorem 9](../references/papers/dresden_1611.06783v1.pdf) |
 
 ## Project claims
 

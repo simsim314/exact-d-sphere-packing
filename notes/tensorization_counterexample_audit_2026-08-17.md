@@ -3,7 +3,8 @@
 ## Verdict
 
 The proposed counterexample does not disprove Lemma 4.1. It drops the degree
-exponent in Apostol's cyclotomic resultant formula. The product resultant
+exponent in [Apostol's cyclotomic resultant
+formula](../references/papers/apostol_resultants_1970.pdf). The product resultant
 graph has \(3^{k-1}\) copies of each factor edge, but those copies do not have
 the same weight: the edge in a fiber \(y\) is multiplied by the cyclotomic
 degree \(c(y)\). This is precisely the weight used in the tensorization proof.

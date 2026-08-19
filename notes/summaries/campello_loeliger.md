@@ -2,10 +2,12 @@
 
 Sources:
 
-- H.-A. Loeliger, *Averaging bounds for lattices and linear codes*, IEEE TIT
-  43 (1997).
-- Antonio Campello, *Random ensembles of lattices from generalized
-  reductions*, IEEE TIT 64 (2018), arXiv:1702.00608v3.
+- [H.-A. Loeliger, *Averaging bounds for lattices and linear
+  codes*](../../references/papers/loeliger_averaging_1997.pdf), IEEE TIT 43
+  (1997).
+- [Antonio Campello, *Random ensembles of lattices from generalized
+  reductions*](../../references/papers/campello_1702.00608.pdf), IEEE TIT 64
+  (2018), arXiv:1702.00608v3.
 
 ## Balancedness
 

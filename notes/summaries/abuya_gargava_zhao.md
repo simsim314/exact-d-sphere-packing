@@ -1,6 +1,7 @@
 # Abuya--Gargava--Zhao: stable local summary
 
-Primary file: `references/papers/abuya_gargava_zhao_2606.05105v2.pdf`.
+Primary file: [Abuya--Gargava--Zhao, *Stochastically evolving ellipsoids with
+symmetries*](../../references/papers/abuya_gargava_zhao_2606.05105v2.pdf).
 
 ## Result
 
@@ -67,4 +68,3 @@ rational summands. Their orbit sizes, mean intensities, and angular variances
 differ. The ordinary number-field Siegel identity cannot simply be applied to
 the resulting union of strata. Integral congruence glue may suppress such
 vectors, but its index cost and the normalized mean formula must be derived.
-

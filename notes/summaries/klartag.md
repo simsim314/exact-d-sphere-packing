@@ -1,6 +1,7 @@
 # Klartag: stable local summary
 
-Primary file: `references/papers/klartag_2504.05042v2.pdf`.
+Primary file: [Klartag, *Lattice packing of spheres in high dimensions using
+a stochastically evolving ellipsoid*](../../references/papers/klartag_2504.05042v2.pdf).
 
 ## Result
 
@@ -46,4 +47,3 @@ An extension must provide analogues of:
 The exact-dimensional project changes principally the fourth and fifth
 interfaces: reducible arithmetic representations make both direction- and
 support-dependent.
-

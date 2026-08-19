@@ -40,9 +40,9 @@ cover is the packing density.
 
 Two recent papers provide the starting point.
 
-1. [Klartag](https://arxiv.org/abs/2504.05042) proved a lower bound of size
+1. [Klartag](../references/papers/klartag_2504.05042v2.pdf) proved a lower bound of size
    $d^2 2^{-d}$ in every dimension.
-2. [Abuya, Gargava, and Zhao](https://arxiv.org/abs/2606.05105), abbreviated
+2. [Abuya, Gargava, and Zhao](../references/papers/abuya_gargava_zhao_2606.05105v2.pdf), abbreviated
    AGZ, obtained the larger bound $d^2\log\log d 2^{-d}$, but only for an
    infinite sequence of specially structured dimensions.
 

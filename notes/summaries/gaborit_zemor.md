@@ -1,8 +1,9 @@
 # Gaborit--Zemor: Construction A with prescribed automorphisms
 
-Source: Philippe Gaborit and Gilles Zemor, *On the construction of dense
-lattices with a given automorphism group*, Ann. Inst. Fourier 57 (2007),
-arXiv:math/0605098.
+Source: [Philippe Gaborit and Gilles Zemor, *On the construction of dense
+lattices with a given automorphism
+group*](../../references/papers/gaborit_zemor_math0605098.pdf), Ann. Inst.
+Fourier 57 (2007), arXiv:math/0605098.
 
 ## Result used here
 

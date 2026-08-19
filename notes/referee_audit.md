@@ -29,7 +29,8 @@ full support-counting calculation.  See
 `notes/logical_scaffolding_audit_2026-08-17.md`.
 
 A subsequent proposed counterexample to Lemma 4.1 omitted the degree exponent
-in Apostol's resultant formula. The actual global edge in a fiber (y) has
+in [Apostol's resultant formula](../references/papers/apostol_resultants_1970.pdf).
+The actual global edge in a fiber (y) has
 the local weight multiplied by (c(y)), exactly as required by the
 tensorization proof. The full calculation, including the suggested two-factor
 cylinder support, is recorded in

@@ -33,8 +33,9 @@ available in article/plain_language_summary.md.
 
 ## Literature frontier
 
-1. Klartag: $\Delta_d^L\gg d^2 2^{-d}$ for every $d$.
-2. Abuya--Gargava--Zhao:
+1. [Klartag](references/papers/klartag_2504.05042v2.pdf):
+   $\Delta_d^L\gg d^2 2^{-d}$ for every $d$.
+2. [Abuya--Gargava--Zhao](references/papers/abuya_gargava_zhao_2606.05105v2.pdf):
    $\Delta_N^L\gg N^2\log\log N 2^{-N}$ along an infinite sequence.
 3. The searches recorded in notes/literature_frontier_2026-08-17.md found no
    prior all-dimensional unbounded factor.
@@ -74,7 +75,8 @@ available in article/plain_language_summary.md.
   exponent-transfer, maximal-block, and support-counting steps; the article
   now gives their explicit derivatives and quantified error budgets, recorded
   in notes/logical_scaffolding_audit_2026-08-17.md;
-- a proposed counterexample to Lemma 4.1 was checked against Apostol's formula
+- a proposed counterexample to Lemma 4.1 was checked against
+  [Apostol's formula](references/papers/apostol_resultants_1970.pdf)
   and found to omit its cyclotomic-degree exponent; the exact weighted product
   identity and corrected two-factor calculation are recorded in
   notes/tensorization_counterexample_audit_2026-08-17.md;

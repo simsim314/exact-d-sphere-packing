@@ -36,7 +36,10 @@ review.
 ## Repository map
 
 - `article/plain_language_summary.md`: start here for a nontechnical account
-  of the result, the connection between Klartag and AGZ, and the exponent.
+  of the result, the connection between
+  [Klartag](references/papers/klartag_2504.05042v2.pdf) and
+  [AGZ](references/papers/abuya_gargava_zhao_2606.05105v2.pdf), and the
+  exponent.
 - `STATUS.md`: current result, proof architecture, and validation status.
 - `references/`: versioned primary papers, extracted text, and the original
   research brief.

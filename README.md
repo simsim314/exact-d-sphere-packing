@@ -5,9 +5,13 @@ sufficiently large integer dimension $d$,
 
 $$
 \Delta_d^L \ge
-c\,d^2(\log\log d)^\kappa 2^{-d},
-\qquad
-\kappa=\frac{\log(5/4)}{128\log 10}\approx0.000757109,
+c d^2(\log\log d)^\kappa 2^{-d}
+$$
+
+with
+
+$$
+\kappa=\frac{\log(5/4)}{128\log 10}\approx0.000757109.
 $$
 
 where $\Delta_d^L$ is the maximum density of a lattice sphere packing in
@@ -26,7 +30,6 @@ review.
 ## Read the result
 
 - [Complete 19-page research article (PDF)](article/main.pdf)
-- [Editable LaTeX source](article/main.tex)
 - [Plain-language explanation](article/plain_language_summary.md)
 - [Current proof status and validation record](STATUS.md)
 

@@ -1,22 +1,34 @@
-# Exact-dimensional high-dimensional lattice sphere packing
+# A candidate all-dimensional improvement for lattice sphere packing
 
-This repository is a working research record for the following target.
-
-For each dimension $d$, let $\Delta_d^L$ denote the maximum density of a
-lattice sphere packing in $\mathbb R^d$. Prove, for some explicit unbounded
-function $g(d)$, that
+This repository presents an AI-assisted candidate proof that, for every
+sufficiently large integer dimension $d$,
 
 $$
-\Delta_d^L \ge c\,d^2 g(d)2^{-d}
+\Delta_d^L \ge
+c\,d^2(\log\log d)^\kappa 2^{-d},
+\qquad
+\kappa=\frac{\log(5/4)}{128\log 10}\approx0.000757109,
 $$
 
-for every sufficiently large integer $d$.
+where $\Delta_d^L$ is the maximum density of a lattice sphere packing in
+$\mathbb R^d$ and $c>0$ is an absolute constant.
 
-The current rigorous all-dimensional input is Klartag's
-$c d^2 2^{-d}$ bound. Abuya--Gargava--Zhao obtain an additional
-$\log\log d$ factor only along a cyclotomic subsequence. The project aims to
-retain an unbounded part of that symmetry gain without any dimension
-restriction.
+If correct, this gives an explicit unbounded improvement over the known
+all-dimensional lower bound $c d^2 2^{-d}$. The manuscript combines the
+all-dimensional stochastic method with cyclotomic symmetry while using an
+exact-dimension construction intended to preserve part of the symmetry gain
+for every sufficiently large $d$.
+
+**This is an unverified research draft, not an established theorem.** Its
+internal audits and computational checks do not replace independent expert
+review.
+
+## Read the result
+
+- [Complete 19-page research article (PDF)](article/main.pdf)
+- [Editable LaTeX source](article/main.tex)
+- [Plain-language explanation](article/plain_language_summary.md)
+- [Current proof status and validation record](STATUS.md)
 
 ## Repository map
 
@@ -42,3 +54,11 @@ restriction.
 Numerical evidence is never labeled a theorem. Every claimed bound must state
 its quantifiers, dimension set, constants, and dependencies. Failed directions
 remain in the repository with a precise obstruction and any reusable lemmas.
+
+## Review status
+
+**Pending independent review by a professional mathematician with relevant
+expertise in high-dimensional geometry, lattice sphere packing, probability,
+and algebraic number theory.** Until such a review is completed, the main
+result should be described and cited only as a candidate theorem in an
+AI-assisted research draft.

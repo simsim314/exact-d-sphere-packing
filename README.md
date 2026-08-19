@@ -2,19 +2,19 @@
 
 This repository is a working research record for the following target.
 
-For each dimension \(d\), let \(\Delta_d^L\) denote the maximum density of a
-lattice sphere packing in \(\mathbb R^d\). Prove, for some explicit unbounded
-function \(g(d)\), that
+For each dimension $d$, let $\Delta_d^L$ denote the maximum density of a
+lattice sphere packing in $\mathbb R^d$. Prove, for some explicit unbounded
+function $g(d)$, that
 
-\[
+$$
 \Delta_d^L \ge c\,d^2 g(d)2^{-d}
-\]
+$$
 
-for every sufficiently large integer \(d\).
+for every sufficiently large integer $d$.
 
 The current rigorous all-dimensional input is Klartag's
-\(c d^2 2^{-d}\) bound. Abuya--Gargava--Zhao obtain an additional
-\(\log\log d\) factor only along a cyclotomic subsequence. The project aims to
+$c d^2 2^{-d}$ bound. Abuya--Gargava--Zhao obtain an additional
+$\log\log d$ factor only along a cyclotomic subsequence. The project aims to
 retain an unbounded part of that symmetry gain without any dimension
 restriction.
 

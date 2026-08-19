@@ -8,11 +8,11 @@ The main research article is available in two forms:
   its connection to Klartag and AGZ, and the origin of the exponent.
 
 The theorem proved in the draft is
-\[
+$$
 \Delta_d^L\gg
 d^2(\log\log d)^{\log(5/4)/(128\log 10)}2^{-d}
-\]
-for every sufficiently large integer \(d\).
+$$
+for every sufficiently large integer $d$.
 
 Build from this directory with:
 

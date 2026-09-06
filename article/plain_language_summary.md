@@ -157,4 +157,4 @@ intervals, and the exponent slack were chosen for a clean rigorous argument.
    the new packing-density factor.
 
 The complete candidate proof, including all estimates and stochastic error
-terms, is in the [19-page article](main.pdf).
+terms, is in the [19-page article](Simkin_Lattice_Sphere_Packing_Preprint.pdf).

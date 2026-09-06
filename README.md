@@ -29,7 +29,7 @@ review.
 
 ## Read the result
 
-- [Complete 19-page research article (PDF)](article/main.pdf)
+- [Complete 19-page research article (PDF)](article/Simkin_Lattice_Sphere_Packing_Preprint.pdf)
 - [Plain-language explanation](article/plain_language_summary.md)
 - [Current proof status and validation record](STATUS.md)
 

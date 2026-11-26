@@ -1,70 +1,53 @@
-# A candidate all-dimensional improvement for lattice sphere packing
+# Exact-dimension lattice sphere packing
 
-This repository presents an AI-assisted candidate proof that, for every
-sufficiently large integer dimension $d$,
+This repository records Michael Simkin's initial AI-assisted research on lattice
+sphere packing in every sufficiently large dimension. Starting from the initial
+candidate proof preserved here, collaboration with **Nihar Gargava** and
+**Matthias Gröbner** developed the work into the revised and strengthened
+research preprint:
+
+**A cyclotomic gluing construction for lattice sphere packings**
+
+Nihar Gargava, Matthias Gröbner, and Michael Simkin
+
+- [Read the paper (PDF)](article/Gargava_Groebner_Simkin_2610.12619v1.pdf)
+- [arXiv abstract and latest version](https://arxiv.org/abs/2610.12619)
+- [Version included in this repository: arXiv:2610.12619v1](https://arxiv.org/pdf/2610.12619v1), submitted October 8, 2026
+
+## Result
+
+The preprint proves that there are an absolute constant $c>0$ and an integer
+$d_0$ such that, for every integer $d\ge d_0$,
 
 $$
-\Delta_d^L \ge
-c d^2(\log\log d)^\kappa 2^{-d}
+\Delta_d^L \ge c\,d^2\log\log d\,2^{-d},
 $$
 
-with
+where $\Delta_d^L$ is the supremum of the densities of lattice sphere packings
+in $\mathbb R^d$.
 
-$$
-\kappa=\frac{\log(5/4)}{128\log 10}\approx0.000757109.
-$$
+The construction extends the logarithmic gain of Abuya–Gargava–Zhao from a
+sparse sequence of dimensions to every sufficiently large dimension, using
+multi-cyclotomic gluing together with the stochastic ellipsoid method.
+It also strengthens the earlier candidate bound in this repository, whose
+logarithmic factor was $(\log\log d)^\kappa$ with $\kappa\approx0.000757109$.
 
-where $\Delta_d^L$ is the maximum density of a lattice sphere packing in
-$\mathbb R^d$ and $c>0$ is an absolute constant.
+The collaborative paper is a public preprint; Nihar Gargava's
+[publication list](https://nihargargava.com/) currently lists it as under review.
 
-If correct, this gives an explicit unbounded improvement over the known
-all-dimensional lower bound $c d^2 2^{-d}$. The manuscript combines the
-all-dimensional stochastic method with cyclotomic symmetry while using an
-exact-dimension construction intended to preserve part of the symmetry gain
-for every sufficiently large $d$.
+## Earlier work preserved here
 
-**This is an unverified research draft, not an established theorem.** Its
-internal audits and computational checks do not replace independent expert
-review.
+The original [README_old.md](README_old.md) describes the August 2026 candidate
+proof and its review status at that time. The original manuscript, audits,
+experiments, and supporting code remain available as a record of the work that
+preceded the collaborative paper.
 
-## Read the result
+- [Original candidate manuscript (PDF)](article/Simkin_Lattice_Sphere_Packing_Preprint.pdf)
+- [Original plain-language summary](article/plain_language_summary.md)
+- [August 2026 proof status and validation record](STATUS.md)
+- [Research notes and audits](notes/)
+- [Experiments](experiments/) and [supporting code](src/)
+- [Reference library](references/)
 
-- [Complete 19-page research article (PDF)](article/Simkin_Lattice_Sphere_Packing_Preprint.pdf)
-- [Plain-language explanation](article/plain_language_summary.md)
-- [Current proof status and validation record](STATUS.md)
-
-## Repository map
-
-- `article/plain_language_summary.md`: start here for a nontechnical account
-  of the result, the connection between
-  [Klartag](references/papers/klartag_2504.05042v2.pdf) and
-  [AGZ](references/papers/abuya_gargava_zhao_2606.05105v2.pdf), and the
-  exponent.
-- `STATUS.md`: current result, proof architecture, and validation status.
-- `references/`: versioned primary papers, extracted text, and the original
-  research brief.
-- `notes/proof_ledger.md`: claim-by-claim status ledger.
-- `notes/referee_audit.md` and
-  `notes/logical_scaffolding_audit_2026-08-17.md`: internal proof audits and
-  the explicit resolution of review objections.
-- `notes/directions/`: one file per attempted construction, including failed
-  approaches and the reason for failure.
-- `notes/summaries/`: stable local summaries of foundational papers.
-- `experiments/`: computational searches, configurations, and certificates.
-- `src/`: reusable exact-arithmetic and optimization code.
-- `article/`: the complete research article, its compiled PDF, and rendered
-  pages used for visual verification.
-
-## Research discipline
-
-Numerical evidence is never labeled a theorem. Every claimed bound must state
-its quantifiers, dimension set, constants, and dependencies. Failed directions
-remain in the repository with a precise obstruction and any reusable lemmas.
-
-## Review status
-
-**Pending independent review by a professional mathematician with relevant
-expertise in high-dimensional geometry, lattice sphere packing, probability,
-and algebraic number theory.** Until such a review is completed, the main
-result should be described and cited only as a candidate theorem in an
-AI-assisted research draft.
+These earlier materials describe the initial draft. For the current theorem
+and proof, read the collaborative paper linked above.
